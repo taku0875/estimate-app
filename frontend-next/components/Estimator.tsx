@@ -176,7 +176,7 @@ export default function Estimator() {
                 </div>
               </div>
               {field("address", "物件所在地", { placeholder: "例: 島根県出雲市…" }, "wide")}
-              {field("due_date", "見積提出期限", { type: "date" })}
+              {field("due_date", "見積もり作成日", { type: "date" })}
             </div>
             <label className="wide block">備考・特記事項（お客様への説明事項）
               <textarea rows={3} value={prop.remarks} onChange={setP("remarks")} placeholder="搬入経路、工事時間の制限、既存設備の状況など" />
@@ -195,8 +195,7 @@ export default function Estimator() {
 
             {showPlumb && (
               <div className="plumb">
-                <div className="plumb-h"><b>水回りの範囲</b><span>選んだ設備の工事だけが、給排水設備工事・住宅設備工事などの内訳に出ます</span></div>
-                <h4 className="sub">設備を個別に選ぶ</h4>
+                <div className="plumb-h"><b>水回りの範囲</b><span>選んだ設備に関わる工事のみ、給排水設備工事・住宅設備工事などの内訳に反映されます</span></div>
                 <div className="fx">
                   {plumbing.fixtures.map(f => (
                     <label key={f.key}><input type="checkbox" checked={fixturesOn.has(f.key)}
