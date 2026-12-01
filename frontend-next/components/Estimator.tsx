@@ -77,7 +77,6 @@ export default function Estimator() {
   const withMizu = types.has("mizumawari");
   const varTypes = TYPE_ORDER.filter(t => types.has(t) && presetOf(presets, t)?.variants?.length);
   const varLabel = variantLabel(presets, types, vsel);
-  const varLines = variantLabel(presets, types, vsel, "\n");
   const showPlumb = hasFixtureItems(cats, floors, withMizu);
   const plLabel = plumbingLabel(cats, plumbing, cond, withMizu);
 
@@ -298,7 +297,10 @@ export default function Estimator() {
           <h4>出力の内容</h4>
           <dl>
             <div><dt>工事の種類</dt><dd>{typeLabel(types)}</dd></div>
-            {varLabel && <div id="sVarRow"><dt>区分</dt><dd id="sVar">{varLines + (custom ? "\n（個別に調整）" : "")}</dd></div>}
+            {varTypes.map(t => (
+              <div key={t} className="fixrow"><dt>{TYPE_NAME[t]}の範囲</dt>
+                <dd>{presetOf(presets, t)!.variants!.filter((_, i) => vsel[t]?.includes(i)).map(v => v.name).join("＋") || "なし"}</dd></div>
+            ))}
             {withMizu && <div className="fixrow"><dt>水回りの設備</dt><dd>{plLabel || "なし"}</dd></div>}
             <div><dt>工事</dt><dd>{cats.length}種</dd></div>
             <div><dt>内訳</dt><dd>{items.length}項目</dd></div>

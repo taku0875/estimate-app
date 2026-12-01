@@ -205,8 +205,15 @@ function renderSummary(cats) {
   $("#sType").textContent = typeLabel();
   $("#sFixRow").hidden = !types.has("mizumawari"); // 水回りを含むときだけ、選んだ設備を出す
   $("#sPlumb").textContent = pl || "なし";
-  $("#sVarRow").hidden = !variantLabel(); // 区分がある種類(内装・外装)を選んだときだけ出す
-  $("#sVar").textContent = variantLabel("\n") + (custom ? "\n（個別に調整）" : "");
+  // 内装・外装の範囲は、水回りの設備と同じ形で、その種類を選んだときだけ出す
+  document.querySelectorAll("#summary .varrow").forEach(e => e.remove());
+  TYPE_ORDER.filter(t => types.has(t) && typeVariants(t).length).forEach(t => {
+    const names = typeVariants(t).filter((v, i) => variantSel[t].has(i)).map(v => v.name).join("＋") || "なし";
+    const row = document.createElement("div");
+    row.className = "fixrow varrow";
+    row.innerHTML = `<dt>${TYPE_NAME[t]}の範囲</dt><dd>${esc(names)}</dd>`;
+    $("#sWorks").parentElement.before(row);
+  });
   $("#sWorks").textContent = `${cats.length}種`;
   $("#sItems").textContent = `${items.length}項目`;
   $("#sTodo").textContent = todo ? `${todo}項目` : "なし";
