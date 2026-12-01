@@ -57,7 +57,7 @@ export const TYPE_ORDER: TypeKey[] = ["mizumawari", "interior", "exterior", "lan
 export const TYPE_NAME: Record<TypeKey, string> = { mizumawari: "水回り", interior: "内装", exterior: "外装", landscape: "外構" };
 export const TRIO: TypeKey[] = ["mizumawari", "interior", "exterior"];
 export type Types = Set<TypeKey>;
-export type VariantSel = Partial<Record<TypeKey, number>>;
+export type VariantSel = Partial<Record<TypeKey, number[]>>; // 種類ごとに選んだ範囲の番号(水回りの範囲と同じく複数選べる)
 export const isTrio = (t: Types) => TRIO.every(k => t.has(k));
 export const presetOf = (presets: Preset[], f: ExcelFormat) => presets.find(p => p.format === f);
 
@@ -65,8 +65,9 @@ export const presetOf = (presets: Preset[], f: ExcelFormat) => presets.find(p =>
 export const computeSelected = (presets: Preset[], types: Types, vsel: VariantSel): Set<number> => {
   const ids = new Set<number>();
   for (const t of TYPE_ORDER) if (types.has(t)) {
-    const p = presetOf(presets, t), v = p?.variants?.[vsel[t] ?? -1];
-    (v ? v.ids : p?.ids ?? []).forEach(id => ids.add(id));
+    const p = presetOf(presets, t), vs = p?.variants ?? [];
+    if (vs.length) vs.forEach((v, i) => vsel[t]?.includes(i) && v.ids.forEach(id => ids.add(id)));
+    else (p?.ids ?? []).forEach(id => ids.add(id));
   }
   if (isTrio(types)) { // 3つの種類に入らない大項目(基礎・鋼製建具など)は、リノベーション工事のときに足す
     const covered = new Set(TRIO.flatMap(t => presetOf(presets, t)?.ids ?? []));
@@ -74,12 +75,12 @@ export const computeSelected = (presets: Preset[], types: Types, vsel: VariantSe
   }
   return ids;
 };
-// 区分の初期値は、その種類の初期の大項目と同じもの(外装: 屋根＆外壁、内装: 張り替え)
+// 範囲の初期値は、すべて選んだ状態(水回りの設備と同じ)
 export const defaultVariants = (presets: Preset[]): VariantSel => {
   const r: VariantSel = {};
   for (const t of TYPE_ORDER) {
-    const p = presetOf(presets, t), vs = p?.variants ?? [];
-    if (p && vs.length) r[t] = Math.max(0, vs.findIndex(v => sameSet(new Set(v.ids), new Set(p.ids))));
+    const vs = presetOf(presets, t)?.variants ?? [];
+    if (vs.length) r[t] = vs.map((_, i) => i);
   }
   return r;
 };
@@ -97,6 +98,6 @@ export const typeTitle = (t: Types) => {
   if (isTrio(t)) return t.has("landscape") ? "リノベーション・外構工事" : "リノベーション工事";
   return TYPE_ORDER.filter(k => t.has(k)).map(k => TYPE_NAME[k]).join("・") + "工事";
 };
-export const variantLabel = (presets: Preset[], t: Types, vsel: VariantSel) =>
+export const variantLabel = (presets: Preset[], t: Types, vsel: VariantSel, sep = " / ") =>
   TYPE_ORDER.filter(k => t.has(k) && presetOf(presets, k)?.variants?.length)
-    .map(k => `${TYPE_NAME[k]}: ${presetOf(presets, k)!.variants![vsel[k] ?? 0].name}`).join(" / ");
+    .map(k => `${TYPE_NAME[k]}: ${presetOf(presets, k)!.variants!.filter((_, i) => vsel[k]?.includes(i)).map(v => v.name).join("＋") || "なし"}`).join(sep);

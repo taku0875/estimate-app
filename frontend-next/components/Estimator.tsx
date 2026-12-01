@@ -77,6 +77,7 @@ export default function Estimator() {
   const withMizu = types.has("mizumawari");
   const varTypes = TYPE_ORDER.filter(t => types.has(t) && presetOf(presets, t)?.variants?.length);
   const varLabel = variantLabel(presets, types, vsel);
+  const varLines = variantLabel(presets, types, vsel, "\n");
   const showPlumb = hasFixtureItems(cats, floors, withMizu);
   const plLabel = plumbingLabel(cats, plumbing, cond, withMizu);
 
@@ -114,8 +115,9 @@ export default function Estimator() {
     setFixturesOn(new Set(plumbing.fixtures.map(f => f.key)));
     setCustom(false);
   };
-  const changeVariant = (t: TypeKey, i: number) => {
-    const v = { ...vsel, [t]: i };
+  const changeVariant = (t: TypeKey, i: number, on: boolean) => {
+    const cur = vsel[t] ?? [];
+    const v = { ...vsel, [t]: on ? [...cur, i] : cur.filter(x => x !== i) };
     setVsel(v);
     setSelected(computeSelected(presets, types, v));
     setCustom(false);
@@ -209,19 +211,6 @@ export default function Estimator() {
                   return <button key={k} type="button" className={on ? "on" : ""} onClick={() => changeTypes(k)}>{on ? "✓ " : ""}{FORMATS[k].name}</button>;
                 })}
               </div>
-              {varTypes.length > 0 && (
-                <div className="vars">
-                  {varTypes.map(t => (
-                    <div key={t} className="vrow"><b>{TYPE_NAME[t]}</b>
-                      <div className="seg">
-                        {presetOf(presets, t)!.variants!.map((v, i) => (
-                          <button key={v.name} type="button" className={i === (vsel[t] ?? 0) ? "on" : ""} onClick={() => changeVariant(t, i)}>{v.name}</button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
 
             {showPlumb && (
@@ -233,6 +222,22 @@ export default function Estimator() {
                       onChange={e => setFixturesOn(s => toggle(s, f.key, e.target.checked))} />{f.name}</label>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {varTypes.length > 0 && (
+              <div className="vars">
+                {varTypes.map(t => (
+                  <div key={t} className="plumb">
+                    <div className="plumb-h"><b>{TYPE_NAME[t]}の範囲</b></div>
+                    <div className="fx">
+                      {presetOf(presets, t)!.variants!.map((v, i) => (
+                        <label key={v.name}><input type="checkbox" checked={vsel[t]?.includes(i) ?? false}
+                          onChange={e => changeVariant(t, i, e.target.checked)} />{v.name}</label>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
 
@@ -293,7 +298,7 @@ export default function Estimator() {
           <h4>出力の内容</h4>
           <dl>
             <div><dt>工事の種類</dt><dd>{typeLabel(types)}</dd></div>
-            {varLabel && <div><dt>区分</dt><dd>{varLabel + (custom ? "（個別に調整）" : "")}</dd></div>}
+            {varLabel && <div id="sVarRow"><dt>区分</dt><dd id="sVar">{varLines + (custom ? "\n（個別に調整）" : "")}</dd></div>}
             {withMizu && <div className="fixrow"><dt>水回りの設備</dt><dd>{plLabel || "なし"}</dd></div>}
             <div><dt>工事</dt><dd>{cats.length}種</dd></div>
             <div><dt>内訳</dt><dd>{items.length}項目</dd></div>
