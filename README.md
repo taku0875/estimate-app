@@ -125,7 +125,7 @@ python excel/build_excel.py
 
 ## 工事の種類とExcelの出力形式
 
-画面の「工事の種類」で、工事の種類（リノベーション工事・水回りリフォーム・外装工事・内装工事）を選びます。選ぶと、その種類の大項目が選ばれ、Excelの形も切り替わります（`catalog.json` の `presets` の `name` / `ids` / `format`）。Excelは、見本のExcelに合わせた2つの形です。
+画面の「工事の種類」で、工事の種類（リノベーション工事・水回りリフォーム・外装工事・内装工事・外構工事）を選びます。選ぶと、その種類の大項目が選ばれ、Excelの形も切り替わります（`catalog.json` の `presets` の `name` / `ids` / `format`）。Excelは、見本のExcelに合わせた2つの形です。
 
 | 形式 | 見本 | シート |
 |---|---|---|
@@ -186,3 +186,7 @@ python excel/build_excel.py
 ロゴの元データ（PNG・Illustrator）は `assets/` にあります。画面用に縮小した `frontend/logo.png`（Next.js版は `frontend-next/public/logo.png`）を使い、単体HTML版には画像を埋め込んでいます。
 
 工事項目の整理方針（内装・外構の分け方など、今後の作業の控え）は [docs/工事項目の整理方針.md](docs/工事項目の整理方針.md) にあります。
+
+## 工事の種類の区分
+
+外装工事（屋根／外壁／屋根＆外壁）と内装工事（張り替え／塗り替え／上張り）は、種類の下に区分のボタンが出ます。区分は `catalog.json` の `presets` の `variants`（`name` / `ids`）で定義します。選んだ区分は「出力の内容」とExcelの「物件情報」に入ります。外構工事は、土木・ブロック積＋フェンス・駐車場・アプローチ・門塀・カーポートの5つの大項目です。

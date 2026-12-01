@@ -249,6 +249,7 @@ button{font:inherit;cursor:pointer;border-radius:9px;padding:10px 18px;transitio
         <div class="card-h"><h2>工事の種類</h2><span class="sub-h">選択した種類に応じて、Excelの出力形式が替わります。</span></div>
         <div class="fmt">
           <div class="seg" id="formats"></div>
+          <div class="seg" id="variants" hidden></div>
         </div>
 
         <div class="plumb" id="plumbing" hidden>
@@ -271,6 +272,7 @@ button{font:inherit;cursor:pointer;border-radius:9px;padding:10px 18px;transitio
       <h4>出力の内容</h4>
       <dl>
         <div><dt>工事の種類</dt><dd id="sType">—</dd></div>
+        <div id="sVarRow" hidden><dt>区分</dt><dd id="sVar">—</dd></div>
         <div id="sFixRow" hidden><dt>水回りの設備</dt><dd id="sPlumb">—</dd></div>
         <div><dt>工事</dt><dd id="sWorks">—</dd></div>
         <div><dt>内訳</dt><dd id="sItems">—</dd></div>
@@ -1724,6 +1726,118 @@ const CATALOG = {
    ]
   },
   {
+   "id": 13,
+   "name": "土木",
+   "items": [
+    {
+     "name": "掘削・埋め戻し",
+     "spec": "",
+     "qty": null,
+     "unit": "㎥"
+    },
+    {
+     "name": "残土処分",
+     "spec": "",
+     "qty": null,
+     "unit": "㎥"
+    },
+    {
+     "name": "【植栽】",
+     "group": true
+    },
+    {
+     "name": "植栽工事",
+     "spec": "",
+     "qty": null,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "ブロック積＋フェンス",
+   "items": [
+    {
+     "name": "化粧ブロック積工",
+     "spec": "",
+     "qty": null,
+     "unit": "ⅿ"
+    },
+    {
+     "name": "基礎ベース",
+     "spec": "",
+     "qty": null,
+     "unit": "ⅿ"
+    },
+    {
+     "name": "レンガ縁石",
+     "spec": "",
+     "qty": null,
+     "unit": "ⅿ"
+    },
+    {
+     "name": "フェンス",
+     "spec": "",
+     "qty": null,
+     "unit": "ⅿ"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "駐車場・アプローチ",
+   "items": [
+    {
+     "name": "土間コンクリート",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "目地型枠",
+     "spec": "",
+     "qty": null,
+     "unit": "ⅿ"
+    },
+    {
+     "name": "階段平板敷",
+     "spec": "",
+     "qty": null,
+     "unit": "式"
+    },
+    {
+     "name": "アプローチ平板敷",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "門塀",
+   "items": [
+    {
+     "name": "機能門柱",
+     "spec": "",
+     "qty": null,
+     "unit": "基"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "カーポート",
+   "items": [
+    {
+     "name": "カーポート本体",
+     "spec": "寸法は参考見積もりのとおり",
+     "qty": null,
+     "unit": "式"
+    }
+   ]
+  },
+  {
    "id": 12,
    "name": "諸経費",
    "items": [
@@ -1781,7 +1895,46 @@ const CATALOG = {
     11,
     12
    ],
-   "format": "exterior"
+   "format": "exterior",
+   "variants": [
+    {
+     "name": "屋根",
+     "ids": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      11,
+      12
+     ]
+    },
+    {
+     "name": "外壁",
+     "ids": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      11,
+      12
+     ]
+    },
+    {
+     "name": "屋根＆外壁",
+     "ids": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      11,
+      12
+     ]
+    }
+   ]
   },
   {
    "name": "内装工事",
@@ -1793,7 +1946,50 @@ const CATALOG = {
     8,
     12
    ],
-   "format": "interior"
+   "format": "interior",
+   "variants": [
+    {
+     "name": "張り替え（解体が伴う）",
+     "ids": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      12
+     ]
+    },
+    {
+     "name": "塗り替え",
+     "ids": [
+      3,
+      7,
+      12
+     ]
+    },
+    {
+     "name": "上張り（うわばり）",
+     "ids": [
+      3,
+      5,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "name": "外構工事",
+   "ids": [
+    3,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "format": "landscape"
   }
  ],
  "plumbing": {
@@ -1813,8 +2009,7 @@ const CATALOG = {
   ],
   "patterns": []
  }
-}
-;
+};
 // せしゅらくの画面。
 // 流れ: 物件情報を入力 → 工事(大項目)と水回りの範囲を選ぶ → 内訳に数量を入力 → Excel を出力
 // web/build.py がこのファイルを単体HTML版に組み込む。そのとき「Excelを出力」から「起動」の手前までは
@@ -1829,6 +2024,7 @@ const FORMATS = {
   mizumawari: { name: "水回りリフォーム", title: "水回りリフォーム工事" },
   exterior: { name: "外装工事", title: "外装工事" },
   interior: { name: "内装工事", title: "内装工事" },
+  landscape: { name: "外構工事", title: "外構工事" },
 };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1879,10 +2075,19 @@ const ICONS = {
   10: '<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M5 20l-1 2M19 20l1 2"/>',
   11: '<path d="M5 3v18M19 3v18M5 7h14M5 12h14M5 17h14"/>',
   12: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  13: '<path d="M3 20h18M5 20l4-8 3 4 3-6 4 10"/>',
+  14: '<path d="M3 6h18v4H3zM3 14h8v4H3zM13 14h8v4h-8z"/>',
+  15: '<path d="M3 17h18M5 17l2-8h10l2 8M9 13h6"/>',
+  16: '<path d="M7 20V8h10v12M5 8h14M9 12h6"/>',
+  17: '<path d="M3 8h18M5 8v12M19 8v12M3 8l3-4h12l3 4"/>',
 };
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ICONS[12]}</svg>`;
 
 const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+
+// 工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。選択中の大項目が区分と一致するときだけ、その区分になる
+const variants = () => (presets.find(p => p.format === format) || {}).variants || [];
+const currentVariant = () => variants().find(v => sameSet(new Set(v.ids), selected));
 
 // 水回りの設備(水回りリフォームのときだけ表示)のチェックボックス
 function renderPlumbing() {
@@ -1894,6 +2099,12 @@ function renderPlumbing() {
 }
 
 // 工事の種類(=Excelの形式)のボタン
+function renderVariants() {
+  const vs = variants(), cur = currentVariant();
+  $("#variants").hidden = !vs.length;
+  $("#variants").innerHTML = vs.map((v, i) => `<button type="button" data-v="${i}" class="${v === cur ? "on" : ""}">${esc(v.name)}</button>`).join("");
+}
+
 function renderFormats() {
   $("#formats").innerHTML = Object.entries(FORMATS).map(([k, f]) =>
     `<button type="button" data-f="${k}" class="${k === format ? "on" : ""}">${f.name}</button>`).join("");
@@ -1911,6 +2122,7 @@ function setFormat(k) {
 // 工事(大項目)の選択カード
 function renderCats() {
   renderFormats();
+  renderVariants();
   renderPlumbing();
   $("#cats").innerHTML = catalog.map(c => `
     <label class="cat ${selected.has(c.id) ? "on" : ""}">
@@ -1958,6 +2170,8 @@ function renderSummary(cats) {
   $("#sType").textContent = FORMATS[format].name;
   $("#sFixRow").hidden = format !== "mizumawari"; // 水回りリフォームのときだけ、選んだ設備を出す
   $("#sPlumb").textContent = pl || "なし";
+  $("#sVarRow").hidden = !variants().length; // 区分がある種類(内装・外装)だけ出す
+  $("#sVar").textContent = (currentVariant() || {}).name || "個別に選択";
   $("#sWorks").textContent = `${cats.length}種`;
   $("#sItems").textContent = `${items.length}項目`;
   $("#sTodo").textContent = todo ? `${todo}項目` : "なし";
@@ -1971,6 +2185,10 @@ function rerender() { renderCats(); renderDetail(); }
 
 // ---- イベント: 工事の種類 ----
 $("#formats").addEventListener("click", e => { const k = e.target.dataset.f; if (k) setFormat(k); });
+$("#variants").addEventListener("click", e => {
+  const v = variants()[e.target.dataset.v];
+  if (v) { selected.clear(); v.ids.forEach(id => selected.add(id)); rerender(); }
+});
 
 $("#cats").addEventListener("change", e => {
   const id = +e.target.dataset.id;
@@ -2039,6 +2257,7 @@ function propertyData() {
   document.querySelectorAll("[data-k]").forEach(el => (p[el.dataset.k] = el.value));
   p.company_name = COMPANY; // 依頼元(自社名)は画面では入力しない
   p.plumbing = plumbingLabel();
+  p.variant = (currentVariant() || {}).name || "";
   p.format = format;
   return p;
 }
@@ -2064,7 +2283,7 @@ const THIN = { style: "thin" };
 const SEP = "　";
 const HEAD = { no: "No.", name: `名${SEP}${SEP}${SEP}称`, spec: `仕${SEP}${SEP}${SEP}様`, qty: "数量", unit: "単位", price: `単${SEP}価`, amount: `金${SEP}額`, note: `摘${SEP}要` };
 const DETAIL = `（内${SEP}訳${SEP}明${SEP}細）`;
-const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回りリフォーム工事", exterior: "外装工事", interior: "内装工事" };
+const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回りリフォーム工事", exterior: "外装工事", interior: "内装工事", landscape: "外構工事" };
 const ALIGN = { no: "center", name: "left", spec: "left", qty: "right", unit: "center", price: "right", amount: "right", note: "left" };
 
 // 列の配置。spacers は「直前の列とひと続きに見せる細い余白列」(罫線の左右だけ外す)
@@ -2286,11 +2505,12 @@ function writeCover(ws, p, totalCell) {
 function writePropertySheet(ps, p) {
   ps.getColumn(1).width = 22; ps.getColumn(2).width = 48;
   ps.getCell(1, 1).value = "物件情報（見積条件）"; ps.getCell(1, 1).font = xfont(16, true);
-  const rows = [
+  let rows = [
     ["お施主様名（法人の名称）", p.customer_company], ["お施主様名（個人の名前）", p.customer_name], ["物件所在地", p.address],
-    ["見積もり作成日", dateJp(p.due_date)], ["水回りの範囲", p.plumbing], ["備考・特記事項", p.remarks],
+    ["見積もり作成日", dateJp(p.due_date)], ["水回りの範囲", p.plumbing], ["工事の区分", p.variant], ["備考・特記事項", p.remarks],
   ];
   const box = { left: THIN, right: THIN, top: THIN, bottom: THIN };
+  rows = rows.filter(x => x[0] !== "工事の区分" || x[1]); // 区分がない種類では、この行を出さない
   rows.forEach(([label, value], i) => {
     const r = i + 3, a = ps.getCell(r, 1), b = ps.getCell(r, 2);
     a.value = label; a.font = xfont(11, true); a.border = box; a.alignment = { vertical: "middle" };
@@ -2337,7 +2557,8 @@ function notify(msg) {
   catalog = cat.categories; presets = cat.presets || []; plumbing = cat.plumbing || plumbing;
   // ひな形に残っている別案件の数量は使わない。数量は案件ごとに手で入力する(「式」だけは 1)
   for (const c of catalog) for (const it of c.items) if (!it.group) it.qty = it.unit === "式" ? 1 : null;
-  catalog.forEach(c => selected.add(c.id)); // 初期は「リノベーション工事」(すべての大項目)
+  const first = presets.find(p => p.format === format); // 初期は「リノベーション工事」の大項目
+  (first ? first.ids : catalog.map(c => c.id)).forEach(id => selected.add(id));
   plumbing.fixtures.forEach(f => fixturesOn.add(f.key)); // 初期は設備すべて
   rerender();
 })();

@@ -9,6 +9,7 @@ export const FORMATS: Record<ExcelFormat, { name: string; title: string }> = {
   mizumawari: { name: "水回りリフォーム", title: "水回りリフォーム工事" },
   exterior: { name: "外装工事", title: "外装工事" },
   interior: { name: "内装工事", title: "内装工事" },
+  landscape: { name: "外構工事", title: "外構工事" },
 };
 
 export type Cond = { structure: Structure; floors: Floors; fixturesOn: Set<string> };
@@ -31,6 +32,11 @@ export const plumbingLabel = (cats: Category[], pl: Plumbing, c: Cond, format: E
 };
 
 export const ICONS: Record<number, string> = {
+  13: "M3 20h18M5 20l4-8 3 4 3-6 4 10",
+  14: "M3 6h18v4H3zM3 14h8v4H3zM13 14h8v4h-8z",
+  15: "M3 17h18M5 17l2-8h10l2 8M9 13h6",
+  16: "M7 20V8h10v12M5 8h14M9 12h6",
+  17: "M3 8h18M5 8v12M19 8v12M3 8l3-4h12l3 4",
   1: "M14 4l6 6-3 3-6-6zM12 8L4 16l4 4 8-8",
   2: "M3 8l9-4 9 4-9 4zM3 13l9 4 9-4M3 17l9 4 9-4",
   3: "M4 20V8l8-4 8 4v12M9 20v-6h6v6M4 12h16",

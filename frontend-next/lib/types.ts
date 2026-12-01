@@ -3,8 +3,9 @@ export type Item = {
   group?: boolean; minFloors?: number; structures?: string[]; fixtures?: string[];
 };
 export type Category = { id: number; name: string; items: Item[] };
-export type ExcelFormat = "renovation" | "mizumawari" | "exterior" | "interior";
-export type Preset = { name: string; ids: number[]; format?: ExcelFormat };
+export type ExcelFormat = "renovation" | "mizumawari" | "exterior" | "interior" | "landscape";
+export type Variant = { name: string; ids: number[] };
+export type Preset = { name: string; ids: number[]; format?: ExcelFormat; variants?: Variant[] };
 export type Fixture = { key: string; name: string };
 export type Pattern = { name: string; fixtures: string[] };
 export type Plumbing = { fixtures: Fixture[]; patterns?: Pattern[] };

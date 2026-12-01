@@ -7,7 +7,7 @@ const THIN = { style: "thin" };
 const SEP = "　";
 const HEAD = { no: "No.", name: `名${SEP}${SEP}${SEP}称`, spec: `仕${SEP}${SEP}${SEP}様`, qty: "数量", unit: "単位", price: `単${SEP}価`, amount: `金${SEP}額`, note: `摘${SEP}要` };
 const DETAIL = `（内${SEP}訳${SEP}明${SEP}細）`;
-const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回りリフォーム工事", exterior: "外装工事", interior: "内装工事" };
+const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回りリフォーム工事", exterior: "外装工事", interior: "内装工事", landscape: "外構工事" };
 const ALIGN = { no: "center", name: "left", spec: "left", qty: "right", unit: "center", price: "right", amount: "right", note: "left" };
 
 // 列の配置。spacers は「直前の列とひと続きに見せる細い余白列」(罫線の左右だけ外す)
@@ -229,11 +229,12 @@ function writeCover(ws, p, totalCell) {
 function writePropertySheet(ps, p) {
   ps.getColumn(1).width = 22; ps.getColumn(2).width = 48;
   ps.getCell(1, 1).value = "物件情報（見積条件）"; ps.getCell(1, 1).font = xfont(16, true);
-  const rows = [
+  let rows = [
     ["お施主様名（法人の名称）", p.customer_company], ["お施主様名（個人の名前）", p.customer_name], ["物件所在地", p.address],
-    ["見積もり作成日", dateJp(p.due_date)], ["水回りの範囲", p.plumbing], ["備考・特記事項", p.remarks],
+    ["見積もり作成日", dateJp(p.due_date)], ["水回りの範囲", p.plumbing], ["工事の区分", p.variant], ["備考・特記事項", p.remarks],
   ];
   const box = { left: THIN, right: THIN, top: THIN, bottom: THIN };
+  rows = rows.filter(x => x[0] !== "工事の区分" || x[1]); // 区分がない種類では、この行を出さない
   rows.forEach(([label, value], i) => {
     const r = i + 3, a = ps.getCell(r, 1), b = ps.getCell(r, 2);
     a.value = label; a.font = xfont(11, true); a.border = box; a.alignment = { vertical: "middle" };

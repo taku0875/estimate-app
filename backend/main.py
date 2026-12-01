@@ -106,8 +106,9 @@ class Property(BaseModel):
     work_period: ShortText = ""
     floors: Annotated[int, Field(ge=1, le=3)] = 2
     plumbing: ShortText = ""  # 水回りの範囲(例: キッチン＋トイレ)
+    variant: ShortText = ""   # 内装・外装の区分(例: 屋根＆外壁)
     remarks: LongText = ""
-    format: Literal["renovation", "mizumawari", "exterior", "interior"] = "renovation"  # 工事の種類=Excelの形(リノベーション工事・水回りリフォーム・外装工事・内装工事)
+    format: Literal["renovation", "mizumawari", "exterior", "interior", "landscape"] = "renovation"  # 工事の種類=Excelの形(リノベーション工事・水回りリフォーム・外装工事・内装工事)
 
 
 class ExportRequest(BaseModel):
@@ -133,12 +134,20 @@ class CatalogCategory(BaseModel):
     summary_only: bool | None = None
 
 
+class Variant(BaseModel):
+    """工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。ids は選択する大項目の id。"""
+    model_config = ConfigDict(extra="forbid")
+    name: Annotated[str, Field(max_length=100)]
+    ids: list[int] = Field(max_length=MAX_CATEGORIES)
+
+
 class Preset(BaseModel):
     """工事タイプ(工事・内装・外装)。ids は選択する大項目の id。"""
     model_config = ConfigDict(extra="forbid")
     name: Annotated[str, Field(max_length=100)]
     ids: list[int] = Field(max_length=MAX_CATEGORIES)
-    format: Literal["renovation", "mizumawari", "exterior", "interior"] | None = None  # この種類(工事・内装・外装)のキー
+    variants: list[Variant] | None = Field(default=None, max_length=10)
+    format: Literal["renovation", "mizumawari", "exterior", "interior", "landscape"] | None = None  # この種類のキー
 
 
 class Fixture(BaseModel):

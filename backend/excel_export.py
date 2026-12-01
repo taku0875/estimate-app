@@ -22,8 +22,8 @@ from openpyxl.styles import Alignment, Border, Font, Side
 FONT = "ＭＳ 明朝"
 THIN = Side(style="thin")
 FLOOR_LABELS = {1: "平屋", 2: "2階建て", 3: "3階建て"}
-FORMATS = ("renovation", "mizumawari", "exterior", "interior")
-DEFAULT_TITLE = {"renovation": "リノベーション工事", "mizumawari": "水回りリフォーム工事", "exterior": "外装工事", "interior": "内装工事"}
+FORMATS = ("renovation", "mizumawari", "exterior", "interior", "landscape")
+DEFAULT_TITLE = {"renovation": "リノベーション工事", "mizumawari": "水回りリフォーム工事", "exterior": "外装工事", "interior": "内装工事", "landscape": "外構工事"}
 
 SEP = "　"  # 全角スペース(見本の見出しの体裁)
 HEAD = {"no": "No.", "name": f"名{SEP*3}称", "spec": f"仕{SEP*3}様", "qty": "数量", "unit": "単位",
@@ -430,8 +430,10 @@ def _write_property_sheet(ps, prop):
         ("物件所在地", prop.get("address")),
         ("見積もり作成日", _date(prop.get("due_date"))),
         ("水回りの範囲", prop.get("plumbing")),
+        ("工事の区分", prop.get("variant")),
         ("備考・特記事項", prop.get("remarks")),
     ]
+    rows = [x for x in rows if x[0] != "工事の区分" or x[1]]  # 区分がない種類では、この行を出さない
     box = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
     for r, (label, value) in enumerate(rows, 3):
         a = ps.cell(r, 1, label)

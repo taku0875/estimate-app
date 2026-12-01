@@ -12,6 +12,7 @@ const FORMATS = {
   mizumawari: { name: "水回りリフォーム", title: "水回りリフォーム工事" },
   exterior: { name: "外装工事", title: "外装工事" },
   interior: { name: "内装工事", title: "内装工事" },
+  landscape: { name: "外構工事", title: "外構工事" },
 };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -62,10 +63,19 @@ const ICONS = {
   10: '<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M5 20l-1 2M19 20l1 2"/>',
   11: '<path d="M5 3v18M19 3v18M5 7h14M5 12h14M5 17h14"/>',
   12: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  13: '<path d="M3 20h18M5 20l4-8 3 4 3-6 4 10"/>',
+  14: '<path d="M3 6h18v4H3zM3 14h8v4H3zM13 14h8v4h-8z"/>',
+  15: '<path d="M3 17h18M5 17l2-8h10l2 8M9 13h6"/>',
+  16: '<path d="M7 20V8h10v12M5 8h14M9 12h6"/>',
+  17: '<path d="M3 8h18M5 8v12M19 8v12M3 8l3-4h12l3 4"/>',
 };
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ICONS[12]}</svg>`;
 
 const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+
+// 工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。選択中の大項目が区分と一致するときだけ、その区分になる
+const variants = () => (presets.find(p => p.format === format) || {}).variants || [];
+const currentVariant = () => variants().find(v => sameSet(new Set(v.ids), selected));
 
 // 水回りの設備(水回りリフォームのときだけ表示)のチェックボックス
 function renderPlumbing() {
@@ -77,6 +87,12 @@ function renderPlumbing() {
 }
 
 // 工事の種類(=Excelの形式)のボタン
+function renderVariants() {
+  const vs = variants(), cur = currentVariant();
+  $("#variants").hidden = !vs.length;
+  $("#variants").innerHTML = vs.map((v, i) => `<button type="button" data-v="${i}" class="${v === cur ? "on" : ""}">${esc(v.name)}</button>`).join("");
+}
+
 function renderFormats() {
   $("#formats").innerHTML = Object.entries(FORMATS).map(([k, f]) =>
     `<button type="button" data-f="${k}" class="${k === format ? "on" : ""}">${f.name}</button>`).join("");
@@ -94,6 +110,7 @@ function setFormat(k) {
 // 工事(大項目)の選択カード
 function renderCats() {
   renderFormats();
+  renderVariants();
   renderPlumbing();
   $("#cats").innerHTML = catalog.map(c => `
     <label class="cat ${selected.has(c.id) ? "on" : ""}">
@@ -141,6 +158,8 @@ function renderSummary(cats) {
   $("#sType").textContent = FORMATS[format].name;
   $("#sFixRow").hidden = format !== "mizumawari"; // 水回りリフォームのときだけ、選んだ設備を出す
   $("#sPlumb").textContent = pl || "なし";
+  $("#sVarRow").hidden = !variants().length; // 区分がある種類(内装・外装)だけ出す
+  $("#sVar").textContent = (currentVariant() || {}).name || "個別に選択";
   $("#sWorks").textContent = `${cats.length}種`;
   $("#sItems").textContent = `${items.length}項目`;
   $("#sTodo").textContent = todo ? `${todo}項目` : "なし";
@@ -154,6 +173,10 @@ function rerender() { renderCats(); renderDetail(); }
 
 // ---- イベント: 工事の種類 ----
 $("#formats").addEventListener("click", e => { const k = e.target.dataset.f; if (k) setFormat(k); });
+$("#variants").addEventListener("click", e => {
+  const v = variants()[e.target.dataset.v];
+  if (v) { selected.clear(); v.ids.forEach(id => selected.add(id)); rerender(); }
+});
 
 $("#cats").addEventListener("change", e => {
   const id = +e.target.dataset.id;
@@ -222,6 +245,7 @@ function propertyData() {
   document.querySelectorAll("[data-k]").forEach(el => (p[el.dataset.k] = el.value));
   p.company_name = COMPANY; // 依頼元(自社名)は画面では入力しない
   p.plumbing = plumbingLabel();
+  p.variant = (currentVariant() || {}).name || "";
   p.format = format;
   return p;
 }
@@ -277,7 +301,8 @@ $("#saveCatalog").addEventListener("click", async () => {
   catalog = cat.categories; presets = cat.presets || []; plumbing = cat.plumbing || plumbing;
   // ひな形に残っている別案件の数量は使わない。数量は案件ごとに手で入力する(「式」だけは 1)
   for (const c of catalog) for (const it of c.items) if (!it.group) it.qty = it.unit === "式" ? 1 : null;
-  catalog.forEach(c => selected.add(c.id)); // 初期は「リノベーション工事」(すべての大項目)
+  const first = presets.find(p => p.format === format); // 初期は「リノベーション工事」の大項目
+  (first ? first.ids : catalog.map(c => c.id)).forEach(id => selected.add(id));
   plumbing.fixtures.forEach(f => fixturesOn.add(f.key)); // 初期は設備すべて
   rerender();
 })();

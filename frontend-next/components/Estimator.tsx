@@ -44,7 +44,8 @@ export default function Estimator() {
         setCatalog(cats);
         setPresets(cat.presets ?? []);
         setPlumbing(pl);
-        setSelected(new Set(cats.map(c => c.id)));
+        const first = (cat.presets ?? []).find(p => p.format === "renovation"); // 初期は「リノベーション工事」の大項目
+        setSelected(new Set(first ? first.ids : cats.map(c => c.id)));
         setFixturesOn(new Set(pl.fixtures.map(f => f.key))); // 初期は設備すべて
       } catch {
         setLoadError(true);
@@ -69,6 +70,9 @@ export default function Estimator() {
   const cats = catalog.filter(c => selected.has(c.id));
   const items = cats.flatMap(c => visibleItems(c, cond));
   const todo = items.filter(needsQty).length;
+  // 工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。選択中の大項目が区分と一致するときだけ、その区分になる
+  const variants = presets.find(p => p.format === format)?.variants ?? [];
+  const curVariant = variants.find(v => sameSet(new Set(v.ids), selected));
   const showPlumb = hasFixtureItems(cats, floors, format);
   const plLabel = plumbingLabel(cats, plumbing, cond, format);
 
@@ -108,7 +112,7 @@ export default function Estimator() {
 
   // ---- 出力するデータ(バックエンドの ExportRequest と同じ形) ----
   const exportData = () => ({
-    property: { ...prop, company_name: COMPANY, plumbing: plLabel, format },
+    property: { ...prop, company_name: COMPANY, plumbing: plLabel, variant: curVariant?.name ?? "", format },
     categories: cats.map(c => ({
       name: c.name,
       items: c.items.filter(i => i.name.trim() && visible(i, cond)).map(i => ({
@@ -193,6 +197,17 @@ export default function Estimator() {
               </div>
             </div>
 
+            {variants.length > 0 && (
+              <div className="fmt">
+                <div className="seg">
+                  {variants.map(v => (
+                    <button key={v.name} type="button" className={v === curVariant ? "on" : ""}
+                      onClick={() => setSelected(new Set(v.ids))}>{v.name}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {showPlumb && (
               <div className="plumb">
                 <div className="plumb-h"><b>水回りの範囲</b><span>選んだ設備に関わる工事のみ、給排水設備工事・住宅設備工事などの内訳に反映されます</span></div>
@@ -262,6 +277,7 @@ export default function Estimator() {
           <h4>出力の内容</h4>
           <dl>
             <div><dt>工事の種類</dt><dd>{FORMATS[format].name}</dd></div>
+            {variants.length > 0 && <div><dt>区分</dt><dd>{curVariant?.name ?? "個別に選択"}</dd></div>}
             {format === "mizumawari" && <div className="fixrow"><dt>水回りの設備</dt><dd>{plLabel || "なし"}</dd></div>}
             <div><dt>工事</dt><dd>{cats.length}種</dd></div>
             <div><dt>内訳</dt><dd>{items.length}項目</dd></div>
