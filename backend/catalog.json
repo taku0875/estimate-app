@@ -2,1405 +2,2369 @@
  "categories": [
   {
    "id": 1,
-   "name": "解体",
+   "name": "仮設工事",
    "items": [
     {
-     "name": "1階スケルトン解体処分",
-     "spec": "",
-     "qty": 63.6,
-     "unit": "㎡",
-     "basis": "floor1_area",
-     "factor": 1
+     "name": "【足場・養生シート】",
+     "group": true
     },
     {
-     "name": "2階スケルトン解体処分",
+     "name": "外部足場（架払い・リース共）",
      "spec": "",
-     "qty": 33.0,
-     "unit": "㎡",
-     "basis": "floor2_area",
-     "factor": 1,
-     "minFloors": 2
-    },
-    {
-     "name": "3階スケルトン解体処分",
-     "spec": "",
-     "qty": 1,
-     "unit": "㎡",
-     "basis": "floor3_area",
-     "factor": 1,
-     "minFloors": 3
-    },
-    {
-     "name": "浴室解体処分",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "1階和室、脱衣室等解体処分",
-     "spec": "",
-     "qty": 26.0,
+     "qty": null,
      "unit": "㎡"
     },
     {
-     "name": "トイレ解体処分",
+     "name": "足場昇降階段",
      "spec": "",
-     "qty": 2.0,
-     "unit": "ヶ処",
-     "basis": "toilet_count",
-     "factor": 1,
-     "fixtures": [
-      "toilet"
-     ]
+     "qty": null,
+     "unit": "基"
     },
     {
-     "name": "物置屋根解体処分",
+     "name": "養生メッシュシート張り",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式"
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "小屋根解体処分",
-     "spec": "アルミバルコニー共",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "コンクリート斫り・コア抜き",
+     "name": "瓦揚げ用ステージ",
      "spec": "",
      "qty": 1,
-     "unit": "式",
-     "structures": [
-      "rc"
-     ]
+     "unit": "式"
+    },
+    {
+     "name": "【仮設設備】",
+     "group": true
+    },
+    {
+     "name": "仮設トイレ",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "仮設風呂",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "仮設水まわり部屋造作",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "仮設電気（仮設配線）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "仮設水道配管・撤去",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "資材ラック設置",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "農機具囲い",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "敷板設置（リース品）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【養生・清掃・処分】",
+     "group": true
+    },
+    {
+     "name": "養生・片付け清掃費",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "完了クリーニング",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "残材処分費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "床養生ボード（養生材）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "養生テープ・ガムテープ",
+     "spec": "",
+     "qty": null,
+     "unit": "巻"
+    },
+    {
+     "name": "【安全・申請】",
+     "group": true
+    },
+    {
+     "name": "安全施設費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "道路使用許可申請費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "近隣対策費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
     }
    ]
   },
   {
    "id": 2,
-   "name": "基礎",
+   "name": "解体・撤去工事",
    "items": [
     {
-     "name": "玄関土間・ポーチ",
-     "spec": "300角磁器質タイル or 洗出し仕上げ",
-     "qty": 6.6,
+     "name": "【内部解体】",
+     "group": true
+    },
+    {
+     "name": "内部スケルトン解体処分",
+     "spec": "",
+     "qty": null,
      "unit": "㎡"
     },
     {
-     "name": "ポーチ立上り部",
-     "spec": "300角磁器質タイル or 洗出し仕上げ",
-     "qty": 12.2,
-     "unit": "ｍ"
+     "name": "内部部分解体処分",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "サッシモルタル詰め",
+     "name": "畳撤去処分",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "既存塗り壁 落とし",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "浴室土間コンクリート",
-     "spec": "洗面室土間共",
-     "qty": 1.0,
+     "name": "【外部解体】",
+     "group": true
+    },
+    {
+     "name": "外壁解体処分",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "外壁・サッシ廻り部分解体処分（一式）",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "勝手口階段",
+     "name": "手壊し解体（接続部）",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "バルコニー・ベランダ撤去処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "小屋根解体処分（バルコニー共）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【水まわり解体】",
+     "group": true
+    },
+    {
+     "name": "浴室解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "トイレ解体処分",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【付属建物・塀の解体】",
+     "group": true
+    },
+    {
+     "name": "小屋解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "物置屋根解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ブロック塀解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【産業廃棄物の処分】",
+     "group": true
+    },
+    {
+     "name": "産業廃棄物 運搬・処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "マニフェスト発行費",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     }
    ]
   },
   {
    "id": 3,
-   "name": "木工",
+   "name": "基礎・土間工事",
    "items": [
     {
-     "name": "材木費",
+     "name": "【基礎】",
+     "group": true
+    },
+    {
+     "name": "べた基礎（総基礎）",
      "spec": "",
-     "qty": 37.0,
-     "unit": "坪",
-     "basis": "tsubo",
-     "factor": 1,
-     "structures": [
-      "wood"
-     ]
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "木造作費",
+     "name": "基礎立上り",
      "spec": "",
-     "qty": 37.0,
-     "unit": "坪",
-     "basis": "tsubo",
-     "factor": 1,
-     "structures": [
-      "wood"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "金物費",
+     "name": "天端均しモルタル",
      "spec": "",
-     "qty": 37.0,
-     "unit": "坪",
-     "basis": "tsubo",
-     "factor": 1,
-     "structures": [
-      "wood"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "防蟻処理",
-     "spec": "ホウ酸散布",
-     "qty": 122.0,
-     "unit": "㎡",
-     "basis": "total_area",
-     "factor": 1,
-     "structures": [
-      "wood"
-     ]
-    },
-    {
-     "name": "軽量鉄骨下地（壁・天井）",
+     "name": "部分基礎（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "㎡",
-     "basis": "total_area",
-     "factor": 1,
-     "structures": [
-      "steel",
-      "rc"
-     ]
+     "unit": "式"
+    },
+    {
+     "name": "【土間コンクリート】",
+     "group": true
+    },
+    {
+     "name": "土間コンクリート打設",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "小規模コンクリート打設（浴室土間・機器置場）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "勝手口階段",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【コンクリート材料・打設】",
+     "group": true
+    },
+    {
+     "name": "生コンクリート（材料）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎥"
+    },
+    {
+     "name": "生コン打設手間",
+     "spec": "",
+     "qty": null,
+     "unit": "㎥"
+    },
+    {
+     "name": "土間シート敷き",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ワイヤーメッシュ",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "土間コンクリート均し（左官手間）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【重機・運搬】",
+     "group": true
+    },
+    {
+     "name": "コンクリートポンプ車",
+     "spec": "",
+     "qty": null,
+     "unit": "回"
+    },
+    {
+     "name": "重機回送",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ダンプ等運搬諸経費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
     }
    ]
   },
   {
    "id": 4,
-   "name": "屋根板金",
+   "name": "木工事",
    "items": [
     {
-     "group": true,
-     "name": "【屋根】",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "name": "【木材】",
+     "group": true
     },
     {
-     "name": "屋根GL立平葺き",
+     "name": "構造材",
      "spec": "",
-     "qty": 83.0,
-     "unit": "㎡",
-     "basis": "roof_area",
-     "factor": 1,
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "坪"
     },
     {
-     "name": "屋根ｶﾗｸｻ",
+     "name": "下地材",
      "spec": "",
-     "qty": 47.0,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "ｺﾞﾑｱｽﾙｰﾌｨﾝｸﾞ",
+     "name": "木材費（一括）",
      "spec": "",
-     "qty": 83.0,
-     "unit": "㎡",
-     "basis": "roof_area",
-     "factor": 1,
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "坪"
     },
     {
-     "name": "雪止め1段",
+     "name": "【造作材・造作部材】",
+     "group": true
+    },
+    {
+     "name": "造作材",
      "spec": "",
-     "qty": 78.0,
-     "unit": "ヶ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "坪"
     },
     {
-     "name": "立上水切",
+     "name": "巾木",
      "spec": "",
-     "qty": 20.0,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "本"
     },
     {
-     "name": "棟板金",
+     "name": "窓枠",
      "spec": "",
-     "qty": 11.5,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "セット"
     },
     {
-     "name": "谷板工事",
+     "name": "窓枠・巾木（一括）",
      "spec": "",
-     "qty": 1.7,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "荷上げﾚｯｶｰ代",
+     "name": "建具枠材",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "枚"
     },
     {
-     "group": true,
-     "name": "【外壁】",
-     "scopes": [
-      "exterior:wall"
-     ]
-    },
-    {
-     "name": "6山角波工事",
+     "name": "建具枠加工費",
      "spec": "",
-     "qty": 123.3,
-     "unit": "㎡",
-     "basis": "wall_area",
-     "factor": 1,
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "土台水切り",
+     "name": "玄関框",
      "spec": "",
-     "qty": 29.5,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "本"
     },
     {
-     "name": "軒天、窓廻りｺｰﾅｰ水切り",
+     "name": "玄関巾木（付け框）",
      "spec": "",
-     "qty": 75.0,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "本"
     },
     {
-     "name": "出角水切り",
+     "name": "笠木",
      "spec": "",
-     "qty": 21.8,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "枚"
     },
     {
-     "group": true,
-     "name": "【雨樋】",
-     "scopes": [
-      "exterior:roof"
-     ]
-    },
-    {
-     "name": "半丸工事",
+     "name": "システム階段",
      "spec": "",
-     "qty": 26.5,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "セット"
     },
     {
-     "name": "受金",
+     "name": "階段手すり",
      "spec": "",
-     "qty": 55.0,
-     "unit": "本",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "セット"
     },
     {
-     "name": "上合",
+     "name": "浴室出入口枠（UB枠）",
      "spec": "",
-     "qty": 7.0,
-     "unit": "ヶ処",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "セット"
     },
     {
-     "name": "曲がり",
+     "name": "手すり（廊下・玄関・浴室ほか）",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "か所"
     },
     {
-     "name": "竪樋工事",
-     "spec": "",
-     "qty": 28.0,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "name": "【大工手間】",
+     "group": true
     },
     {
-     "name": "ｴﾙﾎﾞｿｹｯﾄ",
+     "name": "大工手間",
      "spec": "",
-     "qty": 33.0,
-     "unit": "ヶ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "坪"
     },
     {
-     "name": "ﾂｶﾐ金",
-     "spec": "",
-     "qty": 24.0,
-     "unit": "ヶ",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "name": "【金物・床束】",
+     "group": true
     },
     {
-     "name": "雑材消耗品費",
+     "name": "金物費",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "exterior:roof"
-     ]
+     "qty": null,
+     "unit": "坪"
+    },
+    {
+     "name": "鋼製束",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "束石",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "【防蟻】",
+     "group": true
+    },
+    {
+     "name": "防蟻処理（ホウ酸散布）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "シロアリ駆除剤散布",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
     }
    ]
   },
   {
    "id": 5,
-   "name": "内外装",
+   "name": "屋根・板金・雨樋工事",
    "items": [
     {
-     "name": "KMEW ｾﾗﾃﾞｨｰﾙ16･親水ﾊﾟﾜｰｺｰﾄ",
+     "name": "【瓦屋根】",
+     "group": true
+    },
+    {
+     "name": "瓦（材料）",
      "spec": "",
-     "qty": 108.0,
-     "unit": "枚",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "坪"
     },
     {
-     "name": "同質出隅 L=455",
+     "name": "瓦葺き手間",
      "spec": "",
-     "qty": 58.0,
-     "unit": "本",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "坪"
     },
     {
-     "name": "横張り用ﾛﾝｸﾞｽﾀｰﾀｰ5㎜",
+     "name": "大棟工事",
      "spec": "",
-     "qty": 12.0,
-     "unit": "本",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "間"
     },
     {
-     "name": "縦・横張り用留め金具5㎜",
-     "spec": "平板用",
-     "qty": 11.0,
-     "unit": "袋",
-     "scopes": [
-      "exterior:wall"
-     ]
-    },
-    {
-     "name": "横張り用留め金具5㎜",
-     "spec": "出隅用",
-     "qty": 3.0,
-     "unit": "袋",
-     "scopes": [
-      "exterior:wall"
-     ]
-    },
-    {
-     "name": "ｽﾍﾟｰｻｰ5",
-     "spec": "(20本入1箱）",
-     "qty": 1.0,
-     "unit": "箱",
-     "scopes": [
-      "exterior:wall"
-     ]
-    },
-    {
-     "name": "留め金具用ﾋﾞｽ25",
-     "spec": "木下地用",
-     "qty": 2.0,
-     "unit": "箱",
-     "scopes": [
-      "exterior:wall"
-     ]
-    },
-    {
-     "name": "ﾊｯﾄｼﾞｮｲﾅｰ",
+     "name": "隅棟工事",
      "spec": "",
-     "qty": 35.0,
-     "unit": "本",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "間"
     },
     {
-     "name": "ﾘﾝｸﾞ釘45",
-     "spec": "R400 40本入",
-     "qty": 4.0,
-     "unit": "袋",
-     "scopes": [
-      "exterior:wall"
-     ]
-    },
-    {
-     "name": "補修塗料 ﾄｯﾌﾟ",
+     "name": "のし瓦取付",
      "spec": "",
-     "qty": 2.0,
-     "unit": "箱",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "間"
     },
     {
-     "name": "補修塗料 ﾍﾞｰｽ",
+     "name": "瓦葺き直し（部分）",
      "spec": "",
-     "qty": 1.0,
-     "unit": "箱",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "運賃",
+     "name": "大棟積み直し",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "間"
     },
     {
-     "name": "12.5㎜ﾀｲｶﾎﾞｰﾄﾞ",
-     "spec": "910*1820",
-     "qty": 220.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "9.5㎜ﾀｲｶﾎﾞｰﾄﾞ",
-     "spec": "910*1820",
-     "qty": 80.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "構造用合板12㎜ﾗｰﾁ",
-     "spec": "910*1820",
-     "qty": 78.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "12.5㎜ Mｸﾛｽ",
+     "name": "のし瓦積み直し",
      "spec": "",
-     "qty": 10.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace",
-      "interior:overlay"
-     ]
+     "qty": null,
+     "unit": "間"
     },
     {
-     "name": "9㎜ﾗﾜﾝﾍﾞﾆﾔ",
-     "spec": "910*1820",
-     "qty": 11.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "ｲｸﾀ  銘木ﾗｽﾃｨｯｸ",
+     "name": "不足瓦（材料）",
      "spec": "",
-     "qty": 34.0,
-     "unit": "ｹｰｽ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "ｲｸﾀ  ﾘﾌｫｰﾑ框6尺",
+     "name": "瓦工事副資材",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "ﾏｯﾄｴｰｽHG16 100㎜ 3坪入",
-     "spec": "壁用",
-     "qty": 21.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "name": "【金属屋根】",
+     "group": true
     },
     {
-     "name": "ｽﾀｲﾛﾌｫｰﾑFG 75㎜",
-     "spec": "床用 910*1820",
-     "qty": 55.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "窓枠130(2本入）",
+     "name": "金属屋根 立平葺き",
      "spec": "",
-     "qty": 11.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "巾木2型 12入",
+     "name": "軒先唐草",
      "spec": "",
-     "qty": 3.0,
-     "unit": "ｹｰｽ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "ﾌｸﾋﾞ ｴｱﾃｯｸｽｼｰﾄ",
+     "name": "棟板金",
      "spec": "",
-     "qty": 7.0,
-     "unit": "巻",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "ｴｰｽｸﾛｽ 031-AK(白)",
-     "spec": "50㎜*20ⅿ",
-     "qty": 10.0,
-     "unit": "本",
-     "scopes": [
-      "interior:replace",
-      "interior:overlay"
-     ]
-    },
-    {
-     "name": "ﾀｲｶﾞｰEXﾊｲﾊﾟｰ 9.5㎜",
+     "name": "雪止め",
      "spec": "",
-     "qty": 90.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "個"
     },
     {
-     "name": "EXﾊｲﾊﾟｰ用連結釘",
+     "name": "庇・ポーチ屋根葺き",
      "spec": "",
-     "qty": 50.0,
-     "unit": "巻",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "か所"
     },
     {
-     "name": "構造用合板 ﾗｰﾁ",
-     "spec": "9*910*3030",
-     "qty": 10.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
+     "name": "【下葺き】",
+     "group": true
     },
     {
-     "name": "ﾀｲｶﾞｰﾊｲﾊﾟｰﾊｰﾄﾞ Tﾈｸｽﾄ",
+     "name": "ルーフィング（下葺き）",
      "spec": "",
-     "qty": 10.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "ﾍﾞﾘﾃｨｽ建具、収納 一式",
+     "name": "【水切り・板金役物】",
+     "group": true
+    },
+    {
+     "name": "谷板金",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "尺"
     },
     {
-     "name": "ﾍﾞﾘﾃｨｽ階段",
+     "name": "土台水切り",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "荷揚費用",
+     "name": "軒天・コーナー水切り",
      "spec": "",
-     "qty": 2.0,
-     "unit": "回",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "南海ｱｰﾄﾗﾝﾊﾞｰ",
-     "spec": "20*450*1450",
-     "qty": 2.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "南海ｱｰﾄﾗﾝﾊﾞｰ",
-     "spec": "20*450*900",
-     "qty": 4.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "ｼﾝﾌﾟﾙｱﾙﾐ棚柱",
+     "name": "出角水切り",
      "spec": "",
-     "qty": 3.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "ﾀﾓ積層材",
+     "name": "のし水切り",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "ﾊｲﾗｯｸﾌﾈﾝ 6㎜",
-     "spec": "910*1820",
-     "qty": 40.0,
-     "unit": "枚",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "ﾊｯﾄ型 白 1820㎜",
+     "name": "オーバーハング水切り",
      "spec": "",
-     "qty": 40.0,
-     "unit": "本",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "ﾌｸﾋﾞ鋼製束 N460T",
+     "name": "立上り水切り",
      "spec": "",
-     "qty": 50.0,
-     "unit": "本",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "枕棚ﾎﾜｲﾄ 910M 6尺ﾊﾟｲﾌﾟ付",
+     "name": "【雨樋】",
+     "group": true
+    },
+    {
+     "name": "軒樋",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "枕棚ﾎﾜｲﾄ 910M 4.5尺ﾊﾟｲﾌﾟ付",
+     "name": "集水器（上合）",
      "spec": "",
-     "qty": 2.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "個"
     },
     {
-     "name": "中段ﾎﾜｲﾄ 910M 6尺",
-     "spec": "1840*850*85",
-     "qty": 1.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "L字ｺｰﾅｰ&目地ｷｬｯﾌﾟ ﾎﾜｲﾄ柄枕棚用",
+     "name": "軒樋受け金具",
      "spec": "",
-     "qty": 2.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "本"
     },
     {
-     "name": "枕棚ﾎﾜｲﾄ 910M 3尺ﾊﾟｲﾌﾟ付",
+     "name": "竪樋",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "m"
     },
     {
-     "name": "枕棚ﾎﾜｲﾄ 910M 6尺ﾊﾟｲﾌﾟ付",
+     "name": "竪樋エルボ",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
+     "qty": null,
+     "unit": "個"
     },
     {
-     "name": "中段ﾎﾜｲﾄ 910M 6尺",
-     "spec": "1840*850*85",
-     "qty": 1.0,
-     "unit": "ｾｯﾄ",
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "天井ウレタン吹付け",
-     "spec": "A種-1H 厚130ｍｍ",
-     "qty": 65.0,
-     "unit": "㎡",
-     "basis": "floor1_area",
-     "factor": 1,
-     "scopes": [
-      "interior:replace"
-     ]
-    },
-    {
-     "name": "ｸﾛｽ貼り",
+     "name": "竪樋つかみ金具",
      "spec": "",
-     "qty": 670.0,
-     "unit": "ⅿ",
-     "basis": "cloth_len",
-     "factor": 1,
-     "scopes": [
-      "interior:replace",
-      "interior:overlay"
-     ]
+     "qty": null,
+     "unit": "個"
     },
     {
-     "name": "ﾌﾛｱﾀｲﾙ貼り",
+     "name": "軒樋曲がり",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "interior:replace",
-      "interior:overlay"
-     ]
+     "qty": null,
+     "unit": "個"
     },
     {
-     "name": "コーナーテープ等",
+     "name": "【既存屋根材の撤去】",
+     "group": true
+    },
+    {
+     "name": "既存瓦撤去・処分",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "interior:replace",
-      "interior:overlay"
-     ]
+     "qty": null,
+     "unit": "坪"
+    },
+    {
+     "name": "既存瓦取外し・移動（再利用）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【運搬・消耗品】",
+     "group": true
+    },
+    {
+     "name": "荷揚げレッカー",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "板金・雨樋 雑材消耗品",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【屋根改修】",
+     "group": true
+    },
+    {
+     "name": "屋根カバー工法",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "雨漏り補修",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
     }
    ]
   },
   {
    "id": 6,
-   "name": "鋼製建具",
+   "name": "外壁工事",
    "items": [
     {
-     "name": "AD1 玄関",
-     "spec": "片開き P17型",
-     "qty": 1.0,
-     "unit": "ヶ処"
+     "name": "【金属外壁】",
+     "group": true
     },
     {
-     "name": "AW1 玄関",
-     "spec": "FIX窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW2 玄関",
-     "spec": "FIX窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW3 1階ﾘﾋﾞﾝｸﾞ",
-     "spec": "引違い窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW4 1階ﾘﾋﾞﾝｸﾞ",
-     "spec": "FIX窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW5 1階ﾘﾋﾞﾝｸﾞ",
-     "spec": "引違い窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW6 ｷｯﾁﾝ",
-     "spec": "縦すべり出し窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW7 廊下",
-     "spec": "上げ下げ窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW8 廊下",
-     "spec": "勝手口ﾄﾞｱ",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW9 1階寝室",
-     "spec": "引違い窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW10 1階寝室",
-     "spec": "引違い窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW11 1階納戸",
-     "spec": "縦すべり出し窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW12 1階ﾄｲﾚ",
-     "spec": "FIX窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW13 1階洗面脱衣室",
-     "spec": "FIX窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW14 2階洋室",
-     "spec": "引違い窓 内窓",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "minFloors": 2
-    },
-    {
-     "name": "AW15 1階和室1",
-     "spec": "引違い窓 内窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "AW16 1階和室2",
-     "spec": "引違い窓 内窓",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "サッシ搬入費",
+     "name": "金属外壁 角波張り",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式"
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "内窓設置費",
+     "name": "【窯業系サイディング】",
+     "group": true
+    },
+    {
+     "name": "窯業系サイディング（本体）",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "サイディング 同質出隅",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "サイディング副資材（金具・ジョイナー・釘等）",
+     "spec": "",
+     "qty": null,
+     "unit": "袋"
+    },
+    {
+     "name": "サイディング補修塗料",
+     "spec": "",
+     "qty": null,
+     "unit": "箱"
+    },
+    {
+     "name": "サイディング材料（一式）",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "風除室",
-     "spec": "材工共 現状参考",
-     "qty": 1.0,
+     "name": "サイディング張り手間",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "サイディング材料 運賃",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
+    },
+    {
+     "name": "【外壁下地・防水】",
+     "group": true
+    },
+    {
+     "name": "透湿防水シート・防水紙",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "防水テープ",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "外壁下地 耐力面材（EXハイパー）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "耐力面材用 専用釘",
+     "spec": "",
+     "qty": null,
+     "unit": "箱"
+    },
+    {
+     "name": "外壁下地材 運賃",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "耐力面材用 補助金具（はる楽）",
+     "spec": "",
+     "qty": null,
+     "unit": "箱"
+    },
+    {
+     "name": "【シーリング】",
+     "group": true
+    },
+    {
+     "name": "シーリング工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【外壁補修】",
+     "group": true
+    },
+    {
+     "name": "外壁部分修繕 下地やり替え",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "外壁部分修繕 板張り・付け柱",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "外壁部分修繕 漆喰塗り・塗装",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【外壁改修・その他の外壁】",
+     "group": true
+    },
+    {
+     "name": "外壁カバー工法",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "モルタル外壁 下地・塗り",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "外壁タイル張り",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
     }
    ]
   },
   {
    "id": 7,
-   "name": "塗装",
+   "name": "断熱工事",
    "items": [
     {
-     "name": "破風板、鼻隠し ｳﾚﾀﾝ系塗装",
-     "spec": "",
-     "qty": 110.0,
-     "unit": "ⅿ",
-     "scopes": [
-      "exterior:roof",
-      "exterior:wall"
-     ]
+     "name": "【屋根・天井断熱】",
+     "group": true
     },
     {
-     "name": "軒裏 ｶﾁｵﾝ系塗装",
+     "name": "グラスウール断熱材（屋根・天井）",
      "spec": "",
-     "qty": 110.0,
-     "unit": "㎡",
-     "scopes": [
-      "exterior:roof",
-      "exterior:wall"
-     ]
+     "qty": null,
+     "unit": "本"
     },
     {
-     "name": "内部塗装",
+     "name": "グラスウールボード断熱材（天井）",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "scopes": [
-      "interior:repaint"
-     ]
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "ウレタン吹付け断熱（天井）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【壁断熱】",
+     "group": true
+    },
+    {
+     "name": "グラスウール断熱材（壁）",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "【床断熱】",
+     "group": true
+    },
+    {
+     "name": "フェノールフォーム断熱材（床）",
+     "spec": "",
+     "qty": null,
+     "unit": "梱"
+    },
+    {
+     "name": "グラスウールボード断熱材（床）",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "押出法ポリスチレンフォーム断熱材（床）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "床下用成形断熱材（床）",
+     "spec": "",
+     "qty": null,
+     "unit": "ケース"
     }
    ]
   },
   {
    "id": 8,
-   "name": "電気設備",
+   "name": "内装工事",
    "items": [
     {
-     "group": true,
-     "name": "【メーター及び分電盤工事】"
+     "name": "【下地ボード】",
+     "group": true
     },
     {
-     "name": "分電盤",
+     "name": "石膏ボード",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "耐水石膏ボード",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "Mクロス",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "硬質石膏ボード（ハイパーハード）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "硬質石膏ボード用 専用釘",
+     "spec": "",
+     "qty": null,
+     "unit": "巻"
+    },
+    {
+     "name": "Feボード",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "不燃化粧板（ハイラックフネン）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "【下地合板】",
+     "group": true
+    },
+    {
+     "name": "構造用合板",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "ラワンベニヤ",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "【床仕上げ】",
+     "group": true
+    },
+    {
+     "name": "複合フローリング",
+     "spec": "",
+     "qty": null,
+     "unit": "坪"
+    },
+    {
+     "name": "無垢フローリング（杉）",
+     "spec": "",
+     "qty": null,
+     "unit": "束"
+    },
+    {
+     "name": "クッションフロア貼り",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "フロアタイル貼り",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "電線",
+     "name": "畳新調",
      "spec": "",
-     "qty": 20.0,
-     "unit": "ｍ"
+     "qty": null,
+     "unit": "帖"
     },
     {
-     "name": "計器箱",
+     "name": "フローリング重ね張り",
      "spec": "",
-     "qty": 1.0,
-     "unit": "個"
+     "qty": null,
+     "unit": "㎡"
     },
     {
-     "name": "電力申請費",
+     "name": "【壁・天井仕上げ】",
+     "group": true
+    },
+    {
+     "name": "クロス貼り（壁・天井）",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "和紙クロス貼り",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "下地クロス",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "クロス貼替え（一式・巾木・床共）",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "電工費",
+     "name": "羽目板（桧）",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式"
+     "qty": null,
+     "unit": "ケース"
     },
     {
-     "group": true,
-     "name": "【照明工事】"
+     "name": "【点検口・内装雑】",
+     "group": true
     },
     {
-     "name": "照明配線",
+     "name": "床下点検口（気密・断熱型）",
      "spec": "",
-     "qty": 29.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "ﾀﾞｳﾝﾗｲﾄ取付",
-     "spec": "(墨出し・開口・取付）",
-     "qty": 14.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "照明取付",
-     "spec": "(墨出し・下地・取付）",
-     "qty": 13.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "浴室照明結線",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "方切ｽｲｯﾁ",
-     "spec": "",
-     "qty": 16.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "3路ｽｲｯﾁ",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "4路ｽｲｯﾁ",
-     "spec": "",
-     "qty": 2.0,
-     "unit": "ヶ処"
-    },
-    {
-     "group": true,
-     "name": "【換気工事】"
-    },
-    {
-     "name": "換気配線",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "換気取付",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "自然給気取付",
-     "spec": "",
-     "qty": 6.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "100φ換気ﾀﾞｸﾄ工事",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "100φ換気ﾀﾞｸﾄ工事",
-     "spec": "(自然吸気）",
-     "qty": 6.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "浴室換気ﾀﾞｸﾄ工事",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "ﾚﾝｼﾞﾌｰﾄﾞﾀﾞｸﾄ工事",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "kitchen"
-     ]
-    },
-    {
-     "name": "ﾊﾟｲﾛｯﾄｽｲｯﾁ",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "100φ貫通部防水処理",
-     "spec": "",
-     "qty": 10.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "150φ貫通部防水処理",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "100φﾊﾟｲﾌﾟﾌｰﾄﾞ",
-     "spec": "",
-     "qty": 10.0,
-     "unit": "個"
-    },
-    {
-     "name": "150φﾊﾟｲﾌﾟﾌｰﾄﾞ",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "個"
-    },
-    {
-     "group": true,
-     "name": "【コンセント工事】"
-    },
-    {
-     "name": "ｼﾝｸﾞﾙｺﾝｾﾝﾄ",
-     "spec": "",
-     "qty": 3.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "ﾀﾞﾌﾞﾙｺﾝｾﾝﾄ",
-     "spec": "",
-     "qty": 18.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "4口ｺﾝｾﾝﾄ",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "ｱｰｽ付きｺﾝｾﾝﾄ",
-     "spec": "",
-     "qty": 3.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "防水ｺﾝｾﾝﾄ",
-     "spec": "(ｽﾏｰﾄｼﾘｰｽﾞ)",
-     "qty": 2.0,
-     "unit": "ヶ処"
-    },
-    {
-     "group": true,
-     "name": "【専用回路工事】"
-    },
-    {
-     "name": "家電専用回路ｺﾝｾﾝﾄ",
-     "spec": "",
-     "qty": 2.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "IHｸｯｷﾝｸﾞ",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "kitchen"
-     ]
-    },
-    {
-     "name": "ｴｱｺﾝ専用回路100V",
-     "spec": "",
-     "qty": 3.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "ｴｱｺﾝ専用回路200V",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "食洗",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "kitchen"
-     ]
-    },
-    {
-     "name": "洗濯機専用回路",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "浴室換気暖房",
-     "spec": "(電源結線含む）",
-     "qty": 1.0,
-     "unit": "ヶ処",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "group": true,
-     "name": "【弱電工事】"
-    },
-    {
-     "name": "TVｺﾝｾﾝﾄ",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "NET一次側配管・入線ｶﾊﾞｰ",
-     "spec": "(配管のみ）",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "ﾄﾞｱﾎﾝ工事",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "ﾎﾞｲﾗｰﾘﾓｺﾝ工事",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "group": true,
-     "name": "【ｱｰｽ工事】"
-    },
-    {
-     "name": "ｱｰｽ線IV2SQ",
-     "spec": "",
-     "qty": 100.0,
-     "unit": "ⅿ"
-    },
-    {
-     "name": "ｱｰｽ棒φ7*900",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "個"
-    },
-    {
-     "name": "電工費",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "group": true,
-     "name": "【防水気密工事】"
-    },
-    {
-     "name": "ｴｱｺﾝ用先行ｽﾘｰﾌﾞ及び防水気密処理",
-     "spec": "",
-     "qty": 4.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "換気ﾀﾞｸﾄ防水気密処理",
-     "spec": "100φ",
-     "qty": 10.0,
-     "unit": "ヶ処"
-    },
-    {
-     "name": "換気ﾀﾞｸﾄ防水気密処理",
-     "spec": "150φ",
-     "qty": 1.0,
-     "unit": "ヶ処"
-    },
-    {
-     "group": true,
-     "name": "【その他電気工事】"
-    },
-    {
-     "name": "内外部電気設備解体工事",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "既設配線点検及び改修工事",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "消耗品及び雑材",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "電工費",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "エアコン取付費",
-     "spec": "",
-     "qty": 3.0,
+     "qty": null,
      "unit": "台"
+    },
+    {
+     "name": "床下点検口 出荷費用",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "天井点検口",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "樹脂見切り・廻り縁",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "ジョイナー（ハット型）",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "物干金物",
+     "spec": "",
+     "qty": null,
+     "unit": "組"
+    },
+    {
+     "name": "【窓装飾】",
+     "group": true
+    },
+    {
+     "name": "ロールスクリーン",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "カーテン・カーテンレール",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "ブラインド",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "【運搬・副資材】",
+     "group": true
+    },
+    {
+     "name": "搬入・荷揚げ費",
+     "spec": "",
+     "qty": null,
+     "unit": "回"
+    },
+    {
+     "name": "搬入配送費・養生・ボンド等（一括）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "材料運賃",
+     "spec": "",
+     "qty": null,
+     "unit": "束"
+    },
+    {
+     "name": "床用接着剤",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "接着剤用ノズル",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "コーナーテープ等 クロス下地副資材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
     }
    ]
   },
   {
    "id": 9,
-   "name": "給排水設備",
+   "name": "金属製建具工事",
    "items": [
     {
-     "name": "既存器具撤去・外部ﾌﾟﾗｸﾞ止め・排水ｷｬｯﾌﾟ",
+     "name": "【玄関・勝手口】",
+     "group": true
+    },
+    {
+     "name": "玄関ドア",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "玄関引戸",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "勝手口・通用口ドア",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "【窓サッシ】",
+     "group": true
+    },
+    {
+     "name": "窓サッシ",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【内窓・カバー工法】",
+     "group": true
+    },
+    {
+     "name": "内窓",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "内窓 取付費",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "給水設備",
+     "name": "カバー工法サッシ",
      "spec": "",
-     "qty": 7.0,
-     "unit": "ヶ",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "カバー工法サッシ 取付費",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【ガラス】",
+     "group": true
+    },
+    {
+     "name": "FIXガラス",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "ガラス搬入取付費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ガラス シーリング施工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ガラス交換",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "【搬入・付属部材】",
+     "group": true
+    },
+    {
+     "name": "サッシ搬入費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "方立",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "【風除室】",
+     "group": true
+    },
+    {
+     "name": "風除室",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【網戸・雨戸・面格子】",
+     "group": true
+    },
+    {
+     "name": "網戸",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "シャッター・雨戸",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "面格子",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "木製建具工事",
+   "items": [
+    {
+     "name": "【室内建具】",
+     "group": true
+    },
+    {
+     "name": "室内建具",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "室内建具・収納（メーカー品一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "記号F-1（内容未確認）",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【和室建具】",
+     "group": true
+    },
+    {
+     "name": "欄間（アクリル）新設",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "欄間 アクリル交換",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "障子 貼替え",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "襖 貼替え",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "襖 新調",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "障子 新調",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "【採寸・建込み】",
+     "group": true
+    },
+    {
+     "name": "建具 採寸・建込み費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "建具 調整・修理",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "家具・収納工事",
+   "items": [
+    {
+     "name": "【造作家具】",
+     "group": true
+    },
+    {
+     "name": "下足箱（造作）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "カップボード（造作）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "家電カウンター（造作）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "造作収納棚",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "造作キッチン 下台",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "造作キッチン 天板",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "造作洗面台",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "トイレ手洗い収納（造作）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "【カウンター】",
+     "group": true
+    },
+    {
+     "name": "集成材・積層材（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "メラミンカウンター",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "集成材カウンター",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "【収納内部材】",
+     "group": true
+    },
+    {
+     "name": "可動棚",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "枕棚（既製品）",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "中段（既製品）",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "枕棚・中段用部材（ジョイント・サイドパネル等）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "ハンガーパイプ",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "棚板（既製品・化粧板）",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "棚柱・棚受",
+     "spec": "",
+     "qty": null,
+     "unit": "セット"
+    },
+    {
+     "name": "収納内部棚（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【搬入・取付】",
+     "group": true
+    },
+    {
+     "name": "家具 搬入取付費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "左官・タイル工事",
+   "items": [
+    {
+     "name": "【土間・ポーチ仕上げ】",
+     "group": true
+    },
+    {
+     "name": "土間モルタル仕上げ",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "床タイル貼り（玄関・ポーチ）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "玄関・ポーチ床仕上げ（タイルまたは洗出し・選択仕様）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【立上り・巾木】",
+     "group": true
+    },
+    {
+     "name": "立上りモルタル仕上げ",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "立上りタイル貼り",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "立上りタイル下地",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "基礎巾木モルタル",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "立上り仕上げ（タイルまたは洗出し・選択仕様）",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "【内部の壁】",
+     "group": true
+    },
+    {
+     "name": "内部塗り壁（新規）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "塗り壁 塗り替え",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "内部壁タイル貼り",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "内部タイル貼り（部位未記載）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【開口部の詰め】",
+     "group": true
+    },
+    {
+     "name": "サッシ廻りモルタル詰め",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【石張り】",
+     "group": true
+    },
+    {
+     "name": "ポーチ石張り交換（笏谷石）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【消耗品】",
+     "group": true
+    },
+    {
+     "name": "左官 消耗品費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "塗装工事",
+   "items": [
+    {
+     "name": "【外部塗装】",
+     "group": true
+    },
+    {
+     "name": "外壁板張り塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "外壁吹付け塗装（リシン）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "破風板・鼻隠し塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "軒裏・外部天井塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "面格子塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "外部ボード面塗装（けい酸カルシウム板）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "屋根塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "外壁塗り替え（下塗り・中塗り・上塗り）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "高圧洗浄",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "鉄部塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【内部塗装】",
+     "group": true
+    },
+    {
+     "name": "内部壁塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "巾木・廻り縁塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "木枠塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "既存木板天井塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "建具塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "造作家具塗装",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "内部木部塗装（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "電気設備工事",
+   "items": [
+    {
+     "name": "【引込・幹線・分電盤】",
+     "group": true
+    },
+    {
+     "name": "分電盤",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "幹線・引込ケーブル",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "引込金物・部材",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "計器箱",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "電力申請費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "幹線・分電盤 電工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "引込幹線工事（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【照明・スイッチ】",
+     "group": true
+    },
+    {
+     "name": "照明配線",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "照明取付 ダウンライト",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "照明取付 直付け",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "照明取付 間接照明（コーブ・コーニス）",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "浴室照明結線",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "片切スイッチ",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "3路スイッチ",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "4路スイッチ",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "パイロットスイッチ",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "照明器具（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "照明追加（一式）",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "ダウンライト交換",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【コンセント】",
+     "group": true
+    },
+    {
+     "name": "シングルコンセント",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "ダブルコンセント",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "4口コンセント",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "アース付きコンセント",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "防水コンセント",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【専用回路】",
+     "group": true
+    },
+    {
+     "name": "専用回路",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "給湯機 専用回路・リモコン工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【弱電・通信】",
+     "group": true
+    },
+    {
+     "name": "テレビコンセント",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "ドアホン（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ドアホン工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "インターネット引込配管",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "宅内LAN配管",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "CATV引込配管・入線",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "弱電盤工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【換気設備】",
+     "group": true
+    },
+    {
+     "name": "換気扇（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "自然給気口（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "換気配線",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "換気扇取付",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "自然給気口取付",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "浴室換気結線",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "換気ダクト工事",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "レンジフードダクト工事",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "パイプフード",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "換気ダクト貫通部 防水気密処理",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "熱交換型換気システム",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【アース】",
+     "group": true
+    },
+    {
+     "name": "アース工事（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "アース線",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "アース棒",
+     "spec": "",
+     "qty": null,
+     "unit": "個"
+    },
+    {
+     "name": "アース工事 電工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【既設撤去・改修】",
+     "group": true
+    },
+    {
+     "name": "既設配線・器具撤去",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "既設配線 点検・改修",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【電工費・消耗品】",
+     "group": true
+    },
+    {
+     "name": "その他電気工事 電工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "電気 消耗品・雑材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【防災・防犯】",
+     "group": true
+    },
+    {
+     "name": "住宅用火災警報器（煙感知器）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "防犯設備（カメラ・センサーライト）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【創エネ・蓄電・充電設備】",
+     "group": true
+    },
+    {
+     "name": "太陽光発電設備",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "蓄電池",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "EV充電設備",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "空調・床暖房設備工事",
+   "items": [
+    {
+     "name": "【エアコン】",
+     "group": true
+    },
+    {
+     "name": "エアコン（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "エアコン取付",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "エアコン埋設配管",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "エアコン用先行スリーブ・防水気密処理",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "エアコン架台",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "エアコン取付部材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "既設エアコン取外し",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【床暖房】",
+     "group": true
+    },
+    {
+     "name": "床暖房 本体ユニット",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "床暖房 熱源機ユニット",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "床暖房 ヘッダーユニット・接続金具",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "床暖房 リモコン",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "床暖房 制御回路電材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "床暖房 コア抜き・試運転・副資材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "床暖房 リモコン工事",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "【全館空調】",
+     "group": true
+    },
+    {
+     "name": "全館空調システム",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "給排水・給湯・ガス設備工事",
+   "items": [
+    {
+     "name": "【給水・給湯配管】",
+     "group": true,
      "fixtures": [
       "kitchen",
       "bathwash",
@@ -1408,20 +2372,10 @@
      ]
     },
     {
-     "name": "給湯設備",
+     "name": "給水配管",
      "spec": "",
-     "qty": 5.0,
-     "unit": "ヶ",
-     "fixtures": [
-      "kitchen",
-      "bathwash"
-     ]
-    },
-    {
-     "name": "排水設備",
-     "spec": "",
-     "qty": 7.0,
-     "unit": "ヶ",
+     "qty": null,
+     "unit": "個",
      "fixtures": [
       "kitchen",
       "bathwash",
@@ -1429,39 +2383,10 @@
      ]
     },
     {
-     "name": "器具取付",
-     "spec": "(接続部材込み）",
-     "qty": 1.0,
-     "unit": "式",
-     "fixtures": [
-      "kitchen",
-      "bathwash",
-      "toilet"
-     ]
-    },
-    {
-     "name": "洗濯水栓",
+     "name": "給湯配管",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "洗濯排水金具",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "給湯機設置・接続",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式",
+     "qty": null,
+     "unit": "個",
      "fixtures": [
       "kitchen",
       "bathwash"
@@ -1470,133 +2395,103 @@
     {
      "name": "追い炊き配管",
      "spec": "",
-     "qty": 1.0,
+     "qty": 1,
      "unit": "式",
      "fixtures": [
       "bathwash"
      ]
     },
     {
-     "name": "ｶｯﾀｰ・斫り・掘削工",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
+     "name": "【排水配管】",
+     "group": true,
+     "fixtures": [
+      "kitchen",
+      "bathwash",
+      "toilet"
+     ]
     },
     {
-     "name": "配管工",
+     "name": "排水配管",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式"
+     "qty": null,
+     "unit": "個",
+     "fixtures": [
+      "kitchen",
+      "bathwash",
+      "toilet"
+     ]
     },
     {
      "name": "小口径桝",
      "spec": "",
-     "qty": 1.0,
-     "unit": "ヶ"
-    }
-   ]
-  },
-  {
-   "id": 10,
-   "name": "住宅設備",
-   "items": [
-    {
-     "name": "ｼｽﾃﾑｷｯﾁﾝ",
-     "spec": "ｸﾘﾅｯﾌﾟ STEDIA",
-     "qty": 1.0,
-     "unit": "式",
+     "qty": null,
+     "unit": "個",
      "fixtures": [
-      "kitchen"
+      "kitchen",
+      "bathwash",
+      "toilet"
      ]
     },
     {
-     "name": "仝上取付設置費",
+     "name": "【屋外・雨水配管】",
+     "group": true
+    },
+    {
+     "name": "屋外配管",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "fixtures": [
-      "kitchen"
-     ]
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "ｶｯﾌﾟﾎﾞｰﾄﾞ",
-     "spec": "ｸﾘﾅｯﾌﾟ STEDIA",
-     "qty": 1.0,
-     "unit": "式",
-     "fixtures": [
-      "kitchen"
-     ]
-    },
-    {
-     "name": "仝上取付設置費",
+     "name": "雨水配管",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "雨水埋設配管（給水配管共）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "水栓柱",
+     "spec": "",
+     "qty": null,
+     "unit": "組"
+    },
+    {
+     "name": "【器具取付】",
+     "group": true,
      "fixtures": [
-      "kitchen"
+      "kitchen",
+      "bathwash",
+      "toilet"
      ]
     },
     {
-     "name": "ｼｽﾃﾑﾊﾞｽ",
-     "spec": "ｸﾘﾅｯﾌﾟ ｾﾚｳﾞｨｱ",
-     "qty": 1.0,
+     "name": "器具取付費",
+     "spec": "",
+     "qty": 1,
      "unit": "式",
      "fixtures": [
+      "kitchen",
+      "bathwash",
+      "toilet"
+     ]
+    },
+    {
+     "name": "【給湯機】",
+     "group": true,
+     "fixtures": [
+      "kitchen",
       "bathwash"
      ]
     },
     {
-     "name": "仝上取付設置費",
+     "name": "給湯機リモコン工事",
      "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "洗面化粧台",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式",
-     "fixtures": [
-      "bathwash"
-     ]
-    },
-    {
-     "name": "14帖用エアコン",
-     "spec": "200V",
-     "qty": 2.0,
-     "unit": "式"
-    },
-    {
-     "name": "架台",
-     "spec": "",
-     "qty": 3.0,
-     "unit": "台"
-    },
-    {
-     "name": "取付部材",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "ドアホン",
-     "spec": "",
-     "qty": 1.0,
-     "unit": "式"
-    },
-    {
-     "name": "照明器具",
-     "spec": "",
-     "qty": 29.0,
-     "unit": "ヶ所"
-    },
-    {
-     "name": "ガス給湯器",
-     "spec": "リンナイ 24号 フルオート",
-     "qty": 1.0,
+     "qty": 1,
      "unit": "式",
      "fixtures": [
       "kitchen",
@@ -1604,74 +2499,609 @@
      ]
     },
     {
-     "name": "アラウーノ",
-     "spec": "S160 スティックリモコン",
-     "qty": 1.0,
+     "name": "エコキュート（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen",
+      "bathwash"
+     ]
+    },
+    {
+     "name": "ガス給湯器（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen",
+      "bathwash"
+     ]
+    },
+    {
+     "name": "給湯機 設置・配管接続",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen",
+      "bathwash"
+     ]
+    },
+    {
+     "name": "石油給湯器（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "kitchen",
+      "bathwash"
+     ]
+    },
+    {
+     "name": "【ガス】",
+     "group": true
+    },
+    {
+     "name": "ガス工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "ガス配管工事（引込・屋内）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【既設撤去】",
+     "group": true
+    },
+    {
+     "name": "既存器具撤去・プラグ止め",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【配管手間・申請】",
+     "group": true
+    },
+    {
+     "name": "配管工 手間",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "斫り・掘削工",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "上下水道申請費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【井戸】",
+     "group": true
+    },
+    {
+     "name": "井戸ポンプ（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "井戸ポンプ 配管やり替え",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【浄化槽・下水道】",
+     "group": true
+    },
+    {
+     "name": "浄化槽設置",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "下水道接続工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "住宅設備機器工事",
+   "items": [
+    {
+     "name": "【キッチン】",
+     "group": true,
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "システムキッチン（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "システムキッチン 組立施工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "カップボード（メーカー品）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "カップボード 取付設置費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "キッチン水栓",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "ビルトインコンロ",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "レンジフード（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "食器洗い乾燥機（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "kitchen"
+     ]
+    },
+    {
+     "name": "【浴室】",
+     "group": true,
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "システムバス（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "システムバス 組立施工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "ユニットバス 既存解体・再組立て",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "ユニットバス 部材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "浴室暖房乾燥機（本体）",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "【洗面】",
+     "group": true,
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗面化粧台（本体）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗面化粧台 組立施工費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗面カウンター",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗面器",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗面用混合水栓",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "三面鏡",
+     "spec": "",
+     "qty": null,
+     "unit": "台",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "【トイレ】",
+     "group": true,
+     "fixtures": [
+      "toilet"
+     ]
+    },
+    {
+     "name": "洋式便器",
+     "spec": "",
+     "qty": null,
+     "unit": "セット",
+     "fixtures": [
+      "toilet"
+     ]
+    },
+    {
+     "name": "手洗い器",
+     "spec": "",
+     "qty": 1,
      "unit": "式",
      "fixtures": [
       "toilet"
+     ]
+    },
+    {
+     "name": "トイレ手すり",
+     "spec": "",
+     "qty": null,
+     "unit": "セット",
+     "fixtures": [
+      "toilet"
+     ]
+    },
+    {
+     "name": "紙巻器・タオル掛け",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "fixtures": [
+      "toilet"
+     ]
+    },
+    {
+     "name": "【洗濯・その他水栓】",
+     "group": true,
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗濯水栓",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "fixtures": [
+      "bathwash"
+     ]
+    },
+    {
+     "name": "洗濯排水金具",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "fixtures": [
+      "bathwash"
      ]
     }
    ]
   },
   {
-   "id": 11,
-   "name": "仮設",
+   "id": 18,
+   "name": "外構工事",
    "items": [
     {
-     "name": "仮設足場組",
-     "spec": "",
-     "qty": 360.0,
-     "unit": "㎡",
-     "basis": "scaffold_area",
-     "factor": 1
+     "name": "【フェンス・塀】",
+     "group": true
     },
     {
-     "name": "メッシュシート",
+     "name": "基礎ブロック設置",
      "spec": "",
-     "qty": 360.0,
-     "unit": "㎡",
-     "basis": "scaffold_area",
-     "factor": 1
+     "qty": null,
+     "unit": "個"
     },
     {
-     "name": "昇降階段",
+     "name": "フェンス用柱",
      "spec": "",
-     "qty": 1.0,
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "フェンス組立工事費",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "道路使用許可申請費",
+     "name": "【庭・整地】",
+     "group": true
+    },
+    {
+     "name": "飛び石移設",
      "spec": "",
-     "qty": 1.0,
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "仮設トイレ",
+     "name": "庭改修工事（一式）",
      "spec": "",
-     "qty": 1.0,
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "養生清掃費",
+     "name": "整地・砂利敷き",
      "spec": "",
-     "qty": 122.0,
-     "unit": "㎡",
-     "basis": "total_area",
-     "factor": 1
+     "qty": 1,
+     "unit": "式"
     },
     {
-     "name": "クリーニング",
+     "name": "植栽",
      "spec": "",
-     "qty": 122.0,
-     "unit": "㎡",
-     "basis": "total_area",
-     "factor": 1
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【駐車場・門まわり】",
+     "group": true
+    },
+    {
+     "name": "駐車場土間コンクリート",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "カーポート",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "門扉・門柱",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "アプローチ舗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
     }
    ]
   },
   {
-   "id": 13,
+   "id": 19,
+   "name": "防水工事",
+   "items": [
+    {
+     "name": "【ベランダ・屋上防水】",
+     "group": true
+    },
+    {
+     "name": "FRP防水",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "ウレタン塗膜防水",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "シート防水",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【防水下地・撤去】",
+     "group": true
+    },
+    {
+     "name": "防水下地調整",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "既存防水層の撤去",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "石綿（アスベスト）対策工事",
+   "items": [
+    {
+     "name": "【事前調査】",
+     "group": true
+    },
+    {
+     "name": "石綿事前調査（書面・目視）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "石綿分析調査",
+     "spec": "",
+     "qty": null,
+     "unit": "検体"
+    },
+    {
+     "name": "【除去・処理】",
+     "group": true
+    },
+    {
+     "name": "石綿含有建材の除去・処分",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "石綿含有建材の封じ込め・囲い込み",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "【届出】",
+     "group": true
+    },
+    {
+     "name": "石綿事前調査結果の報告・届出",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "耐震・構造補強工事",
+   "items": [
+    {
+     "name": "【耐震診断】",
+     "group": true
+    },
+    {
+     "name": "耐震診断",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "【補強工事】",
+     "group": true
+    },
+    {
+     "name": "耐力壁の新設・補強",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "基礎補強",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "耐震金物の取付",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    }
+   ]
+  },
+  {
+   "id": 24,
    "name": "土木",
    "items": [
     {
@@ -1699,7 +3129,7 @@
    ]
   },
   {
-   "id": 14,
+   "id": 25,
    "name": "ブロック積＋フェンス",
    "items": [
     {
@@ -1729,7 +3159,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 26,
    "name": "駐車場・アプローチ",
    "items": [
     {
@@ -1759,7 +3189,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 27,
    "name": "門塀",
    "items": [
     {
@@ -1771,7 +3201,7 @@
    ]
   },
   {
-   "id": 17,
+   "id": 28,
    "name": "カーポート",
    "items": [
     {
@@ -1783,17 +3213,58 @@
    ]
   },
   {
-   "id": 12,
-   "name": "諸経費",
+   "id": 22,
+   "name": "諸経費（工事分類外）",
    "items": [
+    {
+     "name": "現場管理費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "一般管理費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
     {
      "name": "諸経費",
      "spec": "",
      "qty": 1,
      "unit": "式"
     }
-   ],
-   "summary_only": true
+   ]
+  },
+  {
+   "id": 23,
+   "name": "設計・申請・諸費用（工事分類外）",
+   "items": [
+    {
+     "name": "設計料",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "建築確認申請費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "補助金申請手数料",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "仮住まい・引越し費用",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    }
+   ]
   }
  ],
  "presets": [
@@ -1811,20 +3282,31 @@
     9,
     10,
     11,
-    12
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
    ],
    "format": "renovation"
   },
   {
    "name": "水回りリフォーム",
    "ids": [
-    1,
-    3,
-    5,
+    2,
+    4,
     8,
-    9,
-    10,
-    12
+    14,
+    16,
+    17,
+    22
    ],
    "format": "mizumawari"
   },
@@ -1832,100 +3314,101 @@
    "name": "外装工事",
    "ids": [
     1,
-    3,
+    2,
     4,
     5,
-    7,
-    8,
-    11,
-    12
+    6,
+    13,
+    14,
+    19,
+    22
    ],
-   "format": "exterior",
    "variants": [
     {
+     "key": "roof",
      "name": "屋根",
      "ids": [
       1,
-      3,
+      2,
       4,
-      7,
-      8,
-      11,
-      12
-     ],
-     "key": "roof"
+      5,
+      13,
+      14,
+      19,
+      22
+     ]
     },
     {
+     "key": "wall",
      "name": "外壁",
      "ids": [
       1,
-      3,
+      2,
       4,
-      5,
-      7,
-      8,
-      11,
-      12
-     ],
-     "key": "wall"
+      6,
+      13,
+      14,
+      22
+     ]
     }
-   ]
+   ],
+   "format": "exterior"
   },
   {
    "name": "内装工事",
    "ids": [
-    1,
-    3,
-    5,
-    7,
+    2,
+    4,
     8,
-    12
+    13,
+    14,
+    22
    ],
-   "format": "interior",
    "variants": [
     {
+     "key": "replace",
      "name": "張り替え",
      "ids": [
-      1,
-      3,
-      5,
-      7,
+      2,
+      4,
       8,
-      12
-     ],
-     "key": "replace"
+      13,
+      14,
+      22
+     ]
     },
     {
+     "key": "repaint",
      "name": "塗り替え",
      "ids": [
-      3,
-      7,
-      12
-     ],
-     "key": "repaint"
+      4,
+      13,
+      22
+     ]
     },
     {
+     "key": "overlay",
      "name": "上張り",
      "ids": [
-      3,
-      5,
-      12
-     ],
-     "key": "overlay"
+      4,
+      8,
+      22
+     ]
     }
-   ]
+   ],
+   "format": "interior"
   },
   {
    "name": "外構工事",
    "ids": [
-    3,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
+    1,
+    4,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28
    ],
    "format": "landscape"
   }

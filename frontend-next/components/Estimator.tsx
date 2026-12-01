@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Category, CatalogData, ExcelFormat, Floors, Item, Plumbing, Preset, Prop, Structure } from "@/lib/types";
 import {
-  API, FORMATS, ICONS, TRIO, TYPE_NAME, TYPE_ORDER, computeSelected, defaultVariants, makeScopeOk, exportFormat, hasFixtureItems, isTrio, needsQty,
+  API, FORMATS, ICONS, ICON_OF, TRIO, disp, TYPE_NAME, TYPE_ORDER, computeSelected, defaultVariants, makeScopeOk, exportFormat, hasFixtureItems, isTrio, needsQty,
   plumbingLabel, presetOf, typeLabel, typeTitle, variantLabel, visible, visibleItems, type Cond, type TypeKey, type Types, type VariantSel,
 } from "@/lib/domain";
 
@@ -245,8 +245,8 @@ export default function Estimator() {
               {catalog.map(c => (
                 <label key={c.id} className={"cat " + (selected.has(c.id) ? "on" : "")}>
                   <input type="checkbox" checked={selected.has(c.id)} onChange={e => { setSelected(s => toggle(s, c.id, e.target.checked)); setCustom(true); }} />
-                  <span className="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[c.id] || ICONS[12]} /></svg></span>
-                  {c.name}<small>{visibleItems(c, cond).length}項目</small>
+                  <span className="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[ICON_OF[c.id]] || ICONS[12]} /></svg></span>
+                  {disp(c.name)}<small>{visibleItems(c, cond).length}項目</small>
                 </label>
               ))}
             </div>
@@ -259,7 +259,7 @@ export default function Estimator() {
                 const open = (e.currentTarget as HTMLDetailsElement).open;
                 setOpenCats(s => (s.has(c.id) === open ? s : toggle(s, c.id, open)));
               }}>
-                <summary><span className="no">{c.id}</span>{c.name}<small>{visibleItems(c, cond).length}項目</small></summary>
+                <summary><span className="no">{c.id}</span>{disp(c.name)}<small>{visibleItems(c, cond).length}項目</small></summary>
                 <div className="tbl"><table>
                   <thead><tr><th>名称</th><th>仕様</th><th>数量</th><th>単位</th><th>摘要</th><th></th></tr></thead>
                   <tbody>

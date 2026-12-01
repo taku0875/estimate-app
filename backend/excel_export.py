@@ -47,7 +47,7 @@ class Layout:
 
 RENOVATION = Layout(
     {"no": 1, "name": 2, "spec": 3, "qty": 4, "unit": 5, "price": 6, "amount": 7, "note": 8},
-    [6, 38, 30, 9, 7, 13, 15, 26])
+    [6, 38, 30, 13, 7, 13, 15, 26])
 MIZUMAWARI = Layout(
     {"no": 1, "name": 2, "spec": 3, "qty": 4, "unit": 6, "price": 7, "amount": 9, "note": 11},
     [5, 30, 34, 9, 1.33, 7, 12, 1.33, 14, 1.33, 24], spacers=(5, 8, 10))

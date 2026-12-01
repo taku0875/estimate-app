@@ -32,6 +32,9 @@ export const plumbingLabel = (cats: Category[], pl: Plumbing, c: Cond, withMizu:
   return names.length ? names.join("＋") : "なし";
 };
 
+// 大項目のアイコン(ICONS の番号)。画面の表示名は、末尾の「工事」と「（工事分類外）」を省く。Excelには正式名で出す
+export const ICON_OF: Record<number, number> = { 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
+export const disp = (name: string) => name.replace(/（工事分類外）$/, "").replace(/木工事$/, "木工").replace(/工事$/, "");
 export const ICONS: Record<number, string> = {
   13: "M3 20h18M5 20l4-8 3 4 3-6 4 10",
   14: "M3 6h18v4H3zM3 14h8v4H3zM13 14h8v4h-8z",
