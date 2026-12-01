@@ -39,7 +39,15 @@ const preset = f => presets.find(p => p.format === f);
 const typeVariants = f => (preset(f) || {}).variants || [];
 
 // 構造・階数・水回りの範囲に合う項目だけを表示・出力する。fixtures を持つ項目は、そのどれかが選ばれていれば出す
+// 項目の scopes(例: "exterior:roof")は、その種類を選んでいて、その範囲にチェックがあるときだけ出す。
+// 水回りには内装の項目も入るので、水回りを選んでいるときは、内装の項目はすべて出す
+const scopeOk = it => !it.scopes || it.scopes.some(tag => {
+  const [t, key] = tag.split(":"), i = typeVariants(t).findIndex(v => v.key === key);
+  if (i < 0 || (t === "interior" && types.has("mizumawari"))) return true;
+  return types.has(t) && variantSel[t].has(i);
+});
 const visible = it =>
+  scopeOk(it) &&
   (!it.minFloors || it.minFloors <= floors) &&
   (!it.structures || it.structures.includes(structure)) &&
   (!it.fixtures || it.fixtures.some(f => fixturesOn.has(f)));

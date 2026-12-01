@@ -183,7 +183,10 @@
    "items": [
     {
      "group": true,
-     "name": "【屋根】"
+     "name": "【屋根】",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "屋根GL立平葺き",
@@ -191,13 +194,19 @@
      "qty": 83.0,
      "unit": "㎡",
      "basis": "roof_area",
-     "factor": 1
+     "factor": 1,
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "屋根ｶﾗｸｻ",
      "spec": "",
      "qty": 47.0,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "ｺﾞﾑｱｽﾙｰﾌｨﾝｸﾞ",
@@ -205,41 +214,62 @@
      "qty": 83.0,
      "unit": "㎡",
      "basis": "roof_area",
-     "factor": 1
+     "factor": 1,
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "雪止め1段",
      "spec": "",
      "qty": 78.0,
-     "unit": "ヶ"
+     "unit": "ヶ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "立上水切",
      "spec": "",
      "qty": 20.0,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "棟板金",
      "spec": "",
      "qty": 11.5,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "谷板工事",
      "spec": "",
      "qty": 1.7,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "荷上げﾚｯｶｰ代",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "group": true,
-     "name": "【外壁】"
+     "name": "【外壁】",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "6山角波工事",
@@ -247,77 +277,116 @@
      "qty": 123.3,
      "unit": "㎡",
      "basis": "wall_area",
-     "factor": 1
+     "factor": 1,
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "土台水切り",
      "spec": "",
      "qty": 29.5,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "軒天、窓廻りｺｰﾅｰ水切り",
      "spec": "",
      "qty": 75.0,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "出角水切り",
      "spec": "",
      "qty": 21.8,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "group": true,
-     "name": "【雨樋】"
+     "name": "【雨樋】",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "半丸工事",
      "spec": "",
      "qty": 26.5,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "受金",
      "spec": "",
      "qty": 55.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "上合",
      "spec": "",
      "qty": 7.0,
-     "unit": "ヶ処"
+     "unit": "ヶ処",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "曲がり",
      "spec": "",
      "qty": 1.0,
-     "unit": "ヶ"
+     "unit": "ヶ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "竪樋工事",
      "spec": "",
      "qty": 28.0,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "ｴﾙﾎﾞｿｹｯﾄ",
      "spec": "",
      "qty": 33.0,
-     "unit": "ヶ"
+     "unit": "ヶ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "ﾂｶﾐ金",
      "spec": "",
      "qty": 24.0,
-     "unit": "ヶ"
+     "unit": "ヶ",
+     "scopes": [
+      "exterior:roof"
+     ]
     },
     {
      "name": "雑材消耗品費",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "exterior:roof"
+     ]
     }
    ]
   },
@@ -329,277 +398,417 @@
      "name": "KMEW ｾﾗﾃﾞｨｰﾙ16･親水ﾊﾟﾜｰｺｰﾄ",
      "spec": "",
      "qty": 108.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "同質出隅 L=455",
      "spec": "",
      "qty": 58.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "横張り用ﾛﾝｸﾞｽﾀｰﾀｰ5㎜",
      "spec": "",
      "qty": 12.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "縦・横張り用留め金具5㎜",
      "spec": "平板用",
      "qty": 11.0,
-     "unit": "袋"
+     "unit": "袋",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "横張り用留め金具5㎜",
      "spec": "出隅用",
      "qty": 3.0,
-     "unit": "袋"
+     "unit": "袋",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "ｽﾍﾟｰｻｰ5",
      "spec": "(20本入1箱）",
      "qty": 1.0,
-     "unit": "箱"
+     "unit": "箱",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "留め金具用ﾋﾞｽ25",
      "spec": "木下地用",
      "qty": 2.0,
-     "unit": "箱"
+     "unit": "箱",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "ﾊｯﾄｼﾞｮｲﾅｰ",
      "spec": "",
      "qty": 35.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "ﾘﾝｸﾞ釘45",
      "spec": "R400 40本入",
      "qty": 4.0,
-     "unit": "袋"
+     "unit": "袋",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "補修塗料 ﾄｯﾌﾟ",
      "spec": "",
      "qty": 2.0,
-     "unit": "箱"
+     "unit": "箱",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "補修塗料 ﾍﾞｰｽ",
      "spec": "",
      "qty": 1.0,
-     "unit": "箱"
+     "unit": "箱",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "運賃",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "exterior:wall"
+     ]
     },
     {
      "name": "12.5㎜ﾀｲｶﾎﾞｰﾄﾞ",
      "spec": "910*1820",
      "qty": 220.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "9.5㎜ﾀｲｶﾎﾞｰﾄﾞ",
      "spec": "910*1820",
      "qty": 80.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "構造用合板12㎜ﾗｰﾁ",
      "spec": "910*1820",
      "qty": 78.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "12.5㎜ Mｸﾛｽ",
      "spec": "",
      "qty": 10.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
     },
     {
      "name": "9㎜ﾗﾜﾝﾍﾞﾆﾔ",
      "spec": "910*1820",
      "qty": 11.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ｲｸﾀ  銘木ﾗｽﾃｨｯｸ",
      "spec": "",
      "qty": 34.0,
-     "unit": "ｹｰｽ"
+     "unit": "ｹｰｽ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ｲｸﾀ  ﾘﾌｫｰﾑ框6尺",
      "spec": "",
      "qty": 1.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾏｯﾄｴｰｽHG16 100㎜ 3坪入",
      "spec": "壁用",
      "qty": 21.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ｽﾀｲﾛﾌｫｰﾑFG 75㎜",
      "spec": "床用 910*1820",
      "qty": 55.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "窓枠130(2本入）",
      "spec": "",
      "qty": 11.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "巾木2型 12入",
      "spec": "",
      "qty": 3.0,
-     "unit": "ｹｰｽ"
+     "unit": "ｹｰｽ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾌｸﾋﾞ ｴｱﾃｯｸｽｼｰﾄ",
      "spec": "",
      "qty": 7.0,
-     "unit": "巻"
+     "unit": "巻",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ｴｰｽｸﾛｽ 031-AK(白)",
      "spec": "50㎜*20ⅿ",
      "qty": 10.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
     },
     {
      "name": "ﾀｲｶﾞｰEXﾊｲﾊﾟｰ 9.5㎜",
      "spec": "",
      "qty": 90.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "EXﾊｲﾊﾟｰ用連結釘",
      "spec": "",
      "qty": 50.0,
-     "unit": "巻"
+     "unit": "巻",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "構造用合板 ﾗｰﾁ",
      "spec": "9*910*3030",
      "qty": 10.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾀｲｶﾞｰﾊｲﾊﾟｰﾊｰﾄﾞ Tﾈｸｽﾄ",
      "spec": "",
      "qty": 10.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾍﾞﾘﾃｨｽ建具、収納 一式",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾍﾞﾘﾃｨｽ階段",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "荷揚費用",
      "spec": "",
      "qty": 2.0,
-     "unit": "回"
+     "unit": "回",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "南海ｱｰﾄﾗﾝﾊﾞｰ",
      "spec": "20*450*1450",
      "qty": 2.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "南海ｱｰﾄﾗﾝﾊﾞｰ",
      "spec": "20*450*900",
      "qty": 4.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ｼﾝﾌﾟﾙｱﾙﾐ棚柱",
      "spec": "",
      "qty": 3.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾀﾓ積層材",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾊｲﾗｯｸﾌﾈﾝ 6㎜",
      "spec": "910*1820",
      "qty": 40.0,
-     "unit": "枚"
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾊｯﾄ型 白 1820㎜",
      "spec": "",
      "qty": 40.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ﾌｸﾋﾞ鋼製束 N460T",
      "spec": "",
      "qty": 50.0,
-     "unit": "本"
+     "unit": "本",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "枕棚ﾎﾜｲﾄ 910M 6尺ﾊﾟｲﾌﾟ付",
      "spec": "",
      "qty": 1.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "枕棚ﾎﾜｲﾄ 910M 4.5尺ﾊﾟｲﾌﾟ付",
      "spec": "",
      "qty": 2.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "中段ﾎﾜｲﾄ 910M 6尺",
      "spec": "1840*850*85",
      "qty": 1.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "L字ｺｰﾅｰ&目地ｷｬｯﾌﾟ ﾎﾜｲﾄ柄枕棚用",
      "spec": "",
      "qty": 2.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "枕棚ﾎﾜｲﾄ 910M 3尺ﾊﾟｲﾌﾟ付",
      "spec": "",
      "qty": 1.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "枕棚ﾎﾜｲﾄ 910M 6尺ﾊﾟｲﾌﾟ付",
      "spec": "",
      "qty": 1.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "中段ﾎﾜｲﾄ 910M 6尺",
      "spec": "1840*850*85",
      "qty": 1.0,
-     "unit": "ｾｯﾄ"
+     "unit": "ｾｯﾄ",
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "天井ウレタン吹付け",
@@ -607,7 +816,10 @@
      "qty": 65.0,
      "unit": "㎡",
      "basis": "floor1_area",
-     "factor": 1
+     "factor": 1,
+     "scopes": [
+      "interior:replace"
+     ]
     },
     {
      "name": "ｸﾛｽ貼り",
@@ -615,19 +827,31 @@
      "qty": 670.0,
      "unit": "ⅿ",
      "basis": "cloth_len",
-     "factor": 1
+     "factor": 1,
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
     },
     {
      "name": "ﾌﾛｱﾀｲﾙ貼り",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
     },
     {
      "name": "コーナーテープ等",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
     }
    ]
   },
@@ -766,19 +990,30 @@
      "name": "破風板、鼻隠し ｳﾚﾀﾝ系塗装",
      "spec": "",
      "qty": 110.0,
-     "unit": "ⅿ"
+     "unit": "ⅿ",
+     "scopes": [
+      "exterior:roof",
+      "exterior:wall"
+     ]
     },
     {
      "name": "軒裏 ｶﾁｵﾝ系塗装",
      "spec": "",
      "qty": 110.0,
-     "unit": "㎡"
+     "unit": "㎡",
+     "scopes": [
+      "exterior:roof",
+      "exterior:wall"
+     ]
     },
     {
      "name": "内部塗装",
      "spec": "",
      "qty": 1.0,
-     "unit": "式"
+     "unit": "式",
+     "scopes": [
+      "interior:repaint"
+     ]
     }
    ]
   },
@@ -1617,19 +1852,22 @@
       8,
       11,
       12
-     ]
+     ],
+     "key": "roof"
     },
     {
      "name": "外壁",
      "ids": [
       1,
       3,
+      4,
       5,
       7,
       8,
       11,
       12
-     ]
+     ],
+     "key": "wall"
     }
    ]
   },
@@ -1654,7 +1892,8 @@
       7,
       8,
       12
-     ]
+     ],
+     "key": "replace"
     },
     {
      "name": "塗り替え",
@@ -1662,7 +1901,8 @@
       3,
       7,
       12
-     ]
+     ],
+     "key": "repaint"
     },
     {
      "name": "上張り",
@@ -1670,7 +1910,8 @@
       3,
       5,
       12
-     ]
+     ],
+     "key": "overlay"
     }
    ]
   },

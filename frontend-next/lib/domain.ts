@@ -12,10 +12,11 @@ export const FORMATS: Record<ExcelFormat, { name: string; title: string }> = {
   landscape: { name: "外構工事", title: "外構工事" },
 };
 
-export type Cond = { structure: Structure; floors: Floors; fixturesOn: Set<string> };
+export type Cond = { structure: Structure; floors: Floors; fixturesOn: Set<string>; scopeOk?: (scopes?: string[]) => boolean };
 
 // 構造・階数・水回りの範囲に合う項目だけを表示・出力する
 export const visible = (it: Item, c: Cond) =>
+  (!c.scopeOk || c.scopeOk(it.scopes)) &&
   (!it.minFloors || it.minFloors <= c.floors) &&
   (!it.structures || it.structures.includes(c.structure)) &&
   (!it.fixtures || it.fixtures.some(f => c.fixturesOn.has(f)));
@@ -84,6 +85,15 @@ export const defaultVariants = (presets: Preset[]): VariantSel => {
   }
   return r;
 };
+// 項目の scopes(例: "exterior:roof")は、その種類を選んでいて、その範囲にチェックがあるときだけ出す。
+// 水回りには内装の項目も入るので、水回りを選んでいるときは、内装の項目はすべて出す
+export const makeScopeOk = (presets: Preset[], types: Types, vsel: VariantSel) => (scopes?: string[]) =>
+  !scopes || scopes.some(tag => {
+    const [t, key] = tag.split(":") as [TypeKey, string];
+    const i = (presetOf(presets, t)?.variants ?? []).findIndex(v => v.key === key);
+    if (i < 0 || (t === "interior" && types.has("mizumawari"))) return true;
+    return types.has(t) && (vsel[t]?.includes(i) ?? false);
+  });
 // 書き出す形: 水回りだけなら「表紙＋内訳」、それ以外は1枚の見積書
 export const exportFormat = (t: Types): ExcelFormat => (t.size === 1 ? [...t][0] : "renovation");
 export const typeLabel = (t: Types) => {

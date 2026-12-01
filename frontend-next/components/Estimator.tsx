@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Category, CatalogData, ExcelFormat, Floors, Item, Plumbing, Preset, Prop, Structure } from "@/lib/types";
 import {
-  API, FORMATS, ICONS, TRIO, TYPE_NAME, TYPE_ORDER, computeSelected, defaultVariants, exportFormat, hasFixtureItems, isTrio, needsQty,
+  API, FORMATS, ICONS, TRIO, TYPE_NAME, TYPE_ORDER, computeSelected, defaultVariants, makeScopeOk, exportFormat, hasFixtureItems, isTrio, needsQty,
   plumbingLabel, presetOf, typeLabel, typeTitle, variantLabel, visible, visibleItems, type Cond, type TypeKey, type Types, type VariantSel,
 } from "@/lib/domain";
 
@@ -70,7 +70,7 @@ export default function Estimator() {
     return () => obs.forEach(o => o?.disconnect());
   }, []);
 
-  const cond: Cond = useMemo(() => ({ structure, floors, fixturesOn }), [structure, floors, fixturesOn]);
+  const cond: Cond = useMemo(() => ({ structure, floors, fixturesOn, scopeOk: makeScopeOk(presets, types, vsel) }), [structure, floors, fixturesOn, presets, types, vsel]);
   const cats = catalog.filter(c => selected.has(c.id));
   const items = cats.flatMap(c => visibleItems(c, cond));
   const todo = items.filter(needsQty).length;

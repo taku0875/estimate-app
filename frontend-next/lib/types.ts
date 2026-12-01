@@ -1,10 +1,10 @@
 export type Item = {
   name: string; spec?: string; qty?: number | null; unit?: string; note?: string;
-  group?: boolean; minFloors?: number; structures?: string[]; fixtures?: string[];
+  group?: boolean; minFloors?: number; structures?: string[]; fixtures?: string[]; scopes?: string[];
 };
 export type Category = { id: number; name: string; items: Item[] };
 export type ExcelFormat = "renovation" | "mizumawari" | "exterior" | "interior" | "landscape";
-export type Variant = { name: string; ids: number[] };
+export type Variant = { key?: string; name: string; ids: number[] };
 export type Preset = { name: string; ids: number[]; format?: ExcelFormat; variants?: Variant[] };
 export type Fixture = { key: string; name: string };
 export type Pattern = { name: string; fixtures: string[] };

@@ -125,6 +125,7 @@ class CatalogItem(Item):
     minFloors: Annotated[int, Field(ge=1, le=3)] | None = None                 # この階数以上で表示
     structures: Annotated[list[str], Field(max_length=3)] | None = None        # 対象の構造(wood/steel/rc)
     fixtures: Annotated[list[Annotated[str, Field(pattern=r"^[a-z0-9_]{1,40}$")]], Field(max_length=10)] | None = None  # 水回りの設備(kitchen 等)
+    scopes: Annotated[list[Annotated[str, Field(pattern=r"^[a-z0-9_]{1,20}:[a-z0-9_]{1,20}$")]], Field(max_length=10)] | None = None  # 外装・内装の範囲(例: exterior:roof)
 
 
 class CatalogCategory(BaseModel):
@@ -138,6 +139,7 @@ class CatalogCategory(BaseModel):
 class Variant(BaseModel):
     """工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。ids は選択する大項目の id。"""
     model_config = ConfigDict(extra="forbid")
+    key: Annotated[str, Field(pattern=r"^[a-z0-9_]{1,20}$")] | None = None  # 項目の scopes から参照する名前(例: roof)
     name: Annotated[str, Field(max_length=100)]
     ids: list[int] = Field(max_length=MAX_CATEGORIES)
 
