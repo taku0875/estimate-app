@@ -192,7 +192,7 @@ def _term(prop):
 
 
 def _title(prop, fmt):
-    return f"{_owner(prop) or '〇〇'} 様邸{SEP}{DEFAULT_TITLE[fmt]}{SEP}見積書"
+    return f"{_owner(prop) or '〇〇'} 様邸{SEP}{prop.get('title') or DEFAULT_TITLE[fmt]}{SEP}見積書"
 
 
 def _page(ws, orientation, last_col, last_row, title_row=None):

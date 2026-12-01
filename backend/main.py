@@ -106,7 +106,8 @@ class Property(BaseModel):
     work_period: ShortText = ""
     floors: Annotated[int, Field(ge=1, le=3)] = 2
     plumbing: ShortText = ""  # 水回りの範囲(例: キッチン＋トイレ)
-    variant: ShortText = ""   # 内装・外装の区分(例: 屋根＆外壁)
+    variant: ShortText = ""   # 内装・外装の区分(例: 外装: 屋根＆外壁)
+    title: ShortText = ""     # 見積書の工事の種類の表記(例: 水回り・外装工事)。空なら format ごとの既定
     remarks: LongText = ""
     format: Literal["renovation", "mizumawari", "exterior", "interior", "landscape"] = "renovation"  # 工事の種類=Excelの形(リノベーション工事・水回りリフォーム・外装工事・内装工事)
 

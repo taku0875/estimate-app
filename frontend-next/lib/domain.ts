@@ -1,4 +1,4 @@
-import type { Category, ExcelFormat, Item, Plumbing, Structure, Floors } from "./types";
+import type { Category, ExcelFormat, Item, Plumbing, Preset, Structure, Floors } from "./types";
 
 export const API = (process.env.NEXT_PUBLIC_API_BASE ?? "").replace(/\/$/, "");
 export const STRUCT: Record<Structure, string> = { wood: "木造", steel: "鉄骨造", rc: "RC造" };
@@ -23,10 +23,10 @@ export const visibleItems = (cat: Category, c: Cond) => cat.items.filter(i => !i
 export const needsQty = (it: Item) => !it.group && (it.qty == null || (it.qty as unknown) === "");
 export const sameSet = (a: Set<unknown>, b: Set<unknown>) => a.size === b.size && [...a].every(x => b.has(x));
 
-export const hasFixtureItems = (cats: Category[], floors: Floors, format: ExcelFormat) =>
-  format === "mizumawari" && cats.some(c => c.items.some(i => i.fixtures && (!i.minFloors || i.minFloors <= floors)));
-export const plumbingLabel = (cats: Category[], pl: Plumbing, c: Cond, format: ExcelFormat) => {
-  if (!hasFixtureItems(cats, c.floors, format)) return "";
+export const hasFixtureItems = (cats: Category[], floors: Floors, withMizu: boolean) =>
+  withMizu && cats.some(c => c.items.some(i => i.fixtures && (!i.minFloors || i.minFloors <= floors)));
+export const plumbingLabel = (cats: Category[], pl: Plumbing, c: Cond, withMizu: boolean) => {
+  if (!hasFixtureItems(cats, c.floors, withMizu)) return "";
   const names = pl.fixtures.filter(f => c.fixturesOn.has(f.key)).map(f => f.name);
   return names.length ? names.join("＋") : "なし";
 };
@@ -50,3 +50,53 @@ export const ICONS: Record<number, string> = {
   11: "M5 3v18M19 3v18M5 7h14M5 12h14M5 17h14",
   12: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
 };
+
+// ---- 工事の種類(複数選択)。リノベーション工事は建物全体の概念で、水回り・内装・外装がすべて入った状態 ----
+export type TypeKey = Exclude<ExcelFormat, "renovation">;
+export const TYPE_ORDER: TypeKey[] = ["mizumawari", "interior", "exterior", "landscape"];
+export const TYPE_NAME: Record<TypeKey, string> = { mizumawari: "水回り", interior: "内装", exterior: "外装", landscape: "外構" };
+export const TRIO: TypeKey[] = ["mizumawari", "interior", "exterior"];
+export type Types = Set<TypeKey>;
+export type VariantSel = Partial<Record<TypeKey, number>>;
+export const isTrio = (t: Types) => TRIO.every(k => t.has(k));
+export const presetOf = (presets: Preset[], f: ExcelFormat) => presets.find(p => p.format === f);
+
+// 選んだ種類・区分から、選択する大項目の id を決める(リノベーション工事は、基礎・鋼製建具なども含めた全体)
+export const computeSelected = (presets: Preset[], types: Types, vsel: VariantSel): Set<number> => {
+  const ids = new Set<number>();
+  for (const t of TYPE_ORDER) if (types.has(t)) {
+    const p = presetOf(presets, t), v = p?.variants?.[vsel[t] ?? -1];
+    (v ? v.ids : p?.ids ?? []).forEach(id => ids.add(id));
+  }
+  if (isTrio(types)) { // 3つの種類に入らない大項目(基礎・鋼製建具など)は、リノベーション工事のときに足す
+    const covered = new Set(TRIO.flatMap(t => presetOf(presets, t)?.ids ?? []));
+    presetOf(presets, "renovation")?.ids.filter(id => !covered.has(id)).forEach(id => ids.add(id));
+  }
+  return ids;
+};
+// 区分の初期値は、その種類の初期の大項目と同じもの(外装: 屋根＆外壁、内装: 張り替え)
+export const defaultVariants = (presets: Preset[]): VariantSel => {
+  const r: VariantSel = {};
+  for (const t of TYPE_ORDER) {
+    const p = presetOf(presets, t), vs = p?.variants ?? [];
+    if (p && vs.length) r[t] = Math.max(0, vs.findIndex(v => sameSet(new Set(v.ids), new Set(p.ids))));
+  }
+  return r;
+};
+// 書き出す形: 水回りだけなら「表紙＋内訳」、それ以外は1枚の見積書
+export const exportFormat = (t: Types): ExcelFormat => (t.size === 1 ? [...t][0] : "renovation");
+export const typeLabel = (t: Types) => {
+  if (!t.size) return "未選択";
+  if (t.size === 1) return FORMATS[[...t][0]].name;
+  if (isTrio(t)) return "リノベーション工事" + (t.has("landscape") ? "＋外構" : "");
+  return TYPE_ORDER.filter(k => t.has(k)).map(k => TYPE_NAME[k]).join("＋");
+};
+export const typeTitle = (t: Types) => {
+  if (!t.size) return "";
+  if (t.size === 1) return FORMATS[[...t][0]].title;
+  if (isTrio(t)) return t.has("landscape") ? "リノベーション・外構工事" : "リノベーション工事";
+  return TYPE_ORDER.filter(k => t.has(k)).map(k => TYPE_NAME[k]).join("・") + "工事";
+};
+export const variantLabel = (presets: Preset[], t: Types, vsel: VariantSel) =>
+  TYPE_ORDER.filter(k => t.has(k) && presetOf(presets, k)?.variants?.length)
+    .map(k => `${TYPE_NAME[k]}: ${presetOf(presets, k)!.variants![vsel[k] ?? 0].name}`).join(" / ");

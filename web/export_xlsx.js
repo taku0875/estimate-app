@@ -85,7 +85,7 @@ const ownerOf = p => [p.customer_company, p.customer_name].filter(Boolean).join(
 const dateJp = v => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v || ""); return m ? `${+m[1]}年${+m[2]}月${+m[3]}日` : (v || null); };
 // 工期。着工予定日〜完工予定日。どちらもなければ工事希望時期
 const termOf = p => (p.start_date || p.end_date ? `${dateJp(p.start_date) || ""} 〜 ${dateJp(p.end_date) || ""}`.trim() : (p.work_period || null));
-const titleOf = (p, fmt) => `${ownerOf(p) || "〇〇"} 様邸${SEP}${DEFAULT_TITLE[fmt]}${SEP}見積書`;
+const titleOf = (p, fmt) => `${ownerOf(p) || "〇〇"} 様邸${SEP}${p.title || DEFAULT_TITLE[fmt]}${SEP}見積書`;
 
 function pageSetup(ws, orientation, lastCol, lastRow, titleRow) {
   const m = orientation === "landscape" ? 0.4 : 0.7;

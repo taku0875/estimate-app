@@ -27,7 +27,16 @@ const fixturesOn = new Set(); // 水回りで選択中の設備のキー(kitchen
 let structure = "wood";     // 構造(STRUCT のキー)
 let floors = 2;             // 階数
 const COMPANY = "株式会社石丸ハウスセンター";
-let format = "renovation";  // Excelの形式(FORMATS のキー)
+// 工事の種類(複数選択)。リノベーション工事は建物全体の概念で、水回り・内装・外装がすべて入った状態
+const TYPE_ORDER = ["mizumawari", "interior", "exterior", "landscape"];
+const TYPE_NAME = { mizumawari: "水回り", interior: "内装", exterior: "外装", landscape: "外構" };
+const TRIO = ["mizumawari", "interior", "exterior"];
+const types = new Set(TRIO);   // 選択中の工事の種類
+const variantSel = {};         // 種類ごとの区分の番号(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)
+let custom = false;            // 大項目のカードを個別に変えたか
+const isTrio = () => TRIO.every(t => types.has(t));
+const preset = f => presets.find(p => p.format === f);
+const typeVariants = f => (preset(f) || {}).variants || [];
 
 // 構造・階数・水回りの範囲に合う項目だけを表示・出力する。fixtures を持つ項目は、そのどれかが選ばれていれば出す
 const visible = it =>
@@ -41,8 +50,8 @@ const structLabel = () => `${STRUCT[structure]}・${FLOOR_LABEL[floors]}`;
 // 数量は案件ごとに手で入力する。未入力(空)の項目は内訳で黄色にして、サマリに件数を出す
 const needsQty = it => !it.group && (it.qty == null || it.qty === "");
 
-// 「水回りリフォーム」で、選択中の工事に水回りの項目が含まれるときだけ、設備の選択を出す。他の種類では設備はすべて対象
-const hasFixtureItems = () => format === "mizumawari" && selectedCats().some(c => c.items.some(i => i.fixtures && (!i.minFloors || i.minFloors <= floors)));
+// 工事の種類に「水回り」(リノベーション工事を含む)があり、選択中の工事に水回りの項目が含まれるときだけ、設備の選択を出す。他の種類では設備はすべて対象
+const hasFixtureItems = () => types.has("mizumawari") && selectedCats().some(c => c.items.some(i => i.fixtures && (!i.minFloors || i.minFloors <= floors)));
 const plumbingLabel = () => {
   if (!hasFixtureItems()) return "";
   const names = plumbing.fixtures.filter(f => fixturesOn.has(f.key)).map(f => f.name);
@@ -73,11 +82,45 @@ const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || I
 
 const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
 
-// 工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。選択中の大項目が区分と一致するときだけ、その区分になる
-const variants = () => (presets.find(p => p.format === format) || {}).variants || [];
-const currentVariant = () => variants().find(v => sameSet(new Set(v.ids), selected));
+// 選んだ種類・区分から、選択する大項目を決める。リノベーション工事(水回り＋内装＋外装)は、基礎・鋼製建具なども含めた全体
+function recompute() {
+  selected.clear();
+  for (const t of TYPE_ORDER) if (types.has(t)) {
+    const vs = typeVariants(t), v = vs[variantSel[t]];
+    (v ? v.ids : (preset(t) || { ids: [] }).ids).forEach(id => selected.add(id));
+  }
+  if (isTrio() && preset("renovation")) { // 3つの種類に入らない大項目(基礎・鋼製建具など)は、リノベーション工事のときに足す
+    const covered = new Set(TRIO.flatMap(t => (preset(t) || { ids: [] }).ids));
+    preset("renovation").ids.filter(id => !covered.has(id)).forEach(id => selected.add(id));
+  }
+  custom = false;
+}
 
-// 水回りの設備(水回りリフォームのときだけ表示)のチェックボックス
+// 種類を切り替える。選ぶ大項目を決め直し、水回りの設備はすべて対象に戻す
+function changeTypes() {
+  plumbing.fixtures.forEach(f => fixturesOn.add(f.key));
+  recompute();
+  rerender();
+}
+
+// 書き出す形: 水回りだけなら「表紙＋内訳」、それ以外は1枚の見積書
+const exportFormat = () => (types.size === 1 ? [...types][0] : "renovation");
+const typeLabel = () => {
+  if (!types.size) return "未選択";
+  if (types.size === 1) return FORMATS[[...types][0]].name;
+  if (isTrio()) return "リノベーション工事" + (types.has("landscape") ? "＋外構" : "");
+  return TYPE_ORDER.filter(t => types.has(t)).map(t => TYPE_NAME[t]).join("＋");
+};
+const typeTitle = () => {
+  if (!types.size) return "";
+  if (types.size === 1) return FORMATS[[...types][0]].title;
+  if (isTrio()) return types.has("landscape") ? "リノベーション・外構工事" : "リノベーション工事";
+  return TYPE_ORDER.filter(t => types.has(t)).map(t => TYPE_NAME[t]).join("・") + "工事";
+};
+const variantLabel = () => TYPE_ORDER.filter(t => types.has(t) && typeVariants(t).length)
+  .map(t => `${TYPE_NAME[t]}: ${typeVariants(t)[variantSel[t]].name}`).join(" / ");
+
+// 水回りの設備(水回りを含むときだけ表示)のチェックボックス
 function renderPlumbing() {
   const box = $("#plumbing");
   box.hidden = !hasFixtureItems();
@@ -86,25 +129,20 @@ function renderPlumbing() {
     `<label><input type="checkbox" data-key="${f.key}" ${fixturesOn.has(f.key) ? "checked" : ""}>${esc(f.name)}</label>`).join("");
 }
 
-// 工事の種類(=Excelの形式)のボタン
-function renderVariants() {
-  const vs = variants(), cur = currentVariant();
-  $("#variants").hidden = !vs.length;
-  $("#variants").innerHTML = vs.map((v, i) => `<button type="button" data-v="${i}" class="${v === cur ? "on" : ""}">${esc(v.name)}</button>`).join("");
-}
-
+// 工事の種類のボタン(複数選択)。先頭のリノベーション工事は、水回り・内装・外装をまとめて選ぶ
 function renderFormats() {
-  $("#formats").innerHTML = Object.entries(FORMATS).map(([k, f]) =>
-    `<button type="button" data-f="${k}" class="${k === format ? "on" : ""}">${f.name}</button>`).join("");
+  const chip = (k, name, on) => `<button type="button" data-t="${k}" class="${on ? "on" : ""}">${on ? "✓ " : ""}${name}</button>`;
+  $("#formats").innerHTML = chip("renovation", FORMATS.renovation.name, isTrio()) +
+    TYPE_ORDER.map(t => chip(t, FORMATS[t].name, types.has(t))).join("");
 }
 
-// 種類を切り替える。その種類の大項目を選び、水回りの設備はすべて対象に戻す
-function setFormat(k) {
-  format = k;
-  plumbing.fixtures.forEach(f => fixturesOn.add(f.key));
-  const p = presets.find(x => x.format === k);
-  if (p) { selected.clear(); p.ids.forEach(id => selected.add(id)); }
-  rerender();
+// 区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。選んだ種類ごとに出す
+function renderVariants() {
+  const ts = TYPE_ORDER.filter(t => types.has(t) && typeVariants(t).length);
+  $("#variants").hidden = !ts.length;
+  $("#variants").innerHTML = ts.map(t => `<div class="vrow"><b>${TYPE_NAME[t]}</b><div class="seg">` +
+    typeVariants(t).map((v, i) => `<button type="button" data-t="${t}" data-v="${i}" class="${i === variantSel[t] ? "on" : ""}">${esc(v.name)}</button>`).join("") +
+    `</div></div>`).join("");
 }
 
 // 工事(大項目)の選択カード
@@ -155,11 +193,11 @@ function renderSummary(cats) {
   const items = cats.flatMap(visibleItems);
   const todo = items.filter(needsQty).length;
   const pl = plumbingLabel();
-  $("#sType").textContent = FORMATS[format].name;
-  $("#sFixRow").hidden = format !== "mizumawari"; // 水回りリフォームのときだけ、選んだ設備を出す
+  $("#sType").textContent = typeLabel();
+  $("#sFixRow").hidden = !types.has("mizumawari"); // 水回りを含むときだけ、選んだ設備を出す
   $("#sPlumb").textContent = pl || "なし";
-  $("#sVarRow").hidden = !variants().length; // 区分がある種類(内装・外装)だけ出す
-  $("#sVar").textContent = (currentVariant() || {}).name || "個別に選択";
+  $("#sVarRow").hidden = !variantLabel(); // 区分がある種類(内装・外装)を選んだときだけ出す
+  $("#sVar").textContent = variantLabel() + (custom ? "（個別に調整）" : "");
   $("#sWorks").textContent = `${cats.length}種`;
   $("#sItems").textContent = `${items.length}項目`;
   $("#sTodo").textContent = todo ? `${todo}項目` : "なし";
@@ -172,15 +210,23 @@ function rerender() { renderCats(); renderDetail(); }
 // (構造・階数の選択は画面から外してある。復活用は docs/復活用ストック.md)
 
 // ---- イベント: 工事の種類 ----
-$("#formats").addEventListener("click", e => { const k = e.target.dataset.f; if (k) setFormat(k); });
+$("#formats").addEventListener("click", e => {
+  const k = e.target.dataset.t; if (!k) return;
+  if (k === "renovation") TRIO.forEach(t => (isTrio() ? types.delete(t) : types.add(t))); // リノベーション工事: 3つをまとめて入り切り
+  else types.has(k) ? types.delete(k) : types.add(k);
+  changeTypes();
+});
 $("#variants").addEventListener("click", e => {
-  const v = variants()[e.target.dataset.v];
-  if (v) { selected.clear(); v.ids.forEach(id => selected.add(id)); rerender(); }
+  const t = e.target.dataset.t, v = e.target.dataset.v; if (!t || v == null) return;
+  variantSel[t] = +v;
+  recompute();
+  rerender();
 });
 
 $("#cats").addEventListener("change", e => {
   const id = +e.target.dataset.id;
   e.target.checked ? selected.add(id) : selected.delete(id);
+  custom = true;
   rerender();
 });
 
@@ -245,8 +291,9 @@ function propertyData() {
   document.querySelectorAll("[data-k]").forEach(el => (p[el.dataset.k] = el.value));
   p.company_name = COMPANY; // 依頼元(自社名)は画面では入力しない
   p.plumbing = plumbingLabel();
-  p.variant = (currentVariant() || {}).name || "";
-  p.format = format;
+  p.variant = variantLabel();
+  p.title = typeTitle();
+  p.format = exportFormat();
   return p;
 }
 
@@ -301,8 +348,11 @@ $("#saveCatalog").addEventListener("click", async () => {
   catalog = cat.categories; presets = cat.presets || []; plumbing = cat.plumbing || plumbing;
   // ひな形に残っている別案件の数量は使わない。数量は案件ごとに手で入力する(「式」だけは 1)
   for (const c of catalog) for (const it of c.items) if (!it.group) it.qty = it.unit === "式" ? 1 : null;
-  const first = presets.find(p => p.format === format); // 初期は「リノベーション工事」の大項目
-  (first ? first.ids : catalog.map(c => c.id)).forEach(id => selected.add(id));
+  for (const t of TYPE_ORDER) { // 区分の初期値は、その種類の初期の大項目と同じもの(外装: 屋根＆外壁、内装: 張り替え)
+    const vs = typeVariants(t), i = vs.findIndex(v => sameSet(new Set(v.ids), new Set(preset(t).ids)));
+    if (vs.length) variantSel[t] = Math.max(i, 0);
+  }
+  recompute(); // 初期は「リノベーション工事」(水回り＋内装＋外装)
   plumbing.fixtures.forEach(f => fixturesOn.add(f.key)); // 初期は設備すべて
   rerender();
 })();

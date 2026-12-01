@@ -4,7 +4,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Category, CatalogData, ExcelFormat, Floors, Item, Plumbing, Preset, Prop, Structure } from "@/lib/types";
 import {
-  API, FLOOR_LABEL, FORMATS, ICONS, STRUCT, hasFixtureItems, needsQty, plumbingLabel, sameSet, visible, visibleItems, type Cond,
+  API, FORMATS, ICONS, TRIO, TYPE_NAME, TYPE_ORDER, computeSelected, defaultVariants, exportFormat, hasFixtureItems, isTrio, needsQty,
+  plumbingLabel, presetOf, typeLabel, typeTitle, variantLabel, visible, visibleItems, type Cond, type TypeKey, type Types, type VariantSel,
 } from "@/lib/domain";
 
 const COMPANY = "株式会社石丸ハウスセンター"; // 依頼元(自社名)は画面では入力しない
@@ -22,7 +23,9 @@ export default function Estimator() {
   const [fixturesOn, setFixturesOn] = useState<Set<string>>(new Set());
   const [structure, setStructure] = useState<Structure>("wood");
   const [floors, setFloors] = useState<Floors>(2);
-  const [format, setFormat] = useState<ExcelFormat>("renovation");
+  const [types, setTypes] = useState<Types>(new Set(TRIO)); // 工事の種類(複数選択)。初期はリノベーション工事＝水回り＋内装＋外装
+  const [vsel, setVsel] = useState<VariantSel>({});          // 種類ごとの区分の番号
+  const [custom, setCustom] = useState(false);               // 大項目のカードを個別に変えたか
   const [prop, setProp] = useState<Prop>(EMPTY);
   const [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -44,8 +47,9 @@ export default function Estimator() {
         setCatalog(cats);
         setPresets(cat.presets ?? []);
         setPlumbing(pl);
-        const first = (cat.presets ?? []).find(p => p.format === "renovation"); // 初期は「リノベーション工事」の大項目
-        setSelected(new Set(first ? first.ids : cats.map(c => c.id)));
+        const vs = defaultVariants(cat.presets ?? []);
+        setVsel(vs);
+        setSelected(computeSelected(cat.presets ?? [], new Set(TRIO), vs)); // 初期は「リノベーション工事」
         setFixturesOn(new Set(pl.fixtures.map(f => f.key))); // 初期は設備すべて
       } catch {
         setLoadError(true);
@@ -70,11 +74,11 @@ export default function Estimator() {
   const cats = catalog.filter(c => selected.has(c.id));
   const items = cats.flatMap(c => visibleItems(c, cond));
   const todo = items.filter(needsQty).length;
-  // 工事の種類の中の区分(外装: 屋根/外壁/屋根＆外壁、内装: 張り替え/塗り替え/上張り)。選択中の大項目が区分と一致するときだけ、その区分になる
-  const variants = presets.find(p => p.format === format)?.variants ?? [];
-  const curVariant = variants.find(v => sameSet(new Set(v.ids), selected));
-  const showPlumb = hasFixtureItems(cats, floors, format);
-  const plLabel = plumbingLabel(cats, plumbing, cond, format);
+  const withMizu = types.has("mizumawari");
+  const varTypes = TYPE_ORDER.filter(t => types.has(t) && presetOf(presets, t)?.variants?.length);
+  const varLabel = variantLabel(presets, types, vsel);
+  const showPlumb = hasFixtureItems(cats, floors, withMizu);
+  const plLabel = plumbingLabel(cats, plumbing, cond, withMizu);
 
   const setP = (k: keyof Prop) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setProp(p => ({ ...p, [k]: e.target.value }));
@@ -100,19 +104,28 @@ export default function Estimator() {
     const n = [...its]; [n[j], n[i]] = [n[i], n[j]]; return n;
   });
 
-  // 種類を切り替える。その種類の大項目を選ぶ
-  const changeFormat = (k: ExcelFormat) => {
-    const p = presets.find(x => x.format === k);
-    if (p) setSelected(new Set(p.ids));
-    setFixturesOn(new Set(plumbing.fixtures.map(f => f.key))); // 設備は、種類を変えるたびにすべて対象に戻す
-    setFormat(k);
+  // 種類を切り替える。選ぶ大項目を決め直し、水回りの設備はすべて対象に戻す。リノベーション工事は、水回り・内装・外装をまとめて入り切り
+  const changeTypes = (k: ExcelFormat) => {
+    const n: Types = new Set(types);
+    if (k === "renovation") TRIO.forEach(t => (isTrio(types) ? n.delete(t) : n.add(t)));
+    else (n.has(k as TypeKey) ? n.delete(k as TypeKey) : n.add(k as TypeKey));
+    setTypes(n);
+    setSelected(computeSelected(presets, n, vsel));
+    setFixturesOn(new Set(plumbing.fixtures.map(f => f.key)));
+    setCustom(false);
+  };
+  const changeVariant = (t: TypeKey, i: number) => {
+    const v = { ...vsel, [t]: i };
+    setVsel(v);
+    setSelected(computeSelected(presets, types, v));
+    setCustom(false);
   };
 
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 3500); };
 
   // ---- 出力するデータ(バックエンドの ExportRequest と同じ形) ----
   const exportData = () => ({
-    property: { ...prop, company_name: COMPANY, plumbing: plLabel, variant: curVariant?.name ?? "", format },
+    property: { ...prop, company_name: COMPANY, plumbing: plLabel, variant: varLabel, title: typeTitle(types), format: exportFormat(types) },
     categories: cats.map(c => ({
       name: c.name,
       items: c.items.filter(i => i.name.trim() && visible(i, cond)).map(i => ({
@@ -191,22 +204,25 @@ export default function Estimator() {
             <div className="card-h"><h2>工事の種類</h2><span className="sub-h">選択した種類に応じて、Excelの出力形式が替わります。</span></div>
             <div className="fmt">
               <div className="seg">
-                {(Object.keys(FORMATS) as ExcelFormat[]).map(k => (
-                  <button key={k} type="button" className={k === format ? "on" : ""} onClick={() => changeFormat(k)}>{FORMATS[k].name}</button>
-                ))}
+                {(["renovation", ...TYPE_ORDER] as ExcelFormat[]).map(k => {
+                  const on = k === "renovation" ? isTrio(types) : types.has(k as TypeKey);
+                  return <button key={k} type="button" className={on ? "on" : ""} onClick={() => changeTypes(k)}>{on ? "✓ " : ""}{FORMATS[k].name}</button>;
+                })}
               </div>
-            </div>
-
-            {variants.length > 0 && (
-              <div className="fmt">
-                <div className="seg">
-                  {variants.map(v => (
-                    <button key={v.name} type="button" className={v === curVariant ? "on" : ""}
-                      onClick={() => setSelected(new Set(v.ids))}>{v.name}</button>
+              {varTypes.length > 0 && (
+                <div className="vars">
+                  {varTypes.map(t => (
+                    <div key={t} className="vrow"><b>{TYPE_NAME[t]}</b>
+                      <div className="seg">
+                        {presetOf(presets, t)!.variants!.map((v, i) => (
+                          <button key={v.name} type="button" className={i === (vsel[t] ?? 0) ? "on" : ""} onClick={() => changeVariant(t, i)}>{v.name}</button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             {showPlumb && (
               <div className="plumb">
@@ -224,7 +240,7 @@ export default function Estimator() {
               {loadError && <p className="empty">工事項目を読み込めませんでした。バックエンドの起動と NEXT_PUBLIC_API_BASE を確認してください。</p>}
               {catalog.map(c => (
                 <label key={c.id} className={"cat " + (selected.has(c.id) ? "on" : "")}>
-                  <input type="checkbox" checked={selected.has(c.id)} onChange={e => setSelected(s => toggle(s, c.id, e.target.checked))} />
+                  <input type="checkbox" checked={selected.has(c.id)} onChange={e => { setSelected(s => toggle(s, c.id, e.target.checked)); setCustom(true); }} />
                   <span className="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[c.id] || ICONS[12]} /></svg></span>
                   {c.name}<small>{visibleItems(c, cond).length}項目</small>
                 </label>
@@ -276,9 +292,9 @@ export default function Estimator() {
         <div className="sum-body">
           <h4>出力の内容</h4>
           <dl>
-            <div><dt>工事の種類</dt><dd>{FORMATS[format].name}</dd></div>
-            {variants.length > 0 && <div><dt>区分</dt><dd>{curVariant?.name ?? "個別に選択"}</dd></div>}
-            {format === "mizumawari" && <div className="fixrow"><dt>水回りの設備</dt><dd>{plLabel || "なし"}</dd></div>}
+            <div><dt>工事の種類</dt><dd>{typeLabel(types)}</dd></div>
+            {varLabel && <div><dt>区分</dt><dd>{varLabel + (custom ? "（個別に調整）" : "")}</dd></div>}
+            {withMizu && <div className="fixrow"><dt>水回りの設備</dt><dd>{plLabel || "なし"}</dd></div>}
             <div><dt>工事</dt><dd>{cats.length}種</dd></div>
             <div><dt>内訳</dt><dd>{items.length}項目</dd></div>
             <div><dt>数量未入力</dt><dd className={todo ? "warn" : "ok"}>{todo ? `${todo}項目` : "なし"}</dd></div>
