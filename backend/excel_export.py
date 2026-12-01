@@ -23,7 +23,7 @@ FONT = "ＭＳ 明朝"
 THIN = Side(style="thin")
 FLOOR_LABELS = {1: "平屋", 2: "2階建て", 3: "3階建て"}
 FORMATS = ("renovation", "mizumawari", "exterior", "interior", "landscape")
-DEFAULT_TITLE = {"renovation": "リノベーション工事", "mizumawari": "水回りリフォーム工事", "exterior": "外装工事", "interior": "内装工事", "landscape": "外構工事"}
+DEFAULT_TITLE = {"renovation": "リノベーション工事", "mizumawari": "水回り工事", "exterior": "外装工事", "interior": "内装工事", "landscape": "外構工事"}
 
 SEP = "　"  # 全角スペース(見本の見出しの体裁)
 HEAD = {"no": "No.", "name": f"名{SEP*3}称", "spec": f"仕{SEP*3}様", "qty": "数量", "unit": "単位",

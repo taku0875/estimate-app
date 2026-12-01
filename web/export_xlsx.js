@@ -7,7 +7,7 @@ const THIN = { style: "thin" };
 const SEP = "　";
 const HEAD = { no: "No.", name: `名${SEP}${SEP}${SEP}称`, spec: `仕${SEP}${SEP}${SEP}様`, qty: "数量", unit: "単位", price: `単${SEP}価`, amount: `金${SEP}額`, note: `摘${SEP}要` };
 const DETAIL = `（内${SEP}訳${SEP}明${SEP}細）`;
-const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回りリフォーム工事", exterior: "外装工事", interior: "内装工事", landscape: "外構工事" };
+const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回り工事", exterior: "外装工事", interior: "内装工事", landscape: "外構工事" };
 const ALIGN = { no: "center", name: "left", spec: "left", qty: "right", unit: "center", price: "right", amount: "right", note: "left" };
 
 // 列の配置。spacers は「直前の列とひと続きに見せる細い余白列」(罫線の左右だけ外す)

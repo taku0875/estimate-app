@@ -125,6 +125,8 @@ class CatalogItem(Item):
     minFloors: Annotated[int, Field(ge=1, le=3)] | None = None                 # この階数以上で表示
     structures: Annotated[list[str], Field(max_length=3)] | None = None        # 対象の構造(wood/steel/rc)
     fixtures: Annotated[list[Annotated[str, Field(pattern=r"^[a-z0-9_]{1,40}$")]], Field(max_length=10)] | None = None  # 水回りの設備(kitchen 等)
+    sets: Annotated[list[Annotated[str, Field(pattern=r"^[a-z0-9_]{1,20}$")]], Field(max_length=10)] | None = None  # この項目を標準に含める種類(例: mizumawari)
+    only: Annotated[str, Field(pattern=r"^[a-z0-9_]{1,20}$")] | None = None  # その種類だけを選んだときにだけ出す項目(例: mizumawari)
     scopes: Annotated[list[Annotated[str, Field(pattern=r"^[a-z0-9_]{1,20}:[a-z0-9_]{1,20}$")]], Field(max_length=10)] | None = None  # 外装・内装の範囲(例: exterior:roof)
 
 
@@ -150,6 +152,7 @@ class Preset(BaseModel):
     name: Annotated[str, Field(max_length=100)]
     ids: list[int] = Field(max_length=MAX_CATEGORIES)
     variants: list[Variant] | None = Field(default=None, max_length=10)
+    solo_ids: list[int] | None = Field(default=None, max_length=MAX_CATEGORIES)  # この種類だけを選んだときの大項目(ids の代わり)
     format: Literal["renovation", "mizumawari", "exterior", "interior", "landscape"] | None = None  # この種類のキー
 
 

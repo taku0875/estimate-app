@@ -70,7 +70,7 @@ export default function Estimator() {
     return () => obs.forEach(o => o?.disconnect());
   }, []);
 
-  const cond: Cond = useMemo(() => ({ structure, floors, fixturesOn, scopeOk: makeScopeOk(presets, types, vsel) }), [structure, floors, fixturesOn, presets, types, vsel]);
+  const cond: Cond = useMemo(() => ({ structure, floors, fixturesOn, scopeOk: makeScopeOk(presets, types, vsel), mizuOnly: types.size === 1 && types.has("mizumawari") }), [structure, floors, fixturesOn, presets, types, vsel]);
   const cats = catalog.filter(c => selected.has(c.id));
   const items = cats.flatMap(c => visibleItems(c, cond));
   const todo = items.filter(needsQty).length;

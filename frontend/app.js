@@ -9,7 +9,7 @@ const FLOOR_LABEL = { 1: "平屋", 2: "2階建て", 3: "3階建て" };
 // Excelの形式(見本のExcelに合わせた2種類)。工事名の初期値も形式ごとに持つ
 const FORMATS = {
   renovation: { name: "リノベーション工事", title: "リノベーション工事" },
-  mizumawari: { name: "水回りリフォーム", title: "水回りリフォーム工事" },
+  mizumawari: { name: "水回りリフォーム", title: "水回り工事" },
   exterior: { name: "外装工事", title: "外装工事" },
   interior: { name: "内装工事", title: "内装工事" },
   landscape: { name: "外構工事", title: "外構工事" },
@@ -46,7 +46,11 @@ const scopeOk = it => !it.scopes || it.scopes.some(tag => {
   if (i < 0 || (t === "interior" && types.has("mizumawari"))) return true;
   return types.has(t) && variantSel[t].has(i);
 });
+// 水回りだけを選んだときは、水回りの標準見積書の項目(sets)だけを出す。それ以外のときは、水回り専用の項目(only)は出さない
+const mizuOnly = () => types.size === 1 && types.has("mizumawari");
+const setOk = it => mizuOnly() ? (it.sets || []).includes("mizumawari") : it.only !== "mizumawari";
 const visible = it =>
+  setOk(it) &&
   scopeOk(it) &&
   (!it.minFloors || it.minFloors <= floors) &&
   (!it.structures || it.structures.includes(structure)) &&
@@ -99,7 +103,10 @@ function recompute() {
   for (const t of TYPE_ORDER) if (types.has(t)) {
     const vs = typeVariants(t);
     if (vs.length) vs.forEach((v, i) => variantSel[t].has(i) && v.ids.forEach(id => selected.add(id)));
-    else (preset(t) || { ids: [] }).ids.forEach(id => selected.add(id));
+    else {
+      const p = preset(t) || { ids: [] };
+      (mizuOnly() && p.solo_ids ? p.solo_ids : p.ids).forEach(id => selected.add(id)); // 水回りだけのときは、標準見積書の大項目
+    }
   }
   if (isTrio() && preset("renovation")) { // 3つの種類に入らない大項目(基礎・鋼製建具など)は、リノベーション工事のときに足す
     const covered = new Set(TRIO.flatMap(t => (preset(t) || { ids: [] }).ids));
@@ -115,8 +122,8 @@ function changeTypes() {
   rerender();
 }
 
-// 書き出す形: 水回りだけなら「表紙＋内訳」、それ以外は1枚の見積書
-const exportFormat = () => (types.size === 1 ? [...types][0] : "renovation");
+// 書き出す形: すべて1枚の見積書(8列)。工事名は選んだ種類から作る
+const exportFormat = () => (types.size === 1 && !mizuOnly() ? [...types][0] : "renovation"); // 水回りだけも、標準見積書(8列)
 const typeLabel = () => {
   if (!types.size) return "未選択";
   if (types.size === 1) return FORMATS[[...types][0]].name;

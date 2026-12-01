@@ -6,16 +6,18 @@ export const FLOOR_LABEL: Record<Floors, string> = { 1: "平屋", 2: "2階建て
 // 工事の種類(=Excelの形式)。工事名の初期値も種類ごとに持つ
 export const FORMATS: Record<ExcelFormat, { name: string; title: string }> = {
   renovation: { name: "リノベーション工事", title: "リノベーション工事" },
-  mizumawari: { name: "水回りリフォーム", title: "水回りリフォーム工事" },
+  mizumawari: { name: "水回りリフォーム", title: "水回り工事" },
   exterior: { name: "外装工事", title: "外装工事" },
   interior: { name: "内装工事", title: "内装工事" },
   landscape: { name: "外構工事", title: "外構工事" },
 };
 
-export type Cond = { structure: Structure; floors: Floors; fixturesOn: Set<string>; scopeOk?: (scopes?: string[]) => boolean };
+export type Cond = { structure: Structure; floors: Floors; fixturesOn: Set<string>; scopeOk?: (scopes?: string[]) => boolean; mizuOnly?: boolean };
 
 // 構造・階数・水回りの範囲に合う項目だけを表示・出力する
 export const visible = (it: Item, c: Cond) =>
+  // 水回りだけを選んだときは、水回りの標準見積書の項目(sets)だけを出す。それ以外のときは、水回り専用の項目(only)は出さない
+  (c.mizuOnly ? (it.sets ?? []).includes("mizumawari") : it.only !== "mizumawari") &&
   (!c.scopeOk || c.scopeOk(it.scopes)) &&
   (!it.minFloors || it.minFloors <= c.floors) &&
   (!it.structures || it.structures.includes(c.structure)) &&
@@ -71,7 +73,7 @@ export const computeSelected = (presets: Preset[], types: Types, vsel: VariantSe
   for (const t of TYPE_ORDER) if (types.has(t)) {
     const p = presetOf(presets, t), vs = p?.variants ?? [];
     if (vs.length) vs.forEach((v, i) => vsel[t]?.includes(i) && v.ids.forEach(id => ids.add(id)));
-    else (p?.ids ?? []).forEach(id => ids.add(id));
+    else (types.size === 1 && types.has("mizumawari") && p?.solo_ids ? p.solo_ids : p?.ids ?? []).forEach(id => ids.add(id)); // 水回りだけのときは、標準見積書の大項目
   }
   if (isTrio(types)) { // 3つの種類に入らない大項目(基礎・鋼製建具など)は、リノベーション工事のときに足す
     const covered = new Set(TRIO.flatMap(t => presetOf(presets, t)?.ids ?? []));
@@ -98,7 +100,7 @@ export const makeScopeOk = (presets: Preset[], types: Types, vsel: VariantSel) =
     return types.has(t) && (vsel[t]?.includes(i) ?? false);
   });
 // 書き出す形: 水回りだけなら「表紙＋内訳」、それ以外は1枚の見積書
-export const exportFormat = (t: Types): ExcelFormat => (t.size === 1 ? [...t][0] : "renovation");
+export const exportFormat = (t: Types): ExcelFormat => (t.size === 1 && !t.has("mizumawari") ? [...t][0] : "renovation"); // 水回りだけも、標準見積書(8列)
 export const typeLabel = (t: Types) => {
   if (!t.size) return "未選択";
   if (t.size === 1) return FORMATS[[...t][0]].name;
