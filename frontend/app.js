@@ -150,9 +150,10 @@ function renderPlumbing() {
 
 // 工事の種類のボタン(複数選択)。先頭のリノベーション工事は、水回り・内装・外装をまとめて選ぶ
 function renderFormats() {
-  const chip = (k, name, on) => `<button type="button" data-t="${k}" class="${on ? "on" : ""}">${name}</button>`;
-  $("#formats").innerHTML = chip("renovation", FORMATS.renovation.name, isTrio()) +
-    TYPE_ORDER.map(t => chip(t, FORMATS[t].name, types.has(t))).join("");
+  // 狭い幅では、短い名前(リノベ・水回り・内装・外装・外構)にして、1段に収める
+  const chip = (k, name, short, on) => `<button type="button" data-t="${k}" class="${on ? "on" : ""}"><span class="full">${name}</span><span class="short">${short}</span></button>`;
+  $("#formats").innerHTML = chip("renovation", FORMATS.renovation.name, "リノベ", isTrio()) +
+    TYPE_ORDER.map(t => chip(t, FORMATS[t].name, TYPE_NAME[t], types.has(t))).join("");
 }
 
 // 外装・内装の範囲(水回りの範囲と同じ形のチェック)。選んだ種類ごとに出す

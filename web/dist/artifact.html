@@ -199,8 +199,10 @@ button{font:inherit;cursor:pointer;border-radius:9px;padding:10px 18px;transitio
 #sVarRow{flex-direction:column;gap:3px!important}#sVarRow dd{text-align:right;font-size:13px}
 /* 値が長いときは、はみ出さずに次の行に回す(右端はそろえる) */
 dl>div{flex-wrap:wrap}dd{margin-left:auto}
-/* スマホ幅: 工事の種類のボタンは、リノベーション工事を1行目に、残り4つを2列で並べる */
-@media (max-width:760px){#formats{display:grid;grid-template-columns:1fr 1fr;gap:8px}#formats button:first-child{grid-column:1/-1}#formats button{flex:none;width:100%}}
+/* スマホ幅: 工事の種類のボタンは1段のまま、少し小さくして並べる(入りきらないときは横にスクロール) */
+@media (max-width:760px){#formats{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto}#formats button{flex:1 0 auto;width:auto;padding:6px 5px;font-size:11px;white-space:nowrap}#formats button::before{margin-right:2px}}
+#formats .short{display:none}
+@media (max-width:480px){#formats .full{display:none}#formats .short{display:inline}}
 
 
 .app{min-height:100vh}
@@ -4521,9 +4523,10 @@ function renderPlumbing() {
 
 // 工事の種類のボタン(複数選択)。先頭のリノベーション工事は、水回り・内装・外装をまとめて選ぶ
 function renderFormats() {
-  const chip = (k, name, on) => `<button type="button" data-t="${k}" class="${on ? "on" : ""}">${name}</button>`;
-  $("#formats").innerHTML = chip("renovation", FORMATS.renovation.name, isTrio()) +
-    TYPE_ORDER.map(t => chip(t, FORMATS[t].name, types.has(t))).join("");
+  // 狭い幅では、短い名前(リノベ・水回り・内装・外装・外構)にして、1段に収める
+  const chip = (k, name, short, on) => `<button type="button" data-t="${k}" class="${on ? "on" : ""}"><span class="full">${name}</span><span class="short">${short}</span></button>`;
+  $("#formats").innerHTML = chip("renovation", FORMATS.renovation.name, "リノベ", isTrio()) +
+    TYPE_ORDER.map(t => chip(t, FORMATS[t].name, TYPE_NAME[t], types.has(t))).join("");
 }
 
 // 外装・内装の範囲(水回りの範囲と同じ形のチェック)。選んだ種類ごとに出す
