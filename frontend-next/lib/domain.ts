@@ -35,7 +35,7 @@ export const plumbingLabel = (cats: Category[], pl: Plumbing, c: Cond, withMizu:
 };
 
 // 大項目のアイコン(ICONS の番号)。画面の表示名は、末尾の「工事」と「（工事分類外）」を省く。Excelには正式名で出す
-export const ICON_OF: Record<number, number> = { 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
+export const ICON_OF: Record<number, number> = { 31: 4, 32: 5, 33: 11, 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
 export const disp = (name: string) => name.replace(/（工事分類外）$/, "").replace(/木工事$/, "木工").replace(/工事$/, "");
 export const ICONS: Record<number, string> = {
   13: "M3 20h18M5 20l4-8 3 4 3-6 4 10",
@@ -66,12 +66,17 @@ export type Types = Set<TypeKey>;
 export type VariantSel = Partial<Record<TypeKey, number[]>>; // 種類ごとに選んだ範囲の番号(水回りの範囲と同じく複数選べる)
 export const isTrio = (t: Types) => TRIO.every(k => t.has(k));
 export const presetOf = (presets: Preset[], f: ExcelFormat) => presets.find(p => p.format === f);
+// その種類だけを選んだときは、solo_variants(標準見積書に合わせた範囲)があればそれを使う
+export const variantsOf = (presets: Preset[], t: ExcelFormat, types: Types) => {
+  const p = presetOf(presets, t);
+  return types.size === 1 && p?.solo_variants ? p.solo_variants : p?.variants ?? [];
+};
 
 // 選んだ種類・区分から、選択する大項目の id を決める(リノベーション工事は、基礎・鋼製建具なども含めた全体)
 export const computeSelected = (presets: Preset[], types: Types, vsel: VariantSel): Set<number> => {
   const ids = new Set<number>();
   for (const t of TYPE_ORDER) if (types.has(t)) {
-    const p = presetOf(presets, t), vs = p?.variants ?? [];
+    const p = presetOf(presets, t), vs = variantsOf(presets, t, types);
     if (vs.length) vs.forEach((v, i) => vsel[t]?.includes(i) && v.ids.forEach(id => ids.add(id)));
     else (types.size === 1 && types.has("mizumawari") && p?.solo_ids ? p.solo_ids : p?.ids ?? []).forEach(id => ids.add(id)); // 水回りだけのときは、標準見積書の大項目
   }
@@ -95,7 +100,7 @@ export const defaultVariants = (presets: Preset[]): VariantSel => {
 export const makeScopeOk = (presets: Preset[], types: Types, vsel: VariantSel) => (scopes?: string[]) =>
   !scopes || scopes.some(tag => {
     const [t, key] = tag.split(":") as [TypeKey, string];
-    const i = (presetOf(presets, t)?.variants ?? []).findIndex(v => v.key === key);
+    const i = variantsOf(presets, t, types).findIndex(v => v.key === key);
     if (i < 0 || (t === "interior" && types.has("mizumawari"))) return true;
     return types.has(t) && (vsel[t]?.includes(i) ?? false);
   });
@@ -114,5 +119,5 @@ export const typeTitle = (t: Types) => {
   return TYPE_ORDER.filter(k => t.has(k)).map(k => TYPE_NAME[k]).join("・") + "工事";
 };
 export const variantLabel = (presets: Preset[], t: Types, vsel: VariantSel, sep = " / ") =>
-  TYPE_ORDER.filter(k => t.has(k) && presetOf(presets, k)?.variants?.length)
-    .map(k => `${TYPE_NAME[k]}: ${presetOf(presets, k)!.variants!.filter((_, i) => vsel[k]?.includes(i)).map(v => v.name).join("＋") || "なし"}`).join(sep);
+  TYPE_ORDER.filter(k => t.has(k) && variantsOf(presets, k, t).length)
+    .map(k => `${TYPE_NAME[k]}: ${variantsOf(presets, k, t).filter((_, i) => vsel[k]?.includes(i)).map(v => v.name).join("＋") || "なし"}`).join(sep);

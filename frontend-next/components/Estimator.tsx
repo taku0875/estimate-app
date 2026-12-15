@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Category, CatalogData, ExcelFormat, Floors, Item, Plumbing, Preset, Prop, Structure } from "@/lib/types";
 import {
   API, FORMATS, ICONS, ICON_OF, TRIO, disp, TYPE_NAME, TYPE_ORDER, computeSelected, defaultVariants, makeScopeOk, exportFormat, hasFixtureItems, isTrio, needsQty,
-  plumbingLabel, presetOf, typeLabel, typeTitle, variantLabel, visible, visibleItems, type Cond, type TypeKey, type Types, type VariantSel,
+  plumbingLabel, presetOf, variantsOf, typeLabel, typeTitle, variantLabel, visible, visibleItems, type Cond, type TypeKey, type Types, type VariantSel,
 } from "@/lib/domain";
 
 const COMPANY = "株式会社石丸ハウスセンター"; // 依頼元(自社名)は画面では入力しない
@@ -75,7 +75,7 @@ export default function Estimator() {
   const items = cats.flatMap(c => visibleItems(c, cond));
   const todo = items.filter(needsQty).length;
   const withMizu = types.has("mizumawari");
-  const varTypes = TYPE_ORDER.filter(t => types.has(t) && presetOf(presets, t)?.variants?.length);
+  const varTypes = TYPE_ORDER.filter(t => types.has(t) && variantsOf(presets, t, types).length);
   const varLabel = variantLabel(presets, types, vsel);
   const showPlumb = hasFixtureItems(cats, floors, withMizu);
   const plLabel = plumbingLabel(cats, plumbing, cond, withMizu);
@@ -129,6 +129,8 @@ export default function Estimator() {
     property: { ...prop, company_name: COMPANY, plumbing: plLabel, variant: varLabel, title: typeTitle(types), format: exportFormat(types) },
     categories: cats.map(c => ({
       name: c.name,
+      no: c.no ?? "",
+      header: c.header !== false,
       items: c.items.filter(i => i.name.trim() && visible(i, cond)).map(i => ({
         name: i.name, spec: i.spec || "", qty: i.group ? null : i.qty ?? null, unit: i.unit || "", note: i.note || "", group: !!i.group,
       })),
@@ -231,7 +233,7 @@ export default function Estimator() {
                   <div key={t} className="plumb">
                     <div className="plumb-h"><b>{TYPE_NAME[t]}の範囲</b></div>
                     <div className="fx">
-                      {presetOf(presets, t)!.variants!.map((v, i) => (
+                      {variantsOf(presets, t, types).map((v, i) => (
                         <label key={v.name}><input type="checkbox" checked={vsel[t]?.includes(i) ?? false}
                           onChange={e => changeVariant(t, i, e.target.checked)} />{v.name}</label>
                       ))}
@@ -260,7 +262,7 @@ export default function Estimator() {
                 const open = (e.currentTarget as HTMLDetailsElement).open;
                 setOpenCats(s => (s.has(c.id) === open ? s : toggle(s, c.id, open)));
               }}>
-                <summary><span className="no">{c.id}</span>{disp(c.name)}<small>{visibleItems(c, cond).length}項目</small></summary>
+                <summary><span className="no">{c.no || c.id}</span>{disp(c.name)}<small>{visibleItems(c, cond).length}項目</small></summary>
                 <div className="tbl"><table>
                   <thead><tr><th>名称</th><th>仕様</th><th>数量</th><th>単位</th><th>摘要</th><th></th></tr></thead>
                   <tbody>
@@ -300,7 +302,7 @@ export default function Estimator() {
             <div><dt>工事の種類</dt><dd>{typeLabel(types)}</dd></div>
             {varTypes.map(t => (
               <div key={t} className="fixrow"><dt>{TYPE_NAME[t]}の範囲</dt>
-                <dd>{presetOf(presets, t)!.variants!.filter((_, i) => vsel[t]?.includes(i)).map(v => v.name).join("＋") || "なし"}</dd></div>
+                <dd>{variantsOf(presets, t, types).filter((_, i) => vsel[t]?.includes(i)).map(v => v.name).join("＋") || "なし"}</dd></div>
             ))}
             {withMizu && <div className="fixrow"><dt>水回りの設備</dt><dd>{plLabel || "なし"}</dd></div>}
             <div><dt>工事</dt><dd>{cats.length}種</dd></div>

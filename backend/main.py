@@ -88,8 +88,10 @@ class Item(BaseModel):
 
 
 class Category(BaseModel):
-    """大項目(解体工事、内装工事など)。"""
+    """大項目(解体工事、内装工事など)。no は番号の代わりに出す記号(外装の標準見積書の A・B・C)。"""
     name: Annotated[str, Field(max_length=100)]
+    no: Annotated[str, Field(max_length=4)] = ""
+    header: bool = True  # False のときは、この大項目の前に「（内訳明細）」の見出しを出さない(先頭の大項目を除く)
     items: list[Item] = Field(max_length=MAX_ITEMS)
 
 
@@ -134,6 +136,8 @@ class CatalogCategory(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: Annotated[int, Field(ge=1, le=10_000)]
     name: Annotated[str, Field(max_length=100)]
+    no: Annotated[str, Field(max_length=4)] | None = None  # 番号の代わりに出す記号(例: A)
+    header: bool | None = None  # False のときは、出力で「（内訳明細）」の見出しを出さない
     items: list[CatalogItem] = Field(max_length=MAX_ITEMS)
     summary_only: bool | None = None
 
@@ -152,6 +156,7 @@ class Preset(BaseModel):
     name: Annotated[str, Field(max_length=100)]
     ids: list[int] = Field(max_length=MAX_CATEGORIES)
     variants: list[Variant] | None = Field(default=None, max_length=10)
+    solo_variants: list[Variant] | None = Field(default=None, max_length=10)  # この種類だけを選んだときの範囲(variants の代わり)
     solo_ids: list[int] | None = Field(default=None, max_length=MAX_CATEGORIES)  # この種類だけを選んだときの大項目(ids の代わり)
     format: Literal["renovation", "mizumawari", "exterior", "interior", "landscape"] | None = None  # この種類のキー
 

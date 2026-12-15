@@ -104,7 +104,7 @@ function writeRenovation(ws, p, cats, fmt = "renovation") {
   s.detailHeader(4);
   let row = 5; const summaryRows = [];
   cats.forEach((cat, i) => {
-    s.grid(row); s.put(row, "no", i + 1); s.put(row, "name", cat.name); s.put(row, "qty", 1, { align: "right" }); s.put(row, "unit", "式", { align: "center" });
+    s.grid(row); s.put(row, "no", cat.no || i + 1); s.put(row, "name", cat.name); s.put(row, "qty", 1, { align: "right" }); s.put(row, "unit", "式", { align: "center" });
     summaryRows.push(row); row++;
   });
   s.grid(row);
@@ -114,8 +114,8 @@ function writeRenovation(ws, p, cats, fmt = "renovation") {
 
   row = totalRow + 2; const subtotalRows = [];
   cats.forEach((cat, i) => {
-    s.detailHeader(row++);
-    s.grid(row); s.put(row, "no", i + 1, { bold: true }); s.put(row, "name", cat.name, { bold: true }); row++;
+    if (i === 0 || cat.header !== false) s.detailHeader(row++); // 外装の標準見積書は、見出し「（内訳明細）」を最初の1回だけ出す
+    s.grid(row); s.put(row, "no", cat.no || i + 1, { bold: true }); s.put(row, "name", cat.name, { bold: true }); row++;
     const first = row;
     for (const it of cat.items) s.item(row++, it, money);
     s.grid(row); s.put(row, "name", `小${SEP}計`, { bold: true });

@@ -36,7 +36,8 @@ const variantSel = {};         // 種類ごとに選んだ範囲の番号の集�
 let custom = false;            // 大項目のカードを個別に変えたか
 const isTrio = () => TRIO.every(t => types.has(t));
 const preset = f => presets.find(p => p.format === f);
-const typeVariants = f => (preset(f) || {}).variants || [];
+// その種類だけを選んだときは、solo_variants(標準見積書に合わせた範囲)があればそれを使う
+const typeVariants = f => { const p = preset(f) || {}; return (types.size === 1 && p.solo_variants) ? p.solo_variants : (p.variants || []); };
 
 // 構造・階数・水回りの範囲に合う項目だけを表示・出力する。fixtures を持つ項目は、そのどれかが選ばれていれば出す
 // 項目の scopes(例: "exterior:roof")は、その種類を選んでいて、その範囲にチェックがあるときだけ出す。
@@ -91,7 +92,7 @@ const ICONS = {
   17: '<path d="M3 8h18M5 8v12M19 8v12M3 8l3-4h12l3 4"/>',
 };
 // 大項目のアイコン(ICONS の番号)。画面の表示名は、末尾の「工事」と「（工事分類外）」を省く。Excelには正式名で出す
-const ICON_OF = { 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
+const ICON_OF = { 31: 4, 32: 5, 33: 11, 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ICON_OF[id]] || ICONS[12]}</svg>`;
 const disp = name => name.replace(/（工事分類外）$/, "").replace(/木工事$/, "木工").replace(/工事$/, "");
 
@@ -198,7 +199,7 @@ function renderDetail() {
   const cats = selectedCats();
   $("#detailBody").innerHTML = cats.length ? cats.map(c => `
     <details ${openCats.has(c.id) ? "open" : ""} data-cat="${c.id}">
-      <summary><span class="no">${c.id}</span>${esc(disp(c.name))}<small>${visibleItems(c).length}項目</small></summary>
+      <summary><span class="no">${c.no || c.id}</span>${esc(disp(c.name))}<small>${visibleItems(c).length}項目</small></summary>
       <div class="tbl"><table>
         <thead><tr><th>名称</th><th>仕様</th><th>数量</th><th>単位</th><th>摘要</th><th></th></tr></thead>
         <tbody>${c.items.map((it, i) => visible(it) ? itemRow(it, i) : "").join("")}</tbody>
@@ -329,6 +330,8 @@ function exportData() {
     property: propertyData(),
     categories: selectedCats().map(c => ({
       name: c.name,
+      no: c.no || "",
+      header: c.header !== false,
       items: c.items.filter(i => i.name.trim() && visible(i)).map(i => ({
         name: i.name, spec: i.spec || "", qty: i.group ? null : i.qty, unit: i.unit || "", note: i.note || "", group: !!i.group,
       })),

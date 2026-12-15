@@ -221,7 +221,7 @@ def _write_renovation(ws, prop, cats, fmt="renovation"):
     row, summary_rows = 5, []
     for i, cat in enumerate(cats, 1):
         s.grid(row)
-        s.put(row, "no", i)
+        s.put(row, "no", cat.get("no") or i)
         s.put(row, "name", cat["name"])
         s.put(row, "qty", 1, align="right")
         s.put(row, "unit", "式", align="center")
@@ -241,10 +241,11 @@ def _write_renovation(ws, prop, cats, fmt="renovation"):
     row = total_row + 2
     subtotal_rows = []
     for i, cat in enumerate(cats, 1):
-        s.detail_header(row)
-        row += 1
+        if i == 1 or cat.get("header", True):  # 外装の標準見積書は、見出し「（内訳明細）」を最初の1回だけ出す
+            s.detail_header(row)
+            row += 1
         s.grid(row)
-        s.put(row, "no", i, bold=True)
+        s.put(row, "no", cat.get("no") or i, bold=True)
         s.put(row, "name", cat["name"], bold=True)
         row += 1
         first = row
