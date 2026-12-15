@@ -207,7 +207,7 @@ export default function Estimator() {
               <div className="seg">
                 {(["renovation", ...TYPE_ORDER] as ExcelFormat[]).map(k => {
                   const on = k === "renovation" ? isTrio(types) : types.has(k as TypeKey);
-                  return <button key={k} type="button" className={on ? "on" : ""} onClick={() => changeTypes(k)}>{on ? "✓ " : ""}{FORMATS[k].name}</button>;
+                  return <button key={k} type="button" className={on ? "on" : ""} onClick={() => changeTypes(k)}>{FORMATS[k].name}</button>;
                 })}
               </div>
             </div>
