@@ -57,6 +57,18 @@ def _font(size=11, bold=False, name=FONT):
     return Font(name=name, size=size, bold=bold)
 
 
+def _lines(text, width):
+    """文字列を、幅 width(Excelの列幅)の列に折り返して書いたときの行数。全角は2文字分として数える。"""
+    import unicodedata
+    usable, lines, cur = max(width - 1.5, 4), 1, 0
+    for ch in text:
+        w = 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+        if cur + w > usable:
+            lines, cur = lines + 1, 0
+        cur += w
+    return lines
+
+
 def _qty(v):
     """数量の表示用。整数ならintに、それ以外は小数2桁に丸める。"""
     if v is None or v == "":
@@ -129,11 +141,23 @@ class Sheet:
     def blank(self, row):
         self.grid(row)
 
+    def fit_rows(self, row, keys):
+        """名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)。"""
+        lines = 1
+        for k in keys:
+            cell = self.ws.cell(row, self.lay.cols[k])
+            if isinstance(cell.value, str) and cell.value:
+                cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+                lines = max(lines, _lines(cell.value, self.lay.widths[self.lay.cols[k] - 1]))
+        if lines > 1:
+            self.ws.row_dimensions[row].height = 15 * lines + 6
+
     def item(self, row, it, money):
         """内訳の1行。見出し(【 】)は名称だけを太字で書く。"""
         self.grid(row)
         if it.get("group"):
             self.put(row, "name", it["name"], bold=True)
+            self.fit_rows(row, ("name",))
             return
         a, p, q = _col(self.lay.cols["amount"]), _col(self.lay.cols["price"]), _col(self.lay.cols["qty"])
         self.put(row, "name", it["name"])
@@ -143,6 +167,7 @@ class Sheet:
         self.put(row, "price", None, fmt=money, align="right")  # 単価: 業者が入力
         self.put(row, "amount", fmt=money, align="right", formula=f'=IF({p}{row}="","",ROUND({q}{row}*{p}{row},0))')
         self.put(row, "note", it.get("note") or None)
+        self.fit_rows(row, ("name", "spec", "note"))
 
     def head(self, row, title_text, company):
         ws, lay = self.ws, self.lay

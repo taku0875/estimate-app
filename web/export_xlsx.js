@@ -32,6 +32,18 @@ async function buildXlsx({ property: p, categories: cats }) {
   return wb.xlsx.writeBuffer();
 }
 
+// 文字列を、幅 width(Excelの列幅)の列に折り返して書いたときの行数。全角は2文字分として数える
+function textLines(text, width) {
+  const usable = Math.max(width - 1.5, 4);
+  let lines = 1, cur = 0;
+  for (const ch of text) {
+    const w = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1;
+    if (cur + w > usable) { lines++; cur = 0; }
+    cur += w;
+  }
+  return lines;
+}
+
 // 見積シートへ書き込む小さな道具
 function makeSheet(ws, lay) {
   lay.widths.forEach((w, i) => (ws.getColumn(i + 1).width = w));
@@ -55,9 +67,21 @@ function makeSheet(ws, lay) {
     ws.getRow(row).height = height;
   };
   const detailHeader = row => { grid(row); ws.mergeCells(row, 1, row, lay.last); put(row, "no", DETAIL, { bold: true, align: "left" }); };
+  // 名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)
+  const fitRows = (row, keys) => {
+    let lines = 1;
+    for (const k of keys) {
+      const cell = ws.getCell(row, lay.cols[k]);
+      if (typeof cell.value === "string" && cell.value) {
+        cell.alignment = { horizontal: "left", vertical: "middle", wrapText: true };
+        lines = Math.max(lines, textLines(cell.value, lay.widths[lay.cols[k] - 1]));
+      }
+    }
+    if (lines > 1) ws.getRow(row).height = 15 * lines + 6;
+  };
   const item = (row, it, money) => {
     grid(row);
-    if (it.group) { put(row, "name", it.name, { bold: true }); return; }
+    if (it.group) { put(row, "name", it.name, { bold: true }); fitRows(row, ["name"]); return; }
     const p = colL(lay.cols.price), q = colL(lay.cols.qty);
     put(row, "name", it.name);
     put(row, "spec", it.spec || null);
@@ -66,6 +90,7 @@ function makeSheet(ws, lay) {
     put(row, "price", null, { fmt: money, align: "right" }); // 単価: 業者が入力
     put(row, "amount", null, { fmt: money, align: "right", formula: `IF(${p}${row}="","",ROUND(${q}${row}*${p}${row},0))` });
     put(row, "note", it.note || null);
+    fitRows(row, ["name", "spec", "note"]);
   };
   const head = (row, titleText, company) => {
     ws.getRow(1).height = 30;
