@@ -14,6 +14,10 @@ const EMPTY: Prop = {
   work_period: "", due_date: "", remarks: "",
 };
 
+// 仕様・摘要の欄は、長い文字は折り返して、欄の高さを文字に合わせる(開いている表だけ。閉じていると高さが測れない)
+const fit = (el: HTMLTextAreaElement | null) => { if (el && el.scrollHeight) { el.style.height = "auto"; el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + "px"; } }; // 枠線の分も足す
+const noEnter = (e: React.KeyboardEvent) => { if (e.key === "Enter") e.preventDefault(); }; // 欄の中で改行しない
+
 export default function Estimator() {
   const [catalog, setCatalog] = useState<Category[]>([]);
   const [presets, setPresets] = useState<Preset[]>([]);
@@ -270,11 +274,11 @@ export default function Estimator() {
                       <tr key={i} className={[it.group ? "group" : "", needsQty(it) ? "todo" : ""].join(" ")}>
                         <td><input value={it.name} onChange={e => patchItem(c.id, i, { name: e.target.value })} /></td>
                         {it.group ? <td colSpan={4}></td> : <>
-                          <td><input placeholder="仕様を記入" value={it.spec ?? ""} onChange={e => patchItem(c.id, i, { spec: e.target.value })} /></td>
+                          <td className="n"><textarea className="fit" rows={1} ref={fit} placeholder="仕様を記入" value={it.spec ?? ""} onKeyDown={noEnter} onChange={e => patchItem(c.id, i, { spec: e.target.value })} /></td>
                           <td className="q"><input type="number" step="any" inputMode="decimal" placeholder="数量" value={it.qty ?? ""}
                             onChange={e => patchItem(c.id, i, { qty: e.target.value === "" ? null : +e.target.value })} /></td>
                           <td className="u"><input value={it.unit ?? ""} onChange={e => patchItem(c.id, i, { unit: e.target.value })} /></td>
-                          <td><input placeholder="摘要" value={it.note ?? ""} onChange={e => patchItem(c.id, i, { note: e.target.value })} /></td>
+                          <td className="n"><textarea className="fit" rows={1} ref={fit} placeholder="摘要" value={it.note ?? ""} onKeyDown={noEnter} onChange={e => patchItem(c.id, i, { note: e.target.value })} /></td>
                         </>}
                         <td className="ac">
                           <button className="mini" title="削除" onClick={() => patchCat(c.id, its => its.filter((_, k) => k !== i))}>✕</button>

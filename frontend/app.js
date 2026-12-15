@@ -183,16 +183,20 @@ function renderCats() {
 function itemRow(it, i) {
   const cls = [it.group ? "group" : "", needsQty(it) ? "todo" : ""].join(" ");
   const cells = it.group ? `<td colspan="4"></td>` : `
-    <td><input data-f="spec" value="${esc(it.spec)}" placeholder="仕様を記入"></td>
+    <td class="n"><textarea class="fit" rows="1" data-f="spec" placeholder="仕様を記入">${esc(it.spec)}</textarea></td>
     <td class="q"><input data-f="qty" type="number" step="any" inputmode="decimal" placeholder="数量" value="${esc(it.qty)}"></td>
     <td class="u"><input data-f="unit" value="${esc(it.unit)}"></td>
-    <td><input data-f="note" value="${esc(it.note)}" placeholder="摘要"></td>`;
+    <td class="n"><textarea class="fit" rows="1" data-f="note" placeholder="摘要">${esc(it.note)}</textarea></td>`;
   return `
     <tr class="${cls}" data-i="${i}">
       <td><input data-f="name" value="${esc(it.name)}"></td>${cells}
       <td class="ac"><button class="mini" data-act="del" title="削除">✕</button><button class="mini" data-act="up" title="上へ">↑</button><button class="mini" data-act="down" title="下へ">↓</button></td>
     </tr>`;
 }
+
+// 仕様・摘要の欄は、長い文字は折り返して、欄の高さを文字に合わせる(開いている表だけ。閉じていると高さが測れない)
+const fit = el => { if (el.scrollHeight) { el.style.height = "auto"; el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + "px"; } }; // 枠線の分も足す
+const fitAll = root => root.querySelectorAll("textarea.fit").forEach(fit);
 
 // 内訳(選択中の大項目ごとの表)
 function renderDetail() {
@@ -207,6 +211,7 @@ function renderDetail() {
       <div class="tools"><button class="mini" data-act="add">＋ 項目を追加</button><button class="mini" data-act="addg">＋ 見出し(【 】)を追加</button></div>
     </details>`).join("") : `<p class="empty">「工事の種類」を選ぶと、内訳がここに表示されます。</p>`;
   renderSummary(cats);
+  fitAll($("#detailBody"));
 }
 
 // 右側の「出力の内容」と左ナビの補足
@@ -268,8 +273,10 @@ $("#fixtures").addEventListener("change", e => {
 // ---- イベント: 内訳の編集 ----
 const catOf = el => catalog.find(c => c.id === +el.closest("details").dataset.cat);
 
+$("#detailBody").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("fit")) e.preventDefault(); }); // 欄の中で改行しない
 $("#detailBody").addEventListener("input", e => {
   const tr = e.target.closest("tr"); if (!tr) return;
+  if (e.target.classList.contains("fit")) fit(e.target);
   const it = catOf(e.target).items[+tr.dataset.i], f = e.target.dataset.f;
   if (f === "qty") {
     it.qty = e.target.value === "" ? null : +e.target.value;
@@ -281,6 +288,7 @@ $("#detailBody").addEventListener("input", e => {
 $("#detailBody").addEventListener("toggle", e => {
   const id = +e.target.dataset.cat;
   e.target.open ? openCats.add(id) : openCats.delete(id);
+  if (e.target.open) fitAll(e.target);
 }, true);
 
 $("#detailBody").addEventListener("click", e => {

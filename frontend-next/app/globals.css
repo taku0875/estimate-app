@@ -199,3 +199,8 @@ dl>div{flex-wrap:wrap}dd{margin-left:auto}
 @media (max-width:760px){#formats{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto}#formats button{flex:1 0 auto;width:auto;padding:6px 5px;font-size:11px;white-space:nowrap}#formats button::before{margin-right:2px}}
 #formats .short{display:none}
 @media (max-width:480px){#formats .full{display:none}#formats .short{display:inline}}
+
+/* 内訳の仕様・摘要: 長い文字は折り返して、欄の高さを文字に合わせる */
+td.n{min-width:240px}
+td textarea.fit{display:block;resize:none;overflow:hidden;min-height:32px;line-height:1.5;padding:5px 8px;border-color:var(--line2);background:var(--paper)}
+td textarea.fit::placeholder{color:#a3ab9a}
