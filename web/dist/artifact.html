@@ -413,6 +413,7 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "㎡",
+     "note": "養生材を含む場合、床養生ボード等と重ねて計上しない",
      "sets": [
       "mizumawari"
      ]
@@ -430,7 +431,8 @@ const CATALOG = {
      "name": "残材処分費",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "解体処分・産業廃棄物の処分に含む分は計上しない"
     },
     {
      "name": "床養生ボード（養生材）",
@@ -486,13 +488,15 @@ const CATALOG = {
      "name": "内部スケルトン解体処分",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "全面解体。部分解体・水まわり解体と重ねて計上しない"
     },
     {
      "name": "内部部分解体処分",
      "spec": "",
      "qty": null,
      "unit": "㎡",
+     "note": "範囲を仕様欄に記入。水まわり解体と範囲を分ける",
      "sets": [
       "mizumawari"
      ]
@@ -517,36 +521,28 @@ const CATALOG = {
      ]
     },
     {
-     "name": "出窓・外壁の解体処分",
-     "spec": "",
-     "qty": null,
-     "unit": "か所",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
-     "name": "デッキ解体処分",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
      "name": "外壁解体処分",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "面全体の解体。部分解体（一式）と重ねて計上しない"
     },
     {
      "name": "外壁・サッシ廻り部分解体処分（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "外壁解体処分と重ねて計上しない"
+    },
+    {
+     "name": "出窓・外壁の解体処分",
+     "spec": "",
+     "qty": null,
+     "unit": "か所",
+     "note": "出窓まわりに限る。外壁解体処分と範囲を分ける",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "手壊し解体（接続部）",
@@ -558,13 +554,24 @@ const CATALOG = {
      "name": "バルコニー・ベランダ撤去処分",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "小屋根解体処分（バルコニー共）と重ねて計上しない"
     },
     {
      "name": "小屋根解体処分（バルコニー共）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "バルコニーの撤去を含む"
+    },
+    {
+     "name": "デッキ解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【水まわり解体】",
@@ -578,6 +585,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "「浴室・洗面室解体処分」と重ねて計上しない",
      "sets": [
       "mizumawari"
      ]
@@ -596,20 +604,20 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "「浴室・洗面室解体処分」と重ねて計上しない",
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
+     ]
     },
     {
      "name": "浴室・洗面室解体処分",
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "浴室と洗面室の一括。個別の解体処分と重ねて計上しない",
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
+     ]
     },
     {
      "name": "【付属建物・塀の解体】",
@@ -631,7 +639,8 @@ const CATALOG = {
      "name": "ブロック塀解体処分",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "既存の塀の解体"
     },
     {
      "name": "【産業廃棄物の処分】",
@@ -641,7 +650,8 @@ const CATALOG = {
      "name": "産業廃棄物 運搬・処分",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "各解体処分の単価に処分費を含む場合は不要"
     },
     {
      "name": "マニフェスト発行費",
@@ -661,16 +671,6 @@ const CATALOG = {
      "sets": [
       "mizumawari"
      ]
-    },
-    {
-     "name": "コンクリートブロック積み",
-     "spec": "",
-     "qty": null,
-     "unit": "㎡",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
     },
     {
      "name": "べた基礎（総基礎）",
@@ -694,7 +694,18 @@ const CATALOG = {
      "name": "部分基礎（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "べた基礎・基礎立上り等の個別項目と重ねて計上しない"
+    },
+    {
+     "name": "コンクリートブロック積み",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "建物の基礎・立上り用。塀・土留めは外構「ブロック積み」",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【土間コンクリート】",
@@ -707,7 +718,8 @@ const CATALOG = {
      "name": "土間コンクリート打設",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "材工共。生コン・打設手間等の個別項目と重ねて計上しない"
     },
     {
      "name": "小規模コンクリート打設（浴室土間・機器置場）",
@@ -807,6 +819,24 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "屋根・外壁の下地は「屋根下地材」「外壁下地材」を使用",
+     "sets": [
+      "mizumawari"
+     ]
+    },
+    {
+     "name": "屋根下地材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "「下地材」に含める場合は不要"
+    },
+    {
+     "name": "外壁下地材",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "「下地材」に含める場合は不要",
      "sets": [
       "mizumawari"
      ]
@@ -815,7 +845,8 @@ const CATALOG = {
      "name": "木材費（一括）",
      "spec": "",
      "qty": null,
-     "unit": "坪"
+     "unit": "坪",
+     "note": "構造材・下地材・造作材の個別項目と重ねて計上しない"
     },
     {
      "name": "【造作材・造作部材】",
@@ -852,7 +883,8 @@ const CATALOG = {
      "name": "窓枠・巾木（一括）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "「窓枠」「巾木」の個別項目と重ねて計上しない"
     },
     {
      "name": "建具枠材",
@@ -909,7 +941,8 @@ const CATALOG = {
      "name": "手すり（廊下・玄関・浴室ほか）",
      "spec": "",
      "qty": null,
-     "unit": "か所"
+     "unit": "か所",
+     "note": "階段・トイレの手すりは各専用項目で計上"
     },
     {
      "name": "【大工手間】",
@@ -923,6 +956,17 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "坪",
+     "note": "外部を分ける場合は「外部大工手間」を使用",
+     "sets": [
+      "mizumawari"
+     ]
+    },
+    {
+     "name": "外部大工手間（外壁下地）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "「大工手間」に外部を含める場合は不要",
      "sets": [
       "mizumawari"
      ]
@@ -1018,7 +1062,8 @@ const CATALOG = {
      "name": "瓦葺き直し（部分）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "部分補修用。全面葺き替えは「瓦（材料）」「瓦葺き手間」"
     },
     {
      "name": "大棟積み直し",
@@ -1094,8 +1139,7 @@ const CATALOG = {
      "unit": "m",
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
+     ]
     },
     {
      "name": "【下葺き】",
@@ -1163,16 +1207,6 @@ const CATALOG = {
      ]
     },
     {
-     "name": "鼻隠し板金",
-     "spec": "",
-     "qty": null,
-     "unit": "m",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
      "name": "オーバーハング水切り",
      "spec": "",
      "qty": null,
@@ -1183,6 +1217,15 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "m"
+    },
+    {
+     "name": "鼻隠し板金",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【雨樋】",
@@ -1256,16 +1299,18 @@ const CATALOG = {
      "group": true
     },
     {
-     "name": "既存瓦撤去・処分",
+     "name": "既存屋根材撤去・処分",
      "spec": "",
      "qty": null,
-     "unit": "坪"
+     "unit": "坪",
+     "note": "屋根材の種類は仕様欄に記入"
     },
     {
      "name": "既存瓦取外し・移動（再利用）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "撤去・処分と重ねて計上しない"
     },
     {
      "name": "【運搬・消耗品】",
@@ -1295,6 +1340,7 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "㎡",
+     "note": "葺き替え・既存屋根材撤去と重ねて計上しない",
      "sets": [
       "mizumawari"
      ]
@@ -1359,7 +1405,8 @@ const CATALOG = {
      "name": "サイディング材料（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "本体・出隅・副資材と重ねて計上しない"
     },
     {
      "name": "サイディング張り手間",
@@ -1443,23 +1490,26 @@ const CATALOG = {
      "name": "外壁部分修繕 板張り・付け柱",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "部分修繕用。面全体は「外壁板張り」を使用"
     },
     {
      "name": "外壁部分修繕 漆喰塗り・塗装",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "塗装を含む。同じ面の塗装を別に計上しない"
     },
     {
      "name": "【外壁改修・その他の外壁】",
      "group": true
     },
     {
-     "name": "外壁カバー工法",
+     "name": "外壁カバー工法（金属系外壁材の重ね張り）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "張り替え・外壁解体と重ねて計上しない"
     },
     {
      "name": "モルタル外壁 下地・塗り",
@@ -1472,6 +1522,23 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "㎡"
+    },
+    {
+     "name": "外壁板張り（新設・張り替え）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "樹種・張り方・板厚は仕様欄に記入"
+    },
+    {
+     "name": "【軒天】",
+     "group": true
+    },
+    {
+     "name": "軒天ボード（けい酸カルシウム板）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
     }
    ]
   },
@@ -1675,16 +1742,25 @@ const CATALOG = {
      "name": "畳新調",
      "spec": "",
      "qty": null,
-     "unit": "帖"
+     "unit": "帖",
+     "note": "畳撤去処分は別に計上"
     },
     {
      "name": "フローリング重ね張り",
      "spec": "",
      "qty": null,
      "unit": "㎡",
+     "note": "既存床の上に張る場合。張り替えは各フローリングを使用",
      "sets": [
       "mizumawari"
      ]
+    },
+    {
+     "name": "上張り下地調整",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "追加候補（実績なし）。上張りの単価に含む場合は不要"
     },
     {
      "name": "【壁・天井仕上げ】",
@@ -1703,16 +1779,6 @@ const CATALOG = {
      ]
     },
     {
-     "name": "化粧パネル貼り",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
      "name": "和紙クロス貼り",
      "spec": "",
      "qty": null,
@@ -1728,7 +1794,8 @@ const CATALOG = {
      "name": "クロス貼替え（一式・巾木・床共）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "クロス貼り・巾木・床仕上げの個別項目と重ねて計上しない"
     },
     {
      "name": "羽目板（桧）",
@@ -1737,21 +1804,20 @@ const CATALOG = {
      "unit": "ケース"
     },
     {
-     "name": "【点検口・内装雑】",
-     "group": true,
-     "sets": [
-      "mizumawari"
-     ]
-    },
-    {
-     "name": "床見切り材",
+     "name": "化粧パネル貼り",
      "spec": "",
      "qty": 1,
      "unit": "式",
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
+     ]
+    },
+    {
+     "name": "【点検口・内装雑】",
+     "group": true,
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "床下点検口（気密・断熱型）",
@@ -1776,6 +1842,16 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "本"
+    },
+    {
+     "name": "床見切り材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "「樹脂見切り・廻り縁」との使い分けを確認",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "ジョイナー（ハット型）",
@@ -1828,7 +1904,8 @@ const CATALOG = {
      "name": "搬入配送費・養生・ボンド等（一括）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "搬入費・材料運賃・接着剤の個別項目と重ねて計上しない"
     },
     {
      "name": "材料運賃",
@@ -2028,7 +2105,10 @@ const CATALOG = {
    "items": [
     {
      "name": "【室内建具】",
-     "group": true
+     "group": true,
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "室内建具",
@@ -2043,13 +2123,15 @@ const CATALOG = {
      "name": "室内建具・収納（メーカー品一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "室内建具・収納内部材の個別項目と重ねて計上しない"
     },
     {
      "name": "記号F-1（内容未確認）",
      "spec": "",
      "qty": null,
-     "unit": "か所"
+     "unit": "か所",
+     "note": "元見積の建具記号。内容を確認できるまで使用しない"
     },
     {
      "name": "【和室建具】",
@@ -2071,13 +2153,13 @@ const CATALOG = {
      "name": "障子 貼替え",
      "spec": "",
      "qty": null,
-     "unit": "本"
+     "unit": "枚"
     },
     {
      "name": "襖 貼替え",
      "spec": "",
      "qty": null,
-     "unit": "本"
+     "unit": "枚"
     },
     {
      "name": "襖 新調",
@@ -2173,7 +2255,8 @@ const CATALOG = {
      "name": "集成材・積層材（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "集成材カウンターと重ねて計上しない"
     },
     {
      "name": "メラミンカウンター",
@@ -2237,7 +2320,8 @@ const CATALOG = {
      "name": "収納内部棚（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "可動棚・枕棚・中段等の個別項目と重ねて計上しない"
     },
     {
      "name": "【搬入・取付】",
@@ -2275,11 +2359,15 @@ const CATALOG = {
      "name": "玄関・ポーチ床仕上げ（タイルまたは洗出し・選択仕様）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "仕上げを仕様欄に記入。床タイル貼りと重ねて計上しない"
     },
     {
      "name": "【立上り・巾木】",
-     "group": true
+     "group": true,
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "立上りモルタル仕上げ",
@@ -2312,7 +2400,8 @@ const CATALOG = {
      "name": "立上り仕上げ（タイルまたは洗出し・選択仕様）",
      "spec": "",
      "qty": null,
-     "unit": "m"
+     "unit": "m",
+     "note": "仕上げを仕様欄に記入。立上りの個別項目と重ねて計上しない"
     },
     {
      "name": "【内部の壁】",
@@ -2322,13 +2411,15 @@ const CATALOG = {
      "name": "内部塗り壁（新規）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "既存壁を落として塗る場合。塗り重ねは「塗り壁 塗り替え」"
     },
     {
      "name": "塗り壁 塗り替え",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "既存の塗り壁に塗り重ねる場合"
     },
     {
      "name": "内部壁タイル貼り",
@@ -2340,7 +2431,8 @@ const CATALOG = {
      "name": "内部タイル貼り（部位未記載）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "施工部位を仕様欄に記入。壁タイル貼りと重ねて計上しない"
     },
     {
      "name": "【開口部の詰め】",
@@ -2380,7 +2472,10 @@ const CATALOG = {
    "items": [
     {
      "name": "【外部塗装】",
-     "group": true
+     "group": true,
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "外壁板張り塗装",
@@ -2414,20 +2509,10 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "個",
+     "note": "軒裏塗装と同じ面を重ねて計上しない",
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
-     "name": "外部木部塗装",
-     "spec": "",
-     "qty": null,
-     "unit": "m",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
+     ]
     },
     {
      "name": "面格子塗装",
@@ -2439,7 +2524,8 @@ const CATALOG = {
      "name": "外部ボード面塗装（けい酸カルシウム板）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "施工部位（外壁／軒天）を仕様欄に記入"
     },
     {
      "name": "屋根塗装",
@@ -2451,19 +2537,32 @@ const CATALOG = {
      "name": "外壁塗り替え（下塗り・中塗り・上塗り）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "同じ面の吹付け塗装と重ねて計上しない"
     },
     {
      "name": "高圧洗浄",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "施工部位を仕様欄に記入。塗装に含む場合は不要"
     },
     {
      "name": "鉄部塗装",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "施工部位を仕様欄に記入"
+    },
+    {
+     "name": "外部木部塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "施工部位を仕様欄に記入。他の外部塗装と重ねて計上しない",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【内部塗装】",
@@ -2509,7 +2608,15 @@ const CATALOG = {
      "name": "内部木部塗装（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "巾木・木枠・建具塗装の個別項目と重ねて計上しない"
+    },
+    {
+     "name": "塗装下地処理（清掃・ケレン・パテ）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "追加候補（実績なし）。塗装の単価に含む場合は不要"
     }
    ]
   },
@@ -2523,16 +2630,6 @@ const CATALOG = {
      "sets": [
       "mizumawari"
      ]
-    },
-    {
-     "name": "メーター・一次側 脱着工事",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
     },
     {
      "name": "分電盤",
@@ -2574,7 +2671,18 @@ const CATALOG = {
      "name": "引込幹線工事（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "引込・幹線・分電盤の個別項目と重ねて計上しない"
+    },
+    {
+     "name": "メーター・一次側 脱着工事",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "外壁の張り替えに伴う場合に使用",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【照明・スイッチ】",
@@ -2662,10 +2770,24 @@ const CATALOG = {
      ]
     },
     {
+     "name": "照明追加（一式）",
+     "spec": "",
+     "qty": null,
+     "unit": "か所",
+     "note": "照明の個別項目と重ねて計上しない"
+    },
+    {
+     "name": "ダウンライト交換",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
      "name": "外部 照明・コンセント工事（一式）",
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "外部に限る。個別項目と重ねて計上しない",
      "sets": [
       "mizumawari"
      ],
@@ -2676,22 +2798,17 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "照明配線・照明取付の個別項目と重ねて計上しない",
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
+     ]
     },
     {
-     "name": "照明追加（一式）",
-     "spec": "",
-     "qty": null,
-     "unit": "か所"
-    },
-    {
-     "name": "ダウンライト交換",
+     "name": "外部 照明・コンセント工事（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "外部に限る。個別項目と重ねて計上しない"
     },
     {
      "name": "【コンセント】",
@@ -2734,20 +2851,20 @@ const CATALOG = {
      ]
     },
     {
-     "name": "コンセント工事（一式）",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
      "name": "防水コンセント",
      "spec": "",
      "qty": null,
      "unit": "か所"
+    },
+    {
+     "name": "コンセント工事（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "コンセントの個別項目と重ねて計上しない",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【専用回路】",
@@ -2769,7 +2886,8 @@ const CATALOG = {
      "name": "給湯機 専用回路・リモコン工事",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "給排水の「給湯機リモコン工事」と重ねて計上しない"
     },
     {
      "name": "【弱電・通信】",
@@ -2786,16 +2904,6 @@ const CATALOG = {
      "sets": [
       "mizumawari"
      ]
-    },
-    {
-     "name": "弱電工事（一式）",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
     },
     {
      "name": "ドアホン（本体）",
@@ -2834,6 +2942,16 @@ const CATALOG = {
      "unit": "式"
     },
     {
+     "name": "弱電工事（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "【弱電・通信】の個別項目と重ねて計上しない",
+     "sets": [
+      "mizumawari"
+     ]
+    },
+    {
      "name": "【換気設備】",
      "group": true,
      "sets": [
@@ -2845,6 +2963,7 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "台",
+     "note": "レンジフード・浴室暖房乾燥機は住宅設備機器で計上",
      "sets": [
       "mizumawari"
      ]
@@ -2913,16 +3032,6 @@ const CATALOG = {
      ]
     },
     {
-     "name": "換気工事（一式）",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
      "name": "換気ダクト貫通部 防水気密処理",
      "spec": "",
      "qty": null,
@@ -2933,6 +3042,16 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式"
+    },
+    {
+     "name": "換気工事（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "【換気設備】の個別項目と重ねて計上しない",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【アース】",
@@ -2946,6 +3065,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "アース線・アース棒・電工費と重ねて計上しない",
      "sets": [
       "mizumawari"
      ]
@@ -3057,18 +3177,11 @@ const CATALOG = {
    "name": "空調・床暖房設備工事",
    "items": [
     {
-     "name": "エアコン脱着",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
+     "name": "【エアコン】",
+     "group": true,
      "sets": [
       "mizumawari"
-     ],
-     "only": "mizumawari"
-    },
-    {
-     "name": "【エアコン】",
-     "group": true
+     ]
     },
     {
      "name": "エアコン（本体）",
@@ -3110,7 +3223,18 @@ const CATALOG = {
      "name": "既設エアコン取外し",
      "spec": "",
      "qty": null,
-     "unit": "か所"
+     "unit": "か所",
+     "note": "再取付けする場合は「エアコン脱着」を使用"
+    },
+    {
+     "name": "エアコン脱着",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "既存機の取外しと再取付け。改修に伴う場合に使用",
+     "sets": [
+      "mizumawari"
+     ]
     },
     {
      "name": "【床暖房】",
@@ -3267,7 +3391,8 @@ const CATALOG = {
      "name": "屋外配管",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "雨水配管・雨水埋設配管と範囲を分ける"
     },
     {
      "name": "雨水配管",
@@ -3279,13 +3404,15 @@ const CATALOG = {
      "name": "雨水埋設配管（給水配管共）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "給水配管を含む。雨水配管・屋外配管と重ねて計上しない"
     },
     {
      "name": "水栓柱",
      "spec": "",
      "qty": null,
-     "unit": "組"
+     "unit": "組",
+     "note": "屋外の立水栓。外構工事で計上する場合は不要"
     },
     {
      "name": "【器具取付】",
@@ -3304,6 +3431,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "設備機器の組立施工費に含む場合は不要",
      "fixtures": [
       "kitchen",
       "bathwash",
@@ -3325,24 +3453,11 @@ const CATALOG = {
      ]
     },
     {
-     "name": "エコキュート（材工共）",
-     "spec": "",
-     "qty": 1,
-     "unit": "式",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari",
-     "fixtures": [
-      "kitchen",
-      "bathwash"
-     ]
-    },
-    {
      "name": "給湯機リモコン工事",
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "電気設備の給湯機リモコン工事と重ねて計上しない",
      "fixtures": [
       "kitchen",
       "bathwash"
@@ -3356,6 +3471,20 @@ const CATALOG = {
      "fixtures": [
       "kitchen",
       "bathwash"
+     ]
+    },
+    {
+     "name": "エコキュート（材工共）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "本体・設置・配管接続を含む。個別項目と重ねて計上しない",
+     "fixtures": [
+      "kitchen",
+      "bathwash"
+     ],
+     "sets": [
+      "mizumawari"
      ]
     },
     {
@@ -3396,7 +3525,8 @@ const CATALOG = {
      "name": "ガス工事",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "一式で計上する場合。ガス配管工事と重ねて計上しない"
     },
     {
      "name": "ガス配管工事（引込・屋内）",
@@ -3416,6 +3546,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "水まわり解体処分に含む場合は不要",
      "sets": [
       "mizumawari"
      ]
@@ -3432,6 +3563,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "配管の単価に手間を含む場合は不要",
      "sets": [
       "mizumawari"
      ]
@@ -3440,7 +3572,8 @@ const CATALOG = {
      "name": "斫り・掘削工",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "配管に伴う斫り・掘削。外構の【土工】と重ねて計上しない"
     },
     {
      "name": "上下水道申請費",
@@ -3501,6 +3634,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "水栓・コンロ・レンジフード等を含む場合、個別項目は不要",
      "fixtures": [
       "kitchen"
      ],
@@ -3634,6 +3768,7 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "台",
+     "note": "システムバス本体に含む場合は不要",
      "fixtures": [
       "bathwash"
      ]
@@ -3653,6 +3788,7 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
+     "note": "洗面カウンター・洗面器等の個別項目と重ねて計上しない",
      "fixtures": [
       "bathwash"
      ],
@@ -3731,6 +3867,29 @@ const CATALOG = {
      ]
     },
     {
+     "name": "紙巻器・タオル掛け",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "sets": [
+      "mizumawari"
+     ],
+     "only": "mizumawari"
+    },
+    {
+     "name": "温水洗浄便座",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "note": "洋式便器のセットに含む場合は不要",
+     "fixtures": [
+      "toilet"
+     ],
+     "sets": [
+      "mizumawari"
+     ]
+    },
+    {
      "name": "手洗い器",
      "spec": "",
      "qty": 1,
@@ -3753,22 +3912,6 @@ const CATALOG = {
      "spec": "",
      "qty": null,
      "unit": "個",
-     "fixtures": [
-      "toilet"
-     ],
-     "sets": [
-      "mizumawari"
-     ]
-    },
-    {
-     "name": "温水洗浄便座",
-     "spec": "",
-     "qty": null,
-     "unit": "個",
-     "sets": [
-      "mizumawari"
-     ],
-     "only": "mizumawari",
      "fixtures": [
       "toilet"
      ]
@@ -3821,7 +3964,8 @@ const CATALOG = {
      "name": "基礎ブロック設置",
      "spec": "",
      "qty": null,
-     "unit": "個"
+     "unit": "個",
+     "note": "フェンスの柱を立てる独立基礎"
     },
     {
      "name": "フェンス用柱",
@@ -3830,14 +3974,48 @@ const CATALOG = {
      "unit": "本"
     },
     {
+     "name": "フェンス本体",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "パネル・板材等。種類・高さは仕様欄に記入"
+    },
+    {
      "name": "フェンス組立工事費",
      "spec": "",
      "qty": 1,
      "unit": "式"
     },
     {
+     "name": "ブロック積み",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "塀・土留め用。普通・化粧の別、段数は仕様欄に記入"
+    },
+    {
+     "name": "ブロック塀 基礎ベース",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
      "name": "【庭・整地】",
      "group": true
+    },
+    {
+     "name": "整地",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "地表をならす工事。掘削・残土は【土工】で計上"
+    },
+    {
+     "name": "砂利敷き・砕石敷き",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "整地込みの場合、「整地」と重ねて計上しない。材料は仕様欄"
     },
     {
      "name": "飛び石移設",
@@ -3849,19 +4027,20 @@ const CATALOG = {
      "name": "庭改修工事（一式）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
-    },
-    {
-     "name": "整地・砂利敷き",
-     "spec": "",
-     "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "整地・砂利敷き・植栽等の内訳と重ねて計上しない"
     },
     {
      "name": "植栽",
      "spec": "",
      "qty": 1,
      "unit": "式"
+    },
+    {
+     "name": "レンガ縁石",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
     },
     {
      "name": "【駐車場・門まわり】",
@@ -3871,7 +4050,15 @@ const CATALOG = {
      "name": "駐車場土間コンクリート",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "掘削・砕石込みの場合、【土工】と重ねて計上しない"
+    },
+    {
+     "name": "土間コンクリート 目地型枠",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "土間コンクリートの単価に含める場合は不要"
     },
     {
      "name": "カーポート",
@@ -3880,16 +4067,56 @@ const CATALOG = {
      "unit": "式"
     },
     {
-     "name": "門扉・門柱",
+     "name": "門扉",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "門柱と一体の製品は「門柱・機能門柱」で計上"
+    },
+    {
+     "name": "門柱・機能門柱",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "製品により表札・ポスト等を含む"
+    },
+    {
+     "name": "表札",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "note": "機能門柱に含む場合は不要"
     },
     {
      "name": "アプローチ舗装",
      "spec": "",
      "qty": null,
      "unit": "㎡"
+    },
+    {
+     "name": "階段 平板敷き",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "アプローチ舗装の面積に含める場合は不要"
+    },
+    {
+     "name": "【土工】",
+     "group": true
+    },
+    {
+     "name": "掘削・埋め戻し",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "掘る・埋め戻す工事。ならすだけの場合は「整地」"
+    },
+    {
+     "name": "残土処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "掘削で出た土の搬出・処分"
     }
    ]
   },
@@ -4024,113 +4251,56 @@ const CATALOG = {
    ]
   },
   {
-   "id": 24,
-   "name": "土木",
+   "id": 22,
+   "name": "諸経費（工事分類外）",
    "items": [
     {
-     "name": "掘削・埋め戻し",
+     "name": "現場管理費",
      "spec": "",
-     "qty": null,
-     "unit": "㎥"
-    },
-    {
-     "name": "残土処分",
-     "spec": "",
-     "qty": null,
-     "unit": "㎥"
-    },
-    {
-     "name": "【植栽】",
-     "group": true
-    },
-    {
-     "name": "植栽工事",
-     "spec": "",
-     "qty": null,
-     "unit": "式"
-    }
-   ]
-  },
-  {
-   "id": 25,
-   "name": "ブロック積＋フェンス",
-   "items": [
-    {
-     "name": "化粧ブロック積工",
-     "spec": "",
-     "qty": null,
-     "unit": "ⅿ"
-    },
-    {
-     "name": "基礎ベース",
-     "spec": "",
-     "qty": null,
-     "unit": "ⅿ"
-    },
-    {
-     "name": "レンガ縁石",
-     "spec": "",
-     "qty": null,
-     "unit": "ⅿ"
-    },
-    {
-     "name": "フェンス",
-     "spec": "",
-     "qty": null,
-     "unit": "ⅿ"
-    }
-   ]
-  },
-  {
-   "id": 26,
-   "name": "駐車場・アプローチ",
-   "items": [
-    {
-     "name": "土間コンクリート",
-     "spec": "",
-     "qty": null,
-     "unit": "㎡"
-    },
-    {
-     "name": "目地型枠",
-     "spec": "",
-     "qty": null,
-     "unit": "ⅿ"
-    },
-    {
-     "name": "階段平板敷",
-     "spec": "",
-     "qty": null,
+     "qty": 1,
      "unit": "式"
     },
     {
-     "name": "アプローチ平板敷",
+     "name": "一般管理費",
      "spec": "",
-     "qty": null,
-     "unit": "㎡"
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "諸経費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "現場管理費・一般管理費を分ける場合は重ねて計上しない"
     }
    ]
   },
   {
-   "id": 27,
-   "name": "門塀",
+   "id": 23,
+   "name": "設計・申請・諸費用（工事分類外）",
    "items": [
     {
-     "name": "機能門柱",
+     "name": "設計料",
      "spec": "",
-     "qty": null,
-     "unit": "基"
-    }
-   ]
-  },
-  {
-   "id": 28,
-   "name": "カーポート",
-   "items": [
+     "qty": 1,
+     "unit": "式"
+    },
     {
-     "name": "カーポート本体",
-     "spec": "寸法は参考見積もりのとおり",
-     "qty": null,
+     "name": "建築確認申請費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "補助金申請手数料",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "仮住まい・引越し費用",
+     "spec": "",
+     "qty": 1,
      "unit": "式"
     }
    ]
@@ -4184,7 +4354,8 @@ const CATALOG = {
      "name": "瓦葺き直し（部分）",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "部分補修用。全面葺き替えは「瓦（材料）」「瓦葺き手間」"
     },
     {
      "name": "大棟積み直し",
@@ -4407,7 +4578,8 @@ const CATALOG = {
      "name": "屋根下地材",
      "spec": "",
      "qty": 1,
-     "unit": "式"
+     "unit": "式",
+     "note": "「下地材」に含める場合は不要"
     },
     {
      "name": "雨漏り補修",
@@ -4442,7 +4614,8 @@ const CATALOG = {
      "name": "既存屋根材撤去・処分",
      "spec": "",
      "qty": null,
-     "unit": "坪"
+     "unit": "坪",
+     "note": "屋根材の種類は仕様欄に記入"
     },
     {
      "name": "既存瓦取外し・移動（再利用）",
@@ -4490,7 +4663,8 @@ const CATALOG = {
      "name": "外壁塗り替え（下塗り・中塗り・上塗り）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "同じ面の吹付け塗装と重ねて計上しない"
     },
     {
      "name": "【左官工事】",
@@ -4530,7 +4704,8 @@ const CATALOG = {
      "name": "外壁板張り（新設・張り替え）",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "樹種・張り方・板厚は仕様欄に記入"
     },
     {
      "name": "【板金工事】",
@@ -4638,7 +4813,8 @@ const CATALOG = {
      "name": "外壁下地材",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "「下地材」に含める場合は不要"
     },
     {
      "name": "外部大工手間（外壁下地）",
@@ -4707,7 +4883,8 @@ const CATALOG = {
      "name": "外壁解体処分",
      "spec": "",
      "qty": null,
-     "unit": "㎡"
+     "unit": "㎡",
+     "note": "面全体の解体。部分解体（一式）と重ねて計上しない"
     },
     {
      "name": "外壁・サッシ廻り部分解体処分（一式）",
@@ -4720,7 +4897,8 @@ const CATALOG = {
      "name": "出窓・外壁の解体処分",
      "spec": "",
      "qty": null,
-     "unit": "か所"
+     "unit": "か所",
+     "note": "出窓まわりに限る。外壁解体処分と範囲を分ける"
     },
     {
      "name": "【付帯設備の脱着工事】",
@@ -4738,10 +4916,9 @@ const CATALOG = {
      "spec": "",
      "qty": 1,
      "unit": "式",
-     "note": "外壁の張り替えに伴う場合に使用"
+     "note": "既存機の取外しと再取付け。改修に伴う場合に使用"
     }
-   ],
-   "header": false
+   ]
   },
   {
    "id": 33,
@@ -4862,63 +5039,837 @@ const CATALOG = {
      "unit": "式",
      "note": "外壁の張り替えに伴う再取付けの場合のみ"
     }
-   ],
-   "header": false
+   ]
   },
   {
-   "id": 22,
+   "id": 34,
    "name": "諸経費（工事分類外）",
+   "no": "D",
    "items": [
-    {
-     "name": "現場管理費",
-     "spec": "",
-     "qty": 1,
-     "unit": "式"
-    },
-    {
-     "name": "一般管理費",
-     "spec": "",
-     "qty": 1,
-     "unit": "式"
-    },
     {
      "name": "諸経費",
      "spec": "",
      "qty": 1,
      "unit": "式",
-     "sets": [
-      "mizumawari"
-     ]
+     "note": "複数の見積書を組み合わせる場合は1つの見積書に計上"
     }
    ]
   },
   {
-   "id": 23,
-   "name": "設計・申請・諸費用（工事分類外）",
+   "id": 35,
+   "name": "内装工事",
    "items": [
     {
-     "name": "設計料",
+     "name": "【張り替え（解体が伴う）】",
+     "group": true,
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "内部部分解体処分",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "床・壁・天井の既存仕上げの撤去・処分。部位は仕様欄",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "畳撤去処分",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "既存塗り壁 落とし",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "複合フローリング",
+     "spec": "",
+     "qty": null,
+     "unit": "坪",
+     "note": "張り替え用。既存床に重ねる場合は「フローリング重ね張り」",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "無垢フローリング（杉）",
+     "spec": "",
+     "qty": null,
+     "unit": "束",
+     "note": "張り替え用。既存床に重ねる場合は「フローリング重ね張り」",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "クッションフロア貼り",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "上張りにも使用。その場合は仕様欄に記入し撤去は計上しない",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "フロアタイル貼り",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "上張りにも使用。その場合は仕様欄に記入し撤去は計上しない",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "畳新調",
+     "spec": "",
+     "qty": null,
+     "unit": "帖",
+     "note": "畳撤去処分は別に計上",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "クロス貼り（壁・天井）",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "貼替えは既存クロスのはがしを単価に含めて計上",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "和紙クロス貼り",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "貼替えは既存クロスのはがしを単価に含めて計上",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "クロス貼替え（一式・巾木・床共）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "クロス貼り・巾木・床仕上げの個別項目と重ねて計上しない",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "羽目板（桧）",
+     "spec": "",
+     "qty": null,
+     "unit": "ケース",
+     "note": "上張りにも使用。その場合は仕様欄に記入し撤去は計上しない",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "内部塗り壁（新規）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "既存壁を落として塗る場合。塗り重ねは「塗り壁 塗り替え」",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "巾木",
+     "spec": "",
+     "qty": null,
+     "unit": "本",
+     "note": "張り替え・上張りの両方に使用",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "樹脂見切り・廻り縁",
+     "spec": "",
+     "qty": null,
+     "unit": "本",
+     "note": "張り替え・上張りの両方に使用",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "床見切り材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "「樹脂見切り・廻り縁」との使い分けを確認",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "ジョイナー（ハット型）",
+     "spec": "",
+     "qty": null,
+     "unit": "本",
+     "note": "張り替え・上張りの両方に使用",
+     "scopes": [
+      "interior:replace",
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "襖 貼替え",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "障子 貼替え",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "scopes": [
+      "interior:replace"
+     ]
+    },
+    {
+     "name": "【塗り替え】",
+     "group": true,
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "塗装下地処理（清掃・ケレン・パテ）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "追加候補（実績なし）。塗装の単価に含む場合は不要",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "内部壁塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "新規塗装にも使用。その場合は仕様欄に「新規」と記入",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "既存木板天井塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "既存面の塗り替え",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "巾木・廻り縁塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "新規塗装にも使用。その場合は仕様欄に「新規」と記入",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "木枠塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "新規塗装にも使用。その場合は仕様欄に「新規」と記入",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "建具塗装",
+     "spec": "",
+     "qty": null,
+     "unit": "本",
+     "note": "新規塗装にも使用。その場合は仕様欄に「新規」と記入",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "内部木部塗装（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "個別の塗装項目と重ねて計上しない。新規塗装にも使用",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "塗り壁 塗り替え",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "既存の塗り壁に塗り重ねる場合",
+     "scopes": [
+      "interior:repaint"
+     ]
+    },
+    {
+     "name": "【上張り】",
+     "group": true,
+     "scopes": [
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "上張り下地調整",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "追加候補（実績なし）。上張りの単価に含む場合は不要",
+     "scopes": [
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "フローリング重ね張り",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "既存床の上に張る場合。張り替えは各フローリングを使用",
+     "scopes": [
+      "interior:overlay"
+     ]
+    },
+    {
+     "name": "【その他（3分類に該当しない内装工事）】",
+     "group": true
+    },
+    {
+     "name": "床下点検口（気密・断熱型）",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "床下点検口 出荷費用",
      "spec": "",
      "qty": 1,
      "unit": "式"
     },
     {
-     "name": "建築確認申請費",
+     "name": "天井点検口",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "物干金物",
+     "spec": "",
+     "qty": null,
+     "unit": "組"
+    },
+    {
+     "name": "ロールスクリーン",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "カーテン・カーテンレール",
+     "spec": "",
+     "qty": null,
+     "unit": "か所"
+    },
+    {
+     "name": "ブラインド",
+     "spec": "",
+     "qty": null,
+     "unit": "台"
+    },
+    {
+     "name": "造作家具塗装",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "新規塗装か塗り替えかを仕様欄に記入"
+    },
+    {
+     "name": "【その他（共通付帯工事）】",
+     "group": true
+    },
+    {
+     "name": "下地材",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "内部の下地用。張り替え・上張りに共通"
+    },
+    {
+     "name": "石膏ボード",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "耐水石膏ボード",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "Mクロス",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "硬質石膏ボード（ハイパーハード）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "硬質石膏ボード用 専用釘",
+     "spec": "",
+     "qty": null,
+     "unit": "巻"
+    },
+    {
+     "name": "Feボード",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "不燃化粧板（ハイラックフネン）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "構造用合板",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "ラワンベニヤ",
+     "spec": "",
+     "qty": null,
+     "unit": "枚",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "下地クロス",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "張り替えの下地補修・上張りの下地に共通"
+    },
+    {
+     "name": "大工手間",
+     "spec": "",
+     "qty": null,
+     "unit": "坪",
+     "note": "内装の張り替え・上張りに伴う大工手間"
+    },
+    {
+     "name": "搬入・荷揚げ費",
+     "spec": "",
+     "qty": null,
+     "unit": "回"
+    },
+    {
+     "name": "搬入配送費・養生・ボンド等（一括）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "搬入費・材料運賃・接着剤の個別項目と重ねて計上しない"
+    },
+    {
+     "name": "材料運賃",
+     "spec": "",
+     "qty": null,
+     "unit": "束"
+    },
+    {
+     "name": "床用接着剤",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "接着剤用ノズル",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "コーナーテープ等 クロス下地副資材",
      "spec": "",
      "qty": 1,
      "unit": "式"
     },
     {
-     "name": "補助金申請手数料",
+     "name": "養生・片付け清掃費",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "養生材を含む場合、床養生ボード等と重ねて計上しない"
+    },
+    {
+     "name": "床養生ボード（養生材）",
+     "spec": "",
+     "qty": null,
+     "unit": "枚"
+    },
+    {
+     "name": "養生テープ・ガムテープ",
+     "spec": "",
+     "qty": null,
+     "unit": "巻"
+    },
+    {
+     "name": "完了クリーニング",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "残材処分費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "解体処分・産業廃棄物の処分に含む分は計上しない"
+    },
+    {
+     "name": "【その他（判断保留項目）】",
+     "group": true
+    },
+    {
+     "name": "化粧パネル貼り",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "施工方法（張り替え／上張り）を確認し、仕様欄に記入"
+    },
+    {
+     "name": "内部壁タイル貼り",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "施工方法（張り替え／上張り）を確認し、仕様欄に記入"
+    },
+    {
+     "name": "内部タイル貼り（部位未記載）",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "施工部位・施工方法を確認し、仕様欄に記入"
+    },
+    {
+     "name": "造作材",
+     "spec": "",
+     "qty": null,
+     "unit": "坪",
+     "note": "使用部位を確認。内装の仕上げに使う場合のみ"
+    },
+    {
+     "name": "窓枠・巾木（一括）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "窓枠を含む。「巾木」と重ねて計上しない"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "name": "外構工事",
+   "items": [
+    {
+     "name": "【フェンス・塀】",
+     "group": true
+    },
+    {
+     "name": "基礎ブロック設置",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "note": "フェンスの柱を立てる独立基礎"
+    },
+    {
+     "name": "フェンス用柱",
+     "spec": "",
+     "qty": null,
+     "unit": "本"
+    },
+    {
+     "name": "フェンス本体",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "パネル・板材等。種類・高さは仕様欄に記入"
+    },
+    {
+     "name": "フェンス組立工事費",
      "spec": "",
      "qty": 1,
      "unit": "式"
     },
     {
-     "name": "仮住まい・引越し費用",
+     "name": "ブロック積み",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "塀・土留め用。普通・化粧の別、段数は仕様欄に記入"
+    },
+    {
+     "name": "ブロック塀 基礎ベース",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "ブロック塀解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "既存の塀の解体"
+    },
+    {
+     "name": "【庭・整地】",
+     "group": true
+    },
+    {
+     "name": "整地",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "地表をならす工事。掘削・残土は【土工】で計上"
+    },
+    {
+     "name": "砂利敷き・砕石敷き",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "整地込みの場合、「整地」と重ねて計上しない。材料は仕様欄"
+    },
+    {
+     "name": "飛び石移設",
      "spec": "",
      "qty": 1,
      "unit": "式"
+    },
+    {
+     "name": "庭改修工事（一式）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "整地・砂利敷き・植栽等の内訳と重ねて計上しない"
+    },
+    {
+     "name": "植栽",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "レンガ縁石",
+     "spec": "",
+     "qty": null,
+     "unit": "m"
+    },
+    {
+     "name": "水栓柱",
+     "spec": "",
+     "qty": null,
+     "unit": "組",
+     "note": "屋外の立水栓。給排水設備工事と重ねて計上しない"
+    },
+    {
+     "name": "【駐車場・門まわり】",
+     "group": true
+    },
+    {
+     "name": "駐車場土間コンクリート",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "掘削・砕石込みの場合、【土工】と重ねて計上しない"
+    },
+    {
+     "name": "土間コンクリート 目地型枠",
+     "spec": "",
+     "qty": null,
+     "unit": "m",
+     "note": "土間コンクリートの単価に含める場合は不要"
+    },
+    {
+     "name": "カーポート",
+     "spec": "",
+     "qty": 1,
+     "unit": "式"
+    },
+    {
+     "name": "門扉",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "門柱と一体の製品は「門柱・機能門柱」で計上"
+    },
+    {
+     "name": "門柱・機能門柱",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "製品により表札・ポスト等を含む"
+    },
+    {
+     "name": "表札",
+     "spec": "",
+     "qty": null,
+     "unit": "個",
+     "note": "機能門柱に含む場合は不要"
+    },
+    {
+     "name": "アプローチ舗装",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡"
+    },
+    {
+     "name": "階段 平板敷き",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "アプローチ舗装の面積に含める場合は不要"
+    },
+    {
+     "name": "【土工】",
+     "group": true
+    },
+    {
+     "name": "掘削・埋め戻し",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "掘る・埋め戻す工事。ならすだけの場合は「整地」"
+    },
+    {
+     "name": "残土処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "掘削で出た土の搬出・処分"
+    },
+    {
+     "name": "【その他（判断保留項目）】",
+     "group": true
+    },
+    {
+     "name": "サンルーム",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "4分類に当たらない製品。別バージョンの見積のみ"
+    },
+    {
+     "name": "勝手口階段",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "建物の基礎工事か外構かを確認のうえ使用"
+    },
+    {
+     "name": "土間モルタル仕上げ",
+     "spec": "",
+     "qty": null,
+     "unit": "㎡",
+     "note": "屋外の土間（テラス等）に限る。玄関・ポーチは対象外"
+    },
+    {
+     "name": "デッキ解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "建物と一体のデッキか、庭のデッキかを確認"
+    },
+    {
+     "name": "小屋解体処分",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "別棟の小屋。外構に含めるか解体工事かを確認"
+    },
+    {
+     "name": "雨水配管",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "敷地内の雨水排水。給排水設備工事と重ねて計上しない"
+    },
+    {
+     "name": "雨水埋設配管（給水配管共）",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "給水配管を含む。給排水設備工事と重ねて計上しない"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "name": "諸経費（工事分類外）",
+   "items": [
+    {
+     "name": "諸経費",
+     "spec": "",
+     "qty": 1,
+     "unit": "式",
+     "note": "複数の見積書を組み合わせる場合は1つの見積書に計上",
+     "sets": [
+      "mizumawari"
+     ]
     }
    ]
   }
@@ -4982,7 +5933,7 @@ const CATALOG = {
     15,
     16,
     17,
-    22
+    37
    ]
   },
   {
@@ -5034,7 +5985,8 @@ const CATALOG = {
      "name": "屋根",
      "ids": [
       31,
-      33
+      33,
+      34
      ]
     },
     {
@@ -5042,7 +5994,8 @@ const CATALOG = {
      "name": "外壁",
      "ids": [
       32,
-      33
+      33,
+      34
      ]
     }
    ]
@@ -5089,21 +6042,45 @@ const CATALOG = {
      ]
     }
    ],
-   "format": "interior"
+   "format": "interior",
+   "solo_variants": [
+    {
+     "key": "replace",
+     "name": "張り替え",
+     "ids": [
+      35,
+      37
+     ]
+    },
+    {
+     "key": "repaint",
+     "name": "塗り替え",
+     "ids": [
+      35,
+      37
+     ]
+    },
+    {
+     "key": "overlay",
+     "name": "上張り",
+     "ids": [
+      35,
+      37
+     ]
+    }
+   ]
   },
   {
    "name": "外構工事",
    "ids": [
-    1,
-    4,
-    22,
-    24,
-    25,
-    26,
-    27,
-    28
+    18,
+    22
    ],
-   "format": "landscape"
+   "format": "landscape",
+   "solo_ids": [
+    36,
+    37
+   ]
   }
  ],
  "plumbing": {
@@ -5123,7 +6100,8 @@ const CATALOG = {
   ],
   "patterns": []
  }
-};
+}
+;
 // せしゅらくの画面。
 // 流れ: 物件情報を入力 → 工事(大項目)と水回りの範囲を選ぶ → 内訳に数量を入力 → Excel を出力
 // web/build.py がこのファイルを単体HTML版に組み込む。そのとき「Excelを出力」から「起動」の手前までは
@@ -5218,7 +6196,7 @@ const ICONS = {
   17: '<path d="M3 8h18M5 8v12M19 8v12M3 8l3-4h12l3 4"/>',
 };
 // 大項目のアイコン(ICONS の番号)。画面の表示名は、末尾の「工事」と「（工事分類外）」を省く。Excelには正式名で出す
-const ICON_OF = { 31: 4, 32: 5, 33: 11, 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
+const ICON_OF = { 31: 4, 32: 5, 33: 11, 34: 12, 35: 3, 36: 14, 37: 12, 1: 11, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 2, 8: 3, 9: 6, 10: 6, 11: 7, 12: 5, 13: 7, 14: 8, 15: 8, 16: 9, 17: 10, 18: 14, 19: 9, 20: 12, 21: 3, 22: 12, 23: 12, 24: 13, 25: 14, 26: 15, 27: 16, 28: 17 };
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ICON_OF[id]] || ICONS[12]}</svg>`;
 const disp = name => name.replace(/（工事分類外）$/, "").replace(/木工事$/, "木工").replace(/工事$/, "");
 
@@ -5232,7 +6210,7 @@ function recompute() {
     if (vs.length) vs.forEach((v, i) => variantSel[t].has(i) && v.ids.forEach(id => selected.add(id)));
     else {
       const p = preset(t) || { ids: [] };
-      (mizuOnly() && p.solo_ids ? p.solo_ids : p.ids).forEach(id => selected.add(id)); // 水回りだけのときは、標準見積書の大項目
+      (types.size === 1 && p.solo_ids ? p.solo_ids : p.ids).forEach(id => selected.add(id)); // その種類だけのときは、標準見積書の大項目
     }
   }
   if (isTrio() && preset("renovation")) { // 3つの種類に入らない大項目(基礎・鋼製建具など)は、リノベーション工事のときに足す
@@ -5482,6 +6460,13 @@ const THIN = { style: "thin" };
 const SEP = "　";
 const HEAD = { no: "No.", name: `名${SEP}${SEP}${SEP}称`, spec: `仕${SEP}${SEP}${SEP}様`, qty: "数量", unit: "単位", price: `単${SEP}価`, amount: `金${SEP}額`, note: `摘${SEP}要` };
 const DETAIL = `（内${SEP}訳${SEP}明${SEP}細）`;
+const NOTES = [
+  "※ 単価・摘要をご記入ください。金額・小計・合計は自動計算されます。",
+  "※ 材質・メーカー・品番・寸法などの違いは、仕様欄にご記入ください。",
+  "※ 摘要欄に注意書きのある項目は、同じ工事を重ねて計上しないようご確認ください。",
+  "※ ほかの標準見積書と組み合わせる場合、同じ工事はいずれか1つの見積書に計上してください。",
+  "※ 諸経費を各工事の単価に含めて計上する場合は、諸経費の単価は空欄のままとしてください。",
+];
 const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回り工事", exterior: "外装工事", interior: "内装工事", landscape: "外構工事" };
 const ALIGN = { no: "center", name: "left", spec: "left", qty: "right", unit: "center", price: "right", amount: "right", note: "left" };
 
@@ -5507,9 +6492,11 @@ async function buildXlsx({ property: p, categories: cats }) {
   return wb.xlsx.writeBuffer();
 }
 
-// 文字列を、幅 width(Excelの列幅)の列に折り返して書いたときの行数。全角は2文字分として数える
+// 摘要の文字の大きさと、1行に入る文字数(半角換算。列の幅26に9ptで入る分)
+const NOTE_SIZE = 9, NOTE_CAP = 28;
+// 文字列を、幅 width(半角の文字数)の列に折り返して書いたときの行数。全角は2文字分として数える
 function textLines(text, width) {
-  const usable = Math.max(width - 1.5, 4);
+  const usable = Math.max(width, 4);
   let lines = 1, cur = 0;
   for (const ch of text) {
     const w = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1;
@@ -5522,11 +6509,11 @@ function textLines(text, width) {
 // 見積シートへ書き込む小さな道具
 function makeSheet(ws, lay) {
   lay.widths.forEach((w, i) => (ws.getColumn(i + 1).width = w));
-  const put = (row, key, value = null, { bold = false, fmt, align, formula } = {}) => {
+  const put = (row, key, value = null, { bold = false, fmt, align, formula, size = 11 } = {}) => {
     const c = typeof key === "string" ? lay.cols[key] : key;
     const cell = ws.getCell(row, c);
     cell.value = formula != null ? { formula } : value;
-    cell.font = xfont(11, bold);
+    cell.font = xfont(size, bold);
     if (fmt) cell.numFmt = fmt;
     cell.alignment = { horizontal: align || ALIGN[key] || "left", vertical: "middle" };
     return cell;
@@ -5542,17 +6529,24 @@ function makeSheet(ws, lay) {
     ws.getRow(row).height = height;
   };
   const detailHeader = row => { grid(row); ws.mergeCells(row, 1, row, lay.last); put(row, "no", DETAIL, { bold: true, align: "left" }); };
-  // 名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)
+  // 見本の余白の行は、罫線なし(高さだけ)
+  const blank = row => { ws.getRow(row).height = 21; };
+  // 名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)。摘要は9ptなので、列の幅より多く入る
+  // 高さは 2行=28、3行=40(見本と同じ)、以降は1行ごとに12増やす
   const fitRows = (row, keys) => {
     let lines = 1;
+    const spec = lay.cols.spec ? ws.getCell(row, lay.cols.spec).value : null;
     for (const k of keys) {
       const cell = ws.getCell(row, lay.cols[k]);
       if (typeof cell.value === "string" && cell.value) {
+        const width = lay.widths[lay.cols[k] - 1];
+        // 名称は、仕様が空なら右の空き列へはみ出して読めるので、見本どおり折り返さない(仕様があるか、2列分でも入らないときだけ折り返す)
+        if (k === "name" && !spec && textLines(cell.value, width + lay.widths[lay.cols.spec - 1]) === 1) continue;
         cell.alignment = { horizontal: "left", vertical: "middle", wrapText: true };
-        lines = Math.max(lines, textLines(cell.value, lay.widths[lay.cols[k] - 1]));
+        lines = Math.max(lines, textLines(cell.value, k === "note" ? NOTE_CAP : width));
       }
     }
-    if (lines > 1) ws.getRow(row).height = 15 * lines + 6;
+    if (lines > 1) ws.getRow(row).height = 12 * lines + 4;
   };
   const item = (row, it, money) => {
     grid(row);
@@ -5564,19 +6558,19 @@ function makeSheet(ws, lay) {
     put(row, "unit", it.unit || null, { align: "center" });
     put(row, "price", null, { fmt: money, align: "right" }); // 単価: 業者が入力
     put(row, "amount", null, { fmt: money, align: "right", formula: `IF(${p}${row}="","",ROUND(${q}${row}*${p}${row},0))` });
-    put(row, "note", it.note || null);
+    put(row, "note", it.note || null, { size: NOTE_SIZE });
     fitRows(row, ["name", "spec", "note"]);
   };
   const head = (row, titleText, company) => {
     ws.getRow(1).height = 30;
-    const t = ws.getCell(1, 2); t.value = titleText; t.font = xfont(16, true); t.alignment = { vertical: "middle" };
+    const t = ws.getCell(1, 2); t.value = titleText; t.font = xfont(16, true); t.alignment = { horizontal: "left", vertical: "middle" };
     ws.getRow(2).height = 21;
     if (company) { ws.mergeCells(2, lay.cols.price, 2, lay.last); put(2, "price", company, { align: "right" }); }
     grid(row);
     for (const [k, text] of Object.entries(HEAD)) put(row, k, text, { bold: true, align: "center" });
     for (const k of ["qty", "price", "amount"]) if (lay.spacers.includes(lay.cols[k] + 1)) ws.mergeCells(row, lay.cols[k], row, lay.cols[k] + 1);
   };
-  return { put, grid, detailHeader, item, head };
+  return { put, grid, blank, detailHeader, item, head };
 }
 
 // お施主様名。法人の名称と個人の名前の両方があれば、続けて書く
@@ -5604,21 +6598,23 @@ function writeRenovation(ws, p, cats, fmt = "renovation") {
   s.detailHeader(4);
   let row = 5; const summaryRows = [];
   cats.forEach((cat, i) => {
-    s.grid(row); s.put(row, "no", cat.no || i + 1); s.put(row, "name", cat.name); s.put(row, "qty", 1, { align: "right" }); s.put(row, "unit", "式", { align: "center" });
+    s.grid(row); s.put(row, "no", cat.no || i + 1); s.put(row, "name", cat.name); s.put(row, "qty", 1, { align: "right" }); s.put(row, "unit", "式", { align: "center" }); s.put(row, "price", null, { fmt: money, align: "right" });
     summaryRows.push(row); row++;
   });
-  s.grid(row);
-  const adjRow = row + 1; s.grid(adjRow); s.put(adjRow, "name", "調整費"); s.put(adjRow, "amount", null, { fmt: money, align: "right" });
-  s.grid(adjRow + 1);
-  const totalRow = adjRow + 2; s.grid(totalRow); s.put(totalRow, "name", `合${SEP}計`, { bold: true });
+  s.blank(row);
+  const adjRow = row + 1; s.grid(adjRow); s.put(adjRow, "name", "調整費"); s.put(adjRow, "price", null, { fmt: money, align: "right" }); s.put(adjRow, "amount", null, { fmt: money, align: "right" });
+  s.blank(adjRow + 1);
+  const totalRow = adjRow + 2; s.grid(totalRow); s.put(totalRow, "name", `合${SEP}計`, { bold: true }); s.put(totalRow, "price", null, { fmt: money, align: "right" });
 
+  s.blank(totalRow + 1);
   row = totalRow + 2; const subtotalRows = [];
   cats.forEach((cat, i) => {
+    if (i > 0) s.blank(row - 1); // 大項目の間の余白の行
     if (i === 0 || cat.header !== false) s.detailHeader(row++); // 外装の標準見積書は、見出し「（内訳明細）」を最初の1回だけ出す
     s.grid(row); s.put(row, "no", cat.no || i + 1, { bold: true }); s.put(row, "name", cat.name, { bold: true }); row++;
     const first = row;
     for (const it of cat.items) s.item(row++, it, money);
-    s.grid(row); s.put(row, "name", `小${SEP}計`, { bold: true });
+    s.grid(row); s.put(row, "name", `小${SEP}計`, { bold: true }); s.put(row, "price", null, { fmt: money, align: "right" });
     // 項目が0件のとき SUM(G{first}:G{first-1}) は小計セル自身を含む循環参照になるので 0 にする
     if (row > first) s.put(row, "amount", null, { bold: true, fmt: money, align: "right", formula: `SUM(G${first}:G${row - 1})` });
     else s.put(row, "amount", 0, { bold: true, fmt: money, align: "right" });
@@ -5730,19 +6726,18 @@ function writePropertySheet(ps, p) {
   ps.getColumn(1).width = 22; ps.getColumn(2).width = 48;
   ps.getCell(1, 1).value = "物件情報（見積条件）"; ps.getCell(1, 1).font = xfont(16, true);
   let rows = [
-    ["お施主様名（法人の名称）", p.customer_company], ["お施主様名（個人の名前）", p.customer_name], ["物件所在地", p.address],
+    ["お施主様名（法人の名称）", p.customer_company], ["お施主様名（個人の名前）", p.customer_name], ["工事名", p.title || DEFAULT_TITLE[p.format] || DEFAULT_TITLE.renovation], ["物件所在地", p.address], ["依頼元", p.company_name],
     ["見積もり作成日", dateJp(p.due_date)], ["水回りの範囲", p.plumbing], ["工事の区分", p.variant], ["備考・特記事項", p.remarks],
   ];
   const box = { left: THIN, right: THIN, top: THIN, bottom: THIN };
-  rows = rows.filter(x => x[0] !== "工事の区分" || x[1]); // 区分がない種類では、この行を出さない
+  rows = rows.filter(x => !["水回りの範囲", "工事の区分"].includes(x[0]) || x[1]); // 水回り・区分がない種類では、この行を出さない
   rows.forEach(([label, value], i) => {
     const r = i + 3, a = ps.getCell(r, 1), b = ps.getCell(r, 2);
     a.value = label; a.font = xfont(11, true); a.border = box; a.alignment = { vertical: "middle" };
     b.value = value || null; b.font = xfont(); b.alignment = { wrapText: true, vertical: r === rows.length + 2 ? "top" : "middle" }; b.border = box;
     ps.getRow(r).height = r === rows.length + 2 ? 63 : 21;
   });
-  const note = ps.getCell(rows.length + 4, 1);
-  note.value = "※ 単価・摘要をご記入ください。金額・小計・合計は自動計算されます。"; note.font = xfont(10);
+  NOTES.forEach((text, i) => { const n = ps.getCell(rows.length + 4 + i, 1); n.value = text; n.font = xfont(10); });
 }
 
 // ---- Excelを出力(単体HTML版) ----

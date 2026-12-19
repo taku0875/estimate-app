@@ -7,6 +7,13 @@ const THIN = { style: "thin" };
 const SEP = "　";
 const HEAD = { no: "No.", name: `名${SEP}${SEP}${SEP}称`, spec: `仕${SEP}${SEP}${SEP}様`, qty: "数量", unit: "単位", price: `単${SEP}価`, amount: `金${SEP}額`, note: `摘${SEP}要` };
 const DETAIL = `（内${SEP}訳${SEP}明${SEP}細）`;
+const NOTES = [
+  "※ 単価・摘要をご記入ください。金額・小計・合計は自動計算されます。",
+  "※ 材質・メーカー・品番・寸法などの違いは、仕様欄にご記入ください。",
+  "※ 摘要欄に注意書きのある項目は、同じ工事を重ねて計上しないようご確認ください。",
+  "※ ほかの標準見積書と組み合わせる場合、同じ工事はいずれか1つの見積書に計上してください。",
+  "※ 諸経費を各工事の単価に含めて計上する場合は、諸経費の単価は空欄のままとしてください。",
+];
 const DEFAULT_TITLE = { renovation: "リノベーション工事", mizumawari: "水回り工事", exterior: "外装工事", interior: "内装工事", landscape: "外構工事" };
 const ALIGN = { no: "center", name: "left", spec: "left", qty: "right", unit: "center", price: "right", amount: "right", note: "left" };
 
@@ -32,9 +39,11 @@ async function buildXlsx({ property: p, categories: cats }) {
   return wb.xlsx.writeBuffer();
 }
 
-// 文字列を、幅 width(Excelの列幅)の列に折り返して書いたときの行数。全角は2文字分として数える
+// 摘要の文字の大きさと、1行に入る文字数(半角換算。列の幅26に9ptで入る分)
+const NOTE_SIZE = 9, NOTE_CAP = 28;
+// 文字列を、幅 width(半角の文字数)の列に折り返して書いたときの行数。全角は2文字分として数える
 function textLines(text, width) {
-  const usable = Math.max(width - 1.5, 4);
+  const usable = Math.max(width, 4);
   let lines = 1, cur = 0;
   for (const ch of text) {
     const w = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1;
@@ -47,11 +56,11 @@ function textLines(text, width) {
 // 見積シートへ書き込む小さな道具
 function makeSheet(ws, lay) {
   lay.widths.forEach((w, i) => (ws.getColumn(i + 1).width = w));
-  const put = (row, key, value = null, { bold = false, fmt, align, formula } = {}) => {
+  const put = (row, key, value = null, { bold = false, fmt, align, formula, size = 11 } = {}) => {
     const c = typeof key === "string" ? lay.cols[key] : key;
     const cell = ws.getCell(row, c);
     cell.value = formula != null ? { formula } : value;
-    cell.font = xfont(11, bold);
+    cell.font = xfont(size, bold);
     if (fmt) cell.numFmt = fmt;
     cell.alignment = { horizontal: align || ALIGN[key] || "left", vertical: "middle" };
     return cell;
@@ -67,17 +76,24 @@ function makeSheet(ws, lay) {
     ws.getRow(row).height = height;
   };
   const detailHeader = row => { grid(row); ws.mergeCells(row, 1, row, lay.last); put(row, "no", DETAIL, { bold: true, align: "left" }); };
-  // 名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)
+  // 見本の余白の行は、罫線なし(高さだけ)
+  const blank = row => { ws.getRow(row).height = 21; };
+  // 名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)。摘要は9ptなので、列の幅より多く入る
+  // 高さは 2行=28、3行=40(見本と同じ)、以降は1行ごとに12増やす
   const fitRows = (row, keys) => {
     let lines = 1;
+    const spec = lay.cols.spec ? ws.getCell(row, lay.cols.spec).value : null;
     for (const k of keys) {
       const cell = ws.getCell(row, lay.cols[k]);
       if (typeof cell.value === "string" && cell.value) {
+        const width = lay.widths[lay.cols[k] - 1];
+        // 名称は、仕様が空なら右の空き列へはみ出して読めるので、見本どおり折り返さない(仕様があるか、2列分でも入らないときだけ折り返す)
+        if (k === "name" && !spec && textLines(cell.value, width + lay.widths[lay.cols.spec - 1]) === 1) continue;
         cell.alignment = { horizontal: "left", vertical: "middle", wrapText: true };
-        lines = Math.max(lines, textLines(cell.value, lay.widths[lay.cols[k] - 1]));
+        lines = Math.max(lines, textLines(cell.value, k === "note" ? NOTE_CAP : width));
       }
     }
-    if (lines > 1) ws.getRow(row).height = 15 * lines + 6;
+    if (lines > 1) ws.getRow(row).height = 12 * lines + 4;
   };
   const item = (row, it, money) => {
     grid(row);
@@ -89,19 +105,19 @@ function makeSheet(ws, lay) {
     put(row, "unit", it.unit || null, { align: "center" });
     put(row, "price", null, { fmt: money, align: "right" }); // 単価: 業者が入力
     put(row, "amount", null, { fmt: money, align: "right", formula: `IF(${p}${row}="","",ROUND(${q}${row}*${p}${row},0))` });
-    put(row, "note", it.note || null);
+    put(row, "note", it.note || null, { size: NOTE_SIZE });
     fitRows(row, ["name", "spec", "note"]);
   };
   const head = (row, titleText, company) => {
     ws.getRow(1).height = 30;
-    const t = ws.getCell(1, 2); t.value = titleText; t.font = xfont(16, true); t.alignment = { vertical: "middle" };
+    const t = ws.getCell(1, 2); t.value = titleText; t.font = xfont(16, true); t.alignment = { horizontal: "left", vertical: "middle" };
     ws.getRow(2).height = 21;
     if (company) { ws.mergeCells(2, lay.cols.price, 2, lay.last); put(2, "price", company, { align: "right" }); }
     grid(row);
     for (const [k, text] of Object.entries(HEAD)) put(row, k, text, { bold: true, align: "center" });
     for (const k of ["qty", "price", "amount"]) if (lay.spacers.includes(lay.cols[k] + 1)) ws.mergeCells(row, lay.cols[k], row, lay.cols[k] + 1);
   };
-  return { put, grid, detailHeader, item, head };
+  return { put, grid, blank, detailHeader, item, head };
 }
 
 // お施主様名。法人の名称と個人の名前の両方があれば、続けて書く
@@ -129,21 +145,23 @@ function writeRenovation(ws, p, cats, fmt = "renovation") {
   s.detailHeader(4);
   let row = 5; const summaryRows = [];
   cats.forEach((cat, i) => {
-    s.grid(row); s.put(row, "no", cat.no || i + 1); s.put(row, "name", cat.name); s.put(row, "qty", 1, { align: "right" }); s.put(row, "unit", "式", { align: "center" });
+    s.grid(row); s.put(row, "no", cat.no || i + 1); s.put(row, "name", cat.name); s.put(row, "qty", 1, { align: "right" }); s.put(row, "unit", "式", { align: "center" }); s.put(row, "price", null, { fmt: money, align: "right" });
     summaryRows.push(row); row++;
   });
-  s.grid(row);
-  const adjRow = row + 1; s.grid(adjRow); s.put(adjRow, "name", "調整費"); s.put(adjRow, "amount", null, { fmt: money, align: "right" });
-  s.grid(adjRow + 1);
-  const totalRow = adjRow + 2; s.grid(totalRow); s.put(totalRow, "name", `合${SEP}計`, { bold: true });
+  s.blank(row);
+  const adjRow = row + 1; s.grid(adjRow); s.put(adjRow, "name", "調整費"); s.put(adjRow, "price", null, { fmt: money, align: "right" }); s.put(adjRow, "amount", null, { fmt: money, align: "right" });
+  s.blank(adjRow + 1);
+  const totalRow = adjRow + 2; s.grid(totalRow); s.put(totalRow, "name", `合${SEP}計`, { bold: true }); s.put(totalRow, "price", null, { fmt: money, align: "right" });
 
+  s.blank(totalRow + 1);
   row = totalRow + 2; const subtotalRows = [];
   cats.forEach((cat, i) => {
+    if (i > 0) s.blank(row - 1); // 大項目の間の余白の行
     if (i === 0 || cat.header !== false) s.detailHeader(row++); // 外装の標準見積書は、見出し「（内訳明細）」を最初の1回だけ出す
     s.grid(row); s.put(row, "no", cat.no || i + 1, { bold: true }); s.put(row, "name", cat.name, { bold: true }); row++;
     const first = row;
     for (const it of cat.items) s.item(row++, it, money);
-    s.grid(row); s.put(row, "name", `小${SEP}計`, { bold: true });
+    s.grid(row); s.put(row, "name", `小${SEP}計`, { bold: true }); s.put(row, "price", null, { fmt: money, align: "right" });
     // 項目が0件のとき SUM(G{first}:G{first-1}) は小計セル自身を含む循環参照になるので 0 にする
     if (row > first) s.put(row, "amount", null, { bold: true, fmt: money, align: "right", formula: `SUM(G${first}:G${row - 1})` });
     else s.put(row, "amount", 0, { bold: true, fmt: money, align: "right" });
@@ -255,19 +273,18 @@ function writePropertySheet(ps, p) {
   ps.getColumn(1).width = 22; ps.getColumn(2).width = 48;
   ps.getCell(1, 1).value = "物件情報（見積条件）"; ps.getCell(1, 1).font = xfont(16, true);
   let rows = [
-    ["お施主様名（法人の名称）", p.customer_company], ["お施主様名（個人の名前）", p.customer_name], ["物件所在地", p.address],
+    ["お施主様名（法人の名称）", p.customer_company], ["お施主様名（個人の名前）", p.customer_name], ["工事名", p.title || DEFAULT_TITLE[p.format] || DEFAULT_TITLE.renovation], ["物件所在地", p.address], ["依頼元", p.company_name],
     ["見積もり作成日", dateJp(p.due_date)], ["水回りの範囲", p.plumbing], ["工事の区分", p.variant], ["備考・特記事項", p.remarks],
   ];
   const box = { left: THIN, right: THIN, top: THIN, bottom: THIN };
-  rows = rows.filter(x => x[0] !== "工事の区分" || x[1]); // 区分がない種類では、この行を出さない
+  rows = rows.filter(x => !["水回りの範囲", "工事の区分"].includes(x[0]) || x[1]); // 水回り・区分がない種類では、この行を出さない
   rows.forEach(([label, value], i) => {
     const r = i + 3, a = ps.getCell(r, 1), b = ps.getCell(r, 2);
     a.value = label; a.font = xfont(11, true); a.border = box; a.alignment = { vertical: "middle" };
     b.value = value || null; b.font = xfont(); b.alignment = { wrapText: true, vertical: r === rows.length + 2 ? "top" : "middle" }; b.border = box;
     ps.getRow(r).height = r === rows.length + 2 ? 63 : 21;
   });
-  const note = ps.getCell(rows.length + 4, 1);
-  note.value = "※ 単価・摘要をご記入ください。金額・小計・合計は自動計算されます。"; note.font = xfont(10);
+  NOTES.forEach((text, i) => { const n = ps.getCell(rows.length + 4 + i, 1); n.value = text; n.font = xfont(10); });
 }
 
 // ---- Excelを出力(単体HTML版) ----

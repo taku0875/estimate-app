@@ -29,6 +29,12 @@ SEP = "　"  # 全角スペース(見本の見出しの体裁)
 HEAD = {"no": "No.", "name": f"名{SEP*3}称", "spec": f"仕{SEP*3}様", "qty": "数量", "unit": "単位",
         "price": f"単{SEP}価", "amount": f"金{SEP}額", "note": f"摘{SEP}要"}
 DETAIL = f"（内{SEP}訳{SEP}明{SEP}細）"
+NOTES = ["※ 単価・摘要をご記入ください。金額・小計・合計は自動計算されます。",
+         "※ 材質・メーカー・品番・寸法などの違いは、仕様欄にご記入ください。",
+         "※ 摘要欄に注意書きのある項目は、同じ工事を重ねて計上しないようご確認ください。",
+         "※ ほかの標準見積書と組み合わせる場合、同じ工事はいずれか1つの見積書に計上してください。",
+         "※ 諸経費を各工事の単価に含めて計上する場合は、諸経費の単価は空欄のままとしてください。"]
+NOTE_SIZE, NOTE_CAP = 9, 28  # 摘要の文字の大きさと、1行に入る文字数(半角換算。列の幅26に9ptで入る分)
 
 
 class Layout:
@@ -58,9 +64,9 @@ def _font(size=11, bold=False, name=FONT):
 
 
 def _lines(text, width):
-    """文字列を、幅 width(Excelの列幅)の列に折り返して書いたときの行数。全角は2文字分として数える。"""
+    """文字列を、幅 width(半角の文字数)の列に折り返して書いたときの行数。全角は2文字分として数える。"""
     import unicodedata
-    usable, lines, cur = max(width - 1.5, 4), 1, 0
+    usable, lines, cur = max(width, 4), 1, 0
     for ch in text:
         w = 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
         if cur + w > usable:
@@ -111,7 +117,7 @@ class Sheet:
         for i, w in enumerate(lay.widths, 1):
             ws.column_dimensions[_col(i)].width = w
 
-    def put(self, row, key, value=None, *, bold=False, fmt=None, align=None, formula=None):
+    def put(self, row, key, value=None, *, bold=False, fmt=None, align=None, formula=None, size=11):
         c = self.lay.cols[key] if isinstance(key, str) else key
         cell = self.ws.cell(row, c)
         if formula is not None:
@@ -120,7 +126,7 @@ class Sheet:
             cell.value = value
             if isinstance(value, str):
                 cell.data_type = "s"
-        cell.font = _font(bold=bold)
+        cell.font = _font(size, bold)
         if fmt:
             cell.number_format = fmt
         cell.alignment = Alignment(horizontal=align or _ALIGN.get(key, "left"), vertical="center")
@@ -139,18 +145,25 @@ class Sheet:
         self.put(row, "no", DETAIL, bold=True, align="left")
 
     def blank(self, row):
-        self.grid(row)
+        """見本の余白の行は、罫線なし(高さだけ)。"""
+        self.ws.row_dimensions[row].height = 21
 
     def fit_rows(self, row, keys):
-        """名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)。"""
+        """名称・仕様・摘要が列の幅に入らないときは、折り返して、行の高さを増やす(はみ出さないように)。
+        摘要は9ptなので、列の幅より多く入る。高さは 2行=28、3行=40(見本と同じ)、以降は1行ごとに12増やす。"""
         lines = 1
+        spec = self.ws.cell(row, self.lay.cols["spec"]).value if "spec" in self.lay.cols else None
         for k in keys:
             cell = self.ws.cell(row, self.lay.cols[k])
             if isinstance(cell.value, str) and cell.value:
+                width = self.lay.widths[self.lay.cols[k] - 1]
+                # 名称は、仕様が空なら右の空き列へはみ出して読めるので、見本どおり折り返さない(仕様があるか、2列分でも入らないときだけ折り返す)
+                if k == "name" and not spec and _lines(cell.value, width + self.lay.widths[self.lay.cols["spec"] - 1]) == 1:
+                    continue
                 cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
-                lines = max(lines, _lines(cell.value, self.lay.widths[self.lay.cols[k] - 1]))
+                lines = max(lines, _lines(cell.value, NOTE_CAP if k == "note" else width))
         if lines > 1:
-            self.ws.row_dimensions[row].height = 15 * lines + 6
+            self.ws.row_dimensions[row].height = 12 * lines + 4
 
     def item(self, row, it, money):
         """内訳の1行。見出し(【 】)は名称だけを太字で書く。"""
@@ -166,7 +179,7 @@ class Sheet:
         self.put(row, "unit", it.get("unit") or None, align="center")
         self.put(row, "price", None, fmt=money, align="right")  # 単価: 業者が入力
         self.put(row, "amount", fmt=money, align="right", formula=f'=IF({p}{row}="","",ROUND({q}{row}*{p}{row},0))')
-        self.put(row, "note", it.get("note") or None)
+        self.put(row, "note", it.get("note") or None, size=NOTE_SIZE)
         self.fit_rows(row, ("name", "spec", "note"))
 
     def head(self, row, title_text, company):
@@ -175,7 +188,7 @@ class Sheet:
         t = ws.cell(1, 2, title_text)
         t.data_type = "s"
         t.font = _font(16, True)
-        t.alignment = Alignment(vertical="center")
+        t.alignment = Alignment(horizontal="left", vertical="center")
         ws.row_dimensions[2].height = 21
         if company:
             ws.merge_cells(start_row=2, start_column=lay.cols["price"], end_row=2, end_column=lay.last)
@@ -250,22 +263,28 @@ def _write_renovation(ws, prop, cats, fmt="renovation"):
         s.put(row, "name", cat["name"])
         s.put(row, "qty", 1, align="right")
         s.put(row, "unit", "式", align="center")
+        s.put(row, "price", fmt=money, align="right")
         summary_rows.append(row)
         row += 1
     s.blank(row)
     adj_row = row + 1
     s.grid(adj_row)
     s.put(adj_row, "name", "調整費")
+    s.put(adj_row, "price", fmt=money, align="right")
     s.put(adj_row, "amount", fmt=money, align="right")
     s.blank(adj_row + 1)
     total_row = adj_row + 2
     s.grid(total_row)
     s.put(total_row, "name", f"合{SEP}計", bold=True)
+    s.put(total_row, "price", fmt=money, align="right")
 
     # 大項目ごとの内訳
+    s.blank(total_row + 1)
     row = total_row + 2
     subtotal_rows = []
     for i, cat in enumerate(cats, 1):
+        if i > 1:
+            s.blank(row - 1)  # 大項目の間の余白の行
         if i == 1 or cat.get("header", True):  # 外装の標準見積書は、見出し「（内訳明細）」を最初の1回だけ出す
             s.detail_header(row)
             row += 1
@@ -279,6 +298,7 @@ def _write_renovation(ws, prop, cats, fmt="renovation"):
             row += 1
         s.grid(row)
         s.put(row, "name", f"小{SEP}計", bold=True)
+        s.put(row, "price", fmt=money, align="right")
         # 項目が0件のとき SUM(G{first}:G{first-1}) は小計セル自身を含む循環参照になるので 0 にする
         s.put(row, "amount", 0 if row == first else None, bold=True, fmt=money, align="right",
               formula=None if row == first else f"=SUM(G{first}:G{row - 1})")
@@ -315,14 +335,14 @@ def _write_mizumawari(ws, prop, cats, fmt="mizumawari"):
         for it in cat["items"]:
             s.item(row, it, money)
             row += 1
-        s.blank(row)  # 業者が項目を書き足せる予備の行(小計に含まれる)
+        s.grid(row)  # 業者が項目を書き足せる予備の行(小計に含まれる)
         row += 1
         s.grid(row)
         s.put(row, "name", f"小{SEP}計", bold=True, align="center")
         s.put(row, "amount", bold=True, fmt=money, align="right", formula=f"=SUM(I{first}:I{row - 1})")
         subtotal_rows.append(row)
         row += 1
-        s.blank(row)
+        s.grid(row)
         row += 1
 
     # 大項目の一覧と合計
@@ -338,7 +358,7 @@ def _write_mizumawari(ws, prop, cats, fmt="mizumawari"):
         s.put(row, "unit", "式", align="center")
         s.put(row, "amount", fmt=money, align="right", formula=f"=I{tr}")
         row += 1
-    s.blank(row)  # 予備の行(諸経費などを書き足せる)
+    s.grid(row)  # 予備の行(諸経費などを書き足せる)
     row += 1
     s.grid(row)
     s.put(row, "name", f"合{SEP}計", bold=True, align="center")
@@ -453,13 +473,15 @@ def _write_property_sheet(ps, prop):
     rows = [
         ("お施主様名（法人の名称）", prop.get("customer_company")),
         ("お施主様名（個人の名前）", prop.get("customer_name")),
+        ("工事名", prop.get("title") or DEFAULT_TITLE[prop["format"] if prop.get("format") in FORMATS else "renovation"]),
         ("物件所在地", prop.get("address")),
+        ("依頼元", prop.get("company_name")),
         ("見積もり作成日", _date(prop.get("due_date"))),
         ("水回りの範囲", prop.get("plumbing")),
         ("工事の区分", prop.get("variant")),
         ("備考・特記事項", prop.get("remarks")),
     ]
-    rows = [x for x in rows if x[0] != "工事の区分" or x[1]]  # 区分がない種類では、この行を出さない
+    rows = [x for x in rows if x[0] not in ("水回りの範囲", "工事の区分") or x[1]]  # 水回り・区分がない種類では、この行を出さない
     box = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
     for r, (label, value) in enumerate(rows, 3):
         a = ps.cell(r, 1, label)
@@ -473,4 +495,5 @@ def _write_property_sheet(ps, prop):
         a.border = b.border = box
         ps.row_dimensions[r].height = 21
     ps.row_dimensions[len(rows) + 2].height = 63  # 備考(最後の行)
-    ps.cell(len(rows) + 4, 1, "※ 単価・摘要をご記入ください。金額・小計・合計は自動計算されます。").font = _font(10)
+    for i, text in enumerate(NOTES):
+        ps.cell(len(rows) + 4 + i, 1, text).font = _font(10)
